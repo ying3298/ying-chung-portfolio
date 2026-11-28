@@ -3176,7 +3176,10 @@ setInterval(()=>{if(!Q||PREVIEW||Q.loading)return;
 
 // ---- "Mine" plays Ying's pick: a real song's 30-second preview, so the text fills with ink as it plays ----
 const PICK={q:'Fotografia #1 Ryuichi Sakamoto',artist:/sakamoto/i,title:/fotografia\s*#?\s*1/i,song:null};
-if(!PREVIEW)fetch('/api/search?q='+encodeURIComponent(PICK.q)).then(r=>r.json()).then(j=>{PICK.song=(j.results||[]).find(x=>x.preview&&PICK.artist.test(x.artist)&&PICK.title.test(x.title))||null}).catch(()=>{});
+/* find Ying's pick; retry, because on a slow phone connection one try can miss and the page would fall back to the built-in loop */
+PICK.p=PREVIEW?Promise.resolve():(async()=>{for(let i=0;i<4&&!PICK.song;i++){try{const j=await (await fetch('/api/search?q='+encodeURIComponent(PICK.q))).json();PICK.song=(j.results||[]).find(x=>x.preview&&PICK.artist.test(x.artist)&&PICK.title.test(x.title))||null}catch(_){}if(!PICK.song)await new Promise(r=>setTimeout(r,900))}})();
+/* a press that lands before the pick has loaded waits for it (up to 5 s) instead of starting the loop; the silent clip keeps the phone's audio unlocked for the press */
+function unlockAudio(){try{ensureCtx();ac.resume();if(!audioEl){audioEl=new Audio();mediaSrc=ac.createMediaElementSource(audioEl);mediaSrc.connect(master)}audioEl.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';audioEl.play().catch(()=>{})}catch(_){}}
 function playPick(){
   const s=PICK.song;endQueue();
   ensureCtx();stopAll();ac.resume();silent=false;document.body.classList.remove('silent');
@@ -3239,7 +3242,8 @@ setInterval(syncM,400);
 // every "Mine" button calls startDemo(); the silent mode and autoplay call it too, so only take over a plain "Mine" press
 const _startDemo=startDemo,_startSilent=startSilent;let inSilent=false;
 startSilent=function(){inSilent=true;try{_startSilent()}finally{inSilent=false}};
-startDemo=function(auto){if(auto||inSilent||!PICK.song)return _startDemo(auto);playPick()};
+startDemo=function(auto){if(auto||inSilent)return _startDemo(auto);if(PICK.song)return playPick();
+  unlockAudio();const gone=Date.now();Promise.race([PICK.p,new Promise(r=>setTimeout(r,5000))]).then(()=>{if(PICK.song)playPick();else _startDemo()})};
 
 load();
 })();
