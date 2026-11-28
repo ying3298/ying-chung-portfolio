@@ -1,4 +1,32 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Ying Chung is a product designer in New York who designs AI products people can steer and care products that ask for little attention."><meta property="og:type" content="website"><meta property="og:title" content="Ying Chung · Product Designer"><meta property="og:description" content="Case studies: MiMo, Steeped and Decision Trail."><meta property="og:url" content="https://www.ychungworks.com/"><meta property="og:image" content="https://www.ychungworks.com/assets/mimo-cover-poster.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon/ying-32.png?v=4"><link rel="icon" type="image/png" sizes="512x512" href="assets/icon/ying-512.png?v=4"><link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png?v=4"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{var q=new URLSearchParams(location.search).get("csnav")||"a";document.documentElement.dataset.csnav=q}catch(e){}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Ying Chung is a product designer in New York who designs AI products people can steer and care products that ask for little attention."><meta property="og:type" content="website"><meta property="og:title" content="Ying Chung · Product Designer"><meta property="og:description" content="Case studies: MiMo, Steeped and Decision Trail."><meta property="og:url" content="https://www.ychungworks.com/"><meta property="og:image" content="https://www.ychungworks.com/assets/mimo-cover-poster.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon/ying-32.png?v=4"><link rel="icon" type="image/png" sizes="512x512" href="assets/icon/ying-512.png?v=4"><link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png?v=4"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ── case-study micro navigation, always in view on phones (3 trials, ?csnav=a|b|c) ── */
+@media (max-width:860px){
+  html[data-csnav] .railcol{z-index:40;padding-block:0}
+  html[data-csnav] .rail .back{margin:0}
+  html[data-csnav=a] .rail .back,html[data-csnav=b] .rail .back{width:26px;height:22px;overflow:hidden;flex:none;justify-content:flex-start;transform:none}
+  html[data-csnav=a] .rail ol,html[data-csnav=b] .rail ol{flex:1 1 0;min-width:0}
+  /* A · sticky top bar: Back + the five tabs stay pinned under the sheet header */
+  html[data-csnav=a] .railcol{position:sticky;top:0;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:10px 0 8px;border-bottom:1px solid rgba(0,0,0,.06)}
+  html[data-csnav=a] .rail{display:flex;align-items:center;gap:14px}
+  html[data-csnav=a] .rail .back{font-size:0;gap:0;flex:none}html[data-csnav=a] .rail .back::before{content:"←";font-size:20px;line-height:1}
+  html[data-csnav=a] .rail ol{flex:1;min-width:0}
+  /* B · bottom dock: a floating pill at the thumb, current section named, the rest as segments */
+  html[data-csnav=b] .railcol{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));top:auto;height:auto;border-radius:999px;background:color-mix(in srgb,var(--paper) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 8px 30px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06);padding:10px 16px}
+  html[data-csnav=b] .rail{display:flex;align-items:center;gap:12px}
+  html[data-csnav=b] .rail .back{font-size:0;flex:none}html[data-csnav=b] .rail .back::before{content:"←";font-size:20px;line-height:1}
+  html[data-csnav=b] .rail ol{flex:1;gap:5px;overflow:visible}html[data-csnav=b] .rail li{flex:1}
+  html[data-csnav=b] .rail .nm{display:none}html[data-csnav=b] .rail li.cur .nm{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 6px);text-align:center;font-size:12px;white-space:nowrap}
+  html[data-csnav=b] .rail li{position:relative}html[data-csnav=b] .rail button{flex-direction:column;gap:0;width:100%}
+  html[data-csnav=b] .content{padding-bottom:90px}
+  /* C · progress thread: a hairline of five segments pinned to the top edge, current name above it */
+  html[data-csnav=c] .railcol{position:sticky;top:0;margin-inline:calc(-1*var(--gutter));background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:8px var(--gutter) 6px}
+  html[data-csnav=c] .rail .back{display:none}
+  html[data-csnav=c] .rail ol{gap:4px;overflow:visible}html[data-csnav=c] .rail li{flex:1}
+  html[data-csnav=c] .rail button{flex-direction:column-reverse;gap:5px;width:100%}
+  html[data-csnav=c] .rail .nm{opacity:0;font-size:11px;height:13px;overflow:hidden;white-space:nowrap}html[data-csnav=c] .rail li.cur .nm{opacity:1}
+  html[data-csnav=c] .bar{height:3px;min-width:0}
+}
+</style></head><body>
 <title>Ying Chung · Product Designer</title>
 <style>
 :root{
