@@ -93,13 +93,13 @@ body.open .statement .ph.on sup{color:var(--accent)}
 
 /* ===== A · REPORT (research paper reference) ===== */
 body[data-theme=report]{--paper:#F3F1EA;--ink:#111;--mut:#A6A296;--soft:#6B675E;--accent:#E8552E;--hl:rgba(232,85,46,.14);--blurink:rgba(17,17,17,.28);--card:#FBFAF6;
- --sans:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--textface:Newsreader,Georgia,serif;--textweight:300;--textsize:clamp(18px,1.55vw,22px);--lh:1.6;--track:-.003em;--measure:34ch;
+ --sans:Inter,"Helvetica Neue",Arial,sans-serif;--mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;--textface:Newsreader,Georgia,serif;--textweight:300;--textsize:clamp(18px,1.55vw,22px);--lh:1.6;--track:-.003em;--measure:34ch;
  --headface:Newsreader,Georgia,serif;--headweight:400;--headsize:30px;--cardborder:1px solid #111;--mediaborder:1px solid #D9D4C7;--mediabg:#fff;--rad:0px;--chiprad:0px;
  --shadow:0 30px 60px -30px rgba(0,0,0,.35);--shadowsm:none;--ray:#E8552E;--rayw:1;--imgfilter:none}
 
 /* ===== B · LAB (speculative moodboard: specimens, annotations, soft cell-blue) ===== */
 body[data-theme=lab]{--paper:#F5F7F9;--ink:#15181C;--mut:#AAB3BD;--soft:#6E7883;--accent:#3A6FF0;--hl:rgba(58,111,240,.10);--blurink:rgba(21,24,28,.22);--card:rgba(255,255,255,.72);
- --sans:Inter,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--textface:Inter,"Helvetica Neue",Arial,sans-serif;--textweight:300;--textsize:clamp(17px,1.4vw,20px);--lh:1.65;--track:-.01em;--measure:36ch;
+ --sans:Inter,"Helvetica Neue",Arial,sans-serif;--mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;--textface:Inter,"Helvetica Neue",Arial,sans-serif;--textweight:300;--textsize:clamp(17px,1.4vw,20px);--lh:1.65;--track:-.01em;--measure:36ch;
  --headface:Inter,"Helvetica Neue",Arial,sans-serif;--headweight:300;--headsize:28px;--cardborder:1px solid rgba(255,255,255,.9);--mediaborder:0;--mediabg:#EEF2F6;--rad:18px;--chiprad:999px;
  --shadow:0 40px 80px -30px rgba(40,70,120,.35),0 0 0 1px rgba(21,24,28,.06);--shadowsm:0 10px 30px -12px rgba(40,70,120,.35),0 0 0 1px rgba(21,24,28,.06);--ray:#3A6FF0;--rayw:.8;--imgfilter:none}
 body[data-theme=lab] .card,body[data-theme=lab] .chip,body[data-theme=lab] .sat-img{-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
@@ -184,7 +184,7 @@ body[data-theme=lab] .sat-img{padding:0;border-radius:16px}
 body[data-theme=lab] .sat-img img,body[data-theme=lab] .sat-img video{border-radius:15px;display:block;width:100%;height:auto}
 body[data-theme=lab] .chip{border-radius:999px}
 .sat-img.s{width:118px}.sat-img.m{width:170px}.sat-img.l{width:230px}
-.sat-img .tag{white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;position:absolute;left:8px;bottom:8px;z-index:2;font:500 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(10,14,20,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:4px 7px;border-radius:999px}
+.sat-img .tag{white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;position:absolute;left:8px;bottom:8px;z-index:2;font:500 9px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(10,14,20,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:4px 7px;border-radius:999px}
 /* gallery stage: images and loops crossfade, nothing cropped */
 .stage{position:relative;height:min(280px,40vh);border-radius:17px;overflow:hidden;background:rgba(255,255,255,.2)}
 .stage .layer{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -193,7 +193,7 @@ body[data-theme=lab] .chip{border-radius:999px}
 .stage .layer img,.stage .layer video{position:relative;display:block;width:100%;height:100%;object-fit:contain}
 .stage .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .stage .art svg{width:88%;height:auto}
-.stage .count{position:absolute;right:10px;top:10px;z-index:2;font:500 9.5px/1 ui-monospace,Menlo,monospace;color:#fff;background:rgba(10,14,20,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:4px 7px;border-radius:999px}
+.stage .count{position:absolute;right:10px;top:10px;z-index:2;font:500 9.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#fff;background:rgba(10,14,20,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:4px 7px;border-radius:999px}
 .stage .bar{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;display:flex;gap:4px}
 .stage .bar i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.4)}
 .stage .bar i.on{background:#fff}
@@ -374,11 +374,11 @@ body[data-type=chips] .ph sup{display:inline-grid;place-items:center;width:2em;h
 body.retuned #tunebtn{color:var(--accent)}
 .mb[hidden]{display:none!important}
 .statement .w.now{-webkit-text-stroke:var(--bw,0px) currentColor}
-#vars{margin-left:8px;font:500 10px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+#vars{margin-left:8px;font:500 10px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 #burst .node{pointer-events:auto;cursor:zoom-in}
 #burst.wip .node{cursor:default}
 #burst .node .strip button{cursor:pointer}
-.card .readcs{display:inline-flex;align-items:center;gap:6px;margin:4px 8px 6px;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:none;border:0;padding:6px 0;cursor:pointer}
+.card .readcs{display:inline-flex;align-items:center;gap:6px;margin:4px 8px 6px;font:500 11px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:none;border:0;padding:6px 0;cursor:pointer}
 .card .myrole{margin:-4px 8px 8px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .card .wipnote{display:inline-flex;align-items:center;gap:7px;margin:4px 8px 6px;padding:6px 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .card .wipnote i{width:6px;height:6px;border-radius:50%;background:#e0a33a}
@@ -403,13 +403,13 @@ body.retuned #tunebtn{color:var(--accent)}
 .cs-body .lede{font-size:18px;line-height:1.45;margin:0 0 16px;color:var(--ink)}
 .cs-body .role{font-size:13px;color:var(--soft);margin:0 0 8px}
 .cs-body .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 22px}
-.cs-body .tags span{font:500 9.5px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);padding:5px 8px;border-radius:999px;background:rgba(21,24,28,.05)}
+.cs-body .tags span{font:500 9.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);padding:5px 8px;border-radius:999px;background:rgba(21,24,28,.05)}
 .cs-body h2{font-weight:500;font-size:22px;letter-spacing:-.015em;line-height:1.2;margin:38px 0 10px}
 .cs-body h3{font-weight:500;font-size:15px;margin:18px 0 4px}
 .cs-body p{font-size:15px;line-height:1.6;margin:0 0 12px;color:color-mix(in srgb,var(--ink) 88%,transparent)}
-.cs-body .k{font:500 10px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
+.cs-body .k{font:500 10px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
 .cs-body .hmw{border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:16px 0;font-size:16.5px;line-height:1.45}
-.cs-body .hmw b{display:block;font:500 9.5px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;color:var(--accent);margin-bottom:6px}
+.cs-body .hmw b{display:block;font:500 9.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;color:var(--accent);margin-bottom:6px}
 .cs-body ul{margin:0 0 12px;padding-left:18px;font-size:14.5px;line-height:1.55}
 .cs-body figure{margin:16px 0}
 .cs-body figure img,.cs-body figure video{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px;background:rgba(21,24,28,.04)}
@@ -965,7 +965,7 @@ body.music .eq i{animation:eq .5s ease-in-out infinite alternate}
 .row .val{color:var(--soft);font-size:11px;letter-spacing:.02em}
 .row input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:4px 0 0}
 @media (max-width:720px){.bar{bottom:58px}.bar[data-v="b"]{font-size:13px}.barpick{display:none}.musicbar{bottom:56px;font-size:12px}.musicbar .note{display:none}#panel{left:12px;right:12px;width:auto;top:auto;bottom:108px;height:55vh}}
-#stsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(21,24,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.06em;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+#stsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(21,24,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.06em;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
 #stsw span{color:rgba(255,255,255,.5);padding:0 8px 0 10px;text-transform:uppercase}
 #stsw button{all:unset;cursor:pointer;color:rgba(255,255,255,.78);padding:7px 11px;border-radius:999px}
 #stsw button:hover{color:#fff;background:rgba(255,255,255,.12)}
@@ -976,7 +976,7 @@ body.music .eq i{animation:eq .5s ease-in-out infinite alternate}
 #popin .v-pop .ch{display:inline-block;white-space:pre;will-change:transform}
 #fsw{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
 #fsw::-webkit-scrollbar{display:none}
-#fsw span{font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:rgba(21,24,28,.45);padding:0 8px 0 10px;flex:none}
+#fsw span{font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:rgba(21,24,28,.45);padding:0 8px 0 10px;flex:none}
 #fsw button{all:unset;cursor:pointer;flex:none;font-size:13.5px;line-height:1;color:#15181c;padding:8px 11px;border-radius:999px;white-space:nowrap}
 #fsw button:hover{background:rgba(21,24,28,.07)}
 #fsw button.on{background:#15181c;color:#fff}
@@ -988,7 +988,7 @@ body.music .eq i{animation:eq .5s ease-in-out infinite alternate}
 #popin[data-st=pop][data-w=flip] .pw{font-weight:800;letter-spacing:-.055em}
 #popin[data-st=pop][data-w=flip] .pw .m{font-weight:200;letter-spacing:-.03em}
 #wsw{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
-#wsw span{font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:rgba(21,24,28,.45);padding:0 8px 0 10px;flex:none}
+#wsw span{font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:rgba(21,24,28,.45);padding:0 8px 0 10px;flex:none}
 #wsw button{all:unset;cursor:pointer;flex:none;font-family:Inter,sans-serif;font-size:13.5px;line-height:1;color:#15181c;padding:8px 11px;border-radius:999px;white-space:nowrap}
 #wsw button:hover{background:rgba(21,24,28,.07)}
 #wsw button.on{background:#15181c;color:#fff}
@@ -1073,7 +1073,7 @@ body[data-theme=lab] .card{background:linear-gradient(rgba(255,255,255,.97),rgba
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
 @media (prefers-reduced-motion:reduce){#statement .emo{animation:none}}
 /* ================= music nav: variations (#bar[data-nav]) ================= */
-#nsw{position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(21,24,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+#nsw{position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(21,24,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.04em;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 #nsw span{color:rgba(255,255,255,.5);padding:0 8px 0 10px;text-transform:uppercase;flex:none}
 #nsw button{all:unset;cursor:pointer;flex:none;color:rgba(255,255,255,.8);padding:7px 10px;border-radius:999px}
 #nsw button.on{background:#fff;color:#15181c}
@@ -1248,7 +1248,7 @@ body.enter.en-words .hint-note{animation-delay:3.9s!important}
 body.enter.en-words #hint .hint-line path{animation-delay:4.2s!important}
 @media (max-width:700px){body.enter.en-words #hint.sheet .hint-note{animation-delay:3.8s!important}}
 
-#esw{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em}
+#esw{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.04em}
 #esw span{color:rgba(21,24,28,.45);padding:0 8px 0 10px;text-transform:uppercase}
 #esw button{all:unset;cursor:pointer;color:#15181c;padding:7px 10px;border-radius:999px}
 #esw button.on{background:#15181c;color:#fff}
@@ -1286,7 +1286,7 @@ body.enter.en-words.cue-bubble #navcue{animation-delay:4.1s,4.9s}
 /* the demo: the first highlighted line shows it can be opened */
 #statement .ph.demo{animation:phdemo 1.6s ease}
 @keyframes phdemo{0%,100%{box-shadow:0 0 0 0 rgba(58,111,240,0)}30%{box-shadow:0 0 0 6px rgba(58,111,240,.28)}60%{box-shadow:0 0 0 12px rgba(58,111,240,0)}}
-#csw{position:fixed;left:50%;top:124px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em}
+#csw{position:fixed;left:50%;top:124px;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px -14px rgba(0,0,0,.35),0 0 0 1px rgba(21,24,28,.08);font:500 11px/1 var(--mono,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif);letter-spacing:.04em}
 #csw span{color:rgba(21,24,28,.45);padding:0 8px 0 10px;text-transform:uppercase}
 #csw button{all:unset;cursor:pointer;color:#15181c;padding:7px 10px;border-radius:999px}
 #csw button.on{background:#15181c;color:#fff}
@@ -2254,6 +2254,9 @@ function startSilent(){startDemo();silent=true;outG.gain.setValueAtTime(0,ac.cur
 function soundOn(){if(!outG)return;audioRoute('play');silent=false;document.body.classList.remove('silent');outG.gain.cancelScheduledValues(ac.currentTime);outG.gain.setValueAtTime(0,ac.currentTime);outG.gain.linearRampToValueAtTime(1,ac.currentTime+1.5);labelBar()}
 function autoStart(){if(playing||CONFIG.autoplay===false)return;startDemo(true);autoPending=true;document.body.classList.add('auto-on');
   const wake=()=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,wake,true));if(!autoPending||mode!=='demo')return;
+    /* the default sound is Ying's pick (Fotografia #1), not the built-in loop; the loop only covers a pick that can't load */
+    if(typeof PICK!=='undefined'&&PICK.song){autoPending=false;playPick();return}
+    if(typeof PICK!=='undefined'&&typeof PREVIEW!=='undefined'&&!PREVIEW){let n=0;const iv=setInterval(()=>{if(mode!=='demo'||++n>16){clearInterval(iv);return}if(PICK.song){clearInterval(iv);playPick()}},250)}
     ac.resume().then(()=>{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.linearRampToValueAtTime(.42,ac.currentTime+3);autoPending=false})};
   ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,wake,true))}
 function startFile(file){
@@ -2908,7 +2911,7 @@ burst.addEventListener('mouseout',e=>{const n=e.target.closest('.node');if(n&&!(
 #lv .pick img{width:52px;height:52px}
 #lv .lvl{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-1px;margin-right:8px;transition:transform .08s}
 #lv .s{display:none}#lv .s.on{display:block}
-#lvCount{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);border:0;background:none;padding:4px 8px;font:10.5px/1.4 var(--mono,"IBM Plex Mono",monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);cursor:pointer;opacity:0;transition:opacity .4s}
+#lvCount{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);border:0;background:none;padding:4px 8px;font:10.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);cursor:pointer;opacity:0;transition:opacity .4s}
 #lv li button[aria-current=true] .t:before{content:"\25B6\FE0E  ";font-size:.8em}
 #lv li button.silent{opacity:.55}
 #lvCount.in{opacity:.8}
