@@ -2065,7 +2065,7 @@ float H(vec2 p){vec2 d=p-c;float r=length(d);
 vec3 bg(vec2 p){vec2 a=vec2(res.x/res.y,1.);vec2 a2=a;vec2 uv=p/res;
  float g1=exp(-pow(distance(uv*a,(vec2(.02,.74)+gsw)*a)/(.40*gr),gsoft));
  float g2=exp(-pow(distance(uv*a,(vec2(.98,.22)-gsw*.7)*a)/(.34*gr),gsoft));
- vec3 col=vec3(.965,.961,.945);col=mix(col,cB,g2*.65*gs);col=mix(col,cA,g1*.58*gs);
+ vec3 col=vec3(.965,.961,.945);col=mix(col,cB,g2*.76*gs);col=mix(col,cA,g1*.7*gs);
  for(int i=0;i<8;i++){if(pu[i].z<0.)continue;float age=t-pu[i].x;if(age<0.||age>6.)continue;vec2 q=pu[i].zw/res;float rad=.06+min(age*tsp,2.5)*.11;
    float gi=exp(-pow(distance(uv*a2,q*a2)/rad,2.));col=mix(col,pc[i],gi*.72*smoothstep(6.,1.5,age)*smoothstep(0.,.25,age));}
  return col;}
@@ -2074,11 +2074,11 @@ void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/${DPR.toFixed(3)};
  float A=amp*380.*lvl;vec2 off=clamp(-g/max(k,.0001),-2.2,2.2)*A;
  vec3 col=vec3(bg(p+off).r,bg(p+off*(1.+disp*3.)).g,bg(p+off*(1.+disp*6.)).b);
  // a soft lens over the paragraph keeps the words readable
- vec2 tq=abs(p-(trc.xy+trc.zw*.5))-trc.zw*.5;float inT=1.-smoothstep(0.,90.,max(tq.x,tq.y));float calm=mix(1.,.35,inT);
+ vec2 tq=abs(p-(trc.xy+trc.zw*.5))-trc.zw*.5;float inT=1.-smoothstep(0.,90.,max(tq.x,tq.y));float calm=mix(1.,.5,inT);
  // colour bands: crests take the main colour, troughs the second colour
- float band=clamp(amp*5.,0.,.75)*lvl*calm;col=mix(col,cA*.92,clamp(h,0.,1.)*band);col=mix(col,cB*.85+vec3(.05),clamp(-h,0.,1.)*band*.8);
+ float band=clamp(amp*7.,0.,.85)*lvl*calm;col=mix(col,cA*.92,clamp(h,0.,1.)*band);col=mix(col,cB*.85+vec3(.05),clamp(-h,0.,1.)*band*.8);
  vec3 n=normalize(vec3(-g/max(k,.0001)*amp*18.,1.));float l=dot(n,normalize(vec3(-.35,-.55,1.)));
- col+=(l-.985)*(.35+amp*1.2)*clamp(amp*14.,0.,1.)*lvl*calm;col+=pow(max(l,0.),80.)*.06*lvl;
+ col+=(l-.985)*(.5+amp*1.6)*clamp(amp*16.,0.,1.)*lvl*calm;col+=pow(max(l,0.),80.)*.06*lvl;
  gl_FragColor=vec4(col,1.);}`;
 (function initGL(){
   const g=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!g)return;
