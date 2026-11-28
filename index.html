@@ -2255,8 +2255,8 @@ function soundOn(){if(!outG)return;audioRoute('play');silent=false;document.body
 function autoStart(){if(playing||CONFIG.autoplay===false)return;startDemo(true);autoPending=true;document.body.classList.add('auto-on');
   const wake=()=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,wake,true));if(!autoPending||mode!=='demo')return;
     /* the default sound is Ying's pick (Fotografia #1), not the built-in loop; the loop only covers a pick that can't load */
-    if(typeof PICK!=='undefined'&&PICK.song){autoPending=false;playPick();return}
-    if(typeof PICK!=='undefined'&&typeof PREVIEW!=='undefined'&&!PREVIEW){let n=0;const iv=setInterval(()=>{if(mode!=='demo'||++n>16){clearInterval(iv);return}if(PICK.song){clearInterval(iv);playPick()}},250)}
+    const PK=window.__pick;if(PK&&PK.ready()){autoPending=false;PK.play();return}
+    if(PK&&!PK.preview){let n=0;const iv=setInterval(()=>{if(mode!=='demo'||++n>16){clearInterval(iv);return}if(PK.ready()){clearInterval(iv);PK.play()}},250)}
     ac.resume().then(()=>{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.linearRampToValueAtTime(.42,ac.currentTime+3);autoPending=false})};
   ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,wake,true))}
 function startFile(file){
@@ -3062,7 +3062,7 @@ q('.lx').addEventListener('click',e=>{e.stopPropagation();close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&LV.classList.contains('in'))close()});
 LV.addEventListener('pointerdown',e=>e.stopPropagation());
 LV.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;e.stopPropagation();
-  const d=b.dataset.do;if(d==='listen')listen();else if(d==='type'){stopRec(true);open('type')}else if(d==='add')add();else if(d==='playall'){const q0=uniq(songs).filter(s=>s.preview);if(q0.length)startQueue(q0,0)}});
+  const d=b.dataset.do;if(d==='listen')listen();else if(d==='type'){stopRec(true);open('type')}else if(d==='add')add();else if(d==='playall'){const q0=playlist();if(q0.length)startQueue(q0,0)}});
 CNT.addEventListener('click',e=>{e.stopPropagation();if(Q){nextInQueue();return}if(glowing){setGlow(false);open('invite');return}showList()});
 function showList(){
   q('.all').innerHTML=uniq(songs).map(s=>`<li><button type="button" data-k="${esc(key(s))}" class="${s.preview?'':'silent'}" aria-current="${!!(Q&&Q.list[Q.i]&&key(Q.list[Q.i])===key(s))}"><img alt="" ${s.art?`src="${esc(s.art)}"`:''}><span><span class="t">${esc(s.title)}</span><span class="a">${esc(s.artist)}${s.n>1?' · '+s.n+'×':''}${s.froms.length?' · from '+esc([...new Set(s.froms)].slice(-2).join(', ')):''}</span></span></button></li>`).join('');
@@ -3154,15 +3154,19 @@ function playOne(s){
   if(PREVIEW){ripple(s,1.2);return}
   ensureCtx();stopAll();ac.resume();
   if(!audioEl){audioEl=new Audio();mediaSrc=ac.createMediaElementSource(audioEl);mediaSrc.connect(master)}
-  audioEl.crossOrigin='anonymous';audioEl.loop=false;
+  silent=false;document.body.classList.remove('silent');if(outG){outG.gain.cancelScheduledValues(ac.currentTime);outG.gain.setValueAtTime(1,ac.currentTime)}
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.55,ac.currentTime);
+  audioEl.crossOrigin='anonymous';audioEl.loop=Q&&Q.list.length<2;
   audioEl.src='/api/preview?u='+encodeURIComponent(s.preview);
   window.songTitle=s.title;
-  const who=s.froms&&s.froms.length?' \u00b7 left by someone in '+s.froms[s.froms.length-1]:'';
+  const who=s.isPick?'':(s.froms&&s.froms.length?' \u00b7 left by someone in '+s.froms[s.froms.length-1]:'');
   if(Q)Q.loading=true;
-  audioEl.play().then(()=>{if(Q)Q.loading=false;mode='file';setPlaying(true,s.title+(s.artist?' \u00b7 '+s.artist:'')+who);ripple(s,1.4)}).catch(()=>{if(Q)Q.loading=false;nextInQueue()});
+  audioEl.play().then(()=>{if(Q){Q.loading=false;Q.fails=0}mode='file';setPlaying(true,(s.isPick?'Ying\u2019s pick \u00b7 ':'')+s.title+(s.artist?' \u00b7 '+s.artist:'')+who);ripple(s,1.4)}).catch(()=>{if(Q){Q.loading=false;Q.fails++}nextInQueue()});
 }
-function startQueue(list,i){Q={list,i};close();playOne(list[i]);count()}
-function nextInQueue(){if(!Q)return;Q.i++;if(Q.i>=Q.list.length){endQueue();try{stopAll();setPlaying(false)}catch(_){}return}playOne(Q.list[Q.i])}
+/* the playlist starts with Ying's pick, then the songs visitors left; it wraps, so there is always a Next song */
+function playlist(){const own=uniq(songs).filter(s=>s.preview);const p=PICK.song;if(!p)return own;const same=x=>x.title&&p.title&&x.title.toLowerCase()===p.title.toLowerCase()&&(x.artist||'').toLowerCase()===(p.artist||'').toLowerCase();p.isPick=true;return [p,...own.filter(x=>!same(x))]}
+function startQueue(list,i){Q={list,i,fails:0};close();playOne(list[i]);count()}
+function nextInQueue(){if(!Q)return;if(Q.fails>=Q.list.length){endQueue();try{_startDemo()}catch(_){}return}Q.i=(Q.i+1)%Q.list.length;playOne(Q.list[Q.i])}
 function endQueue(){Q=null;count()}
 // a preview ended: go on; someone switched to mic / their own music / paused: let go of the playlist
 setInterval(()=>{if(!Q||PREVIEW||Q.loading)return;
@@ -3178,11 +3182,9 @@ function playPick(){
   ensureCtx();stopAll();ac.resume();silent=false;document.body.classList.remove('silent');
   if(outG){outG.gain.cancelScheduledValues(ac.currentTime);outG.gain.setValueAtTime(1,ac.currentTime)}
   master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.55,ac.currentTime);
-  if(!audioEl){audioEl=new Audio();mediaSrc=ac.createMediaElementSource(audioEl);mediaSrc.connect(master)}
-  audioEl.crossOrigin='anonymous';audioEl.loop=true;
-  audioEl.src='/api/preview?u='+encodeURIComponent(s.preview);window.songTitle=s.title;
-  audioEl.play().then(()=>{mode='file';setPlaying(true,'Ying\u2019s pick \u00b7 '+s.title+' \u00b7 '+s.artist);setTimeout(()=>{try{sync3()}catch(_){}},60)}).catch(()=>{try{_startDemo()}catch(_){}});
+  startQueue(playlist(),0);
 }
+window.__pick={ready:()=>!!PICK.song,play:()=>playPick(),preview:PREVIEW};
 // ---- phone nav · Capsule: open while choosing, folded while listening ----
 const MN=document.getElementById('mnav'),MM=document.getElementById('mmenu');
 const tap=b=>{try{navigator.sendBeacon('/api/tap',new Blob([JSON.stringify({b})],{type:'application/json'}))}catch(_){}};
