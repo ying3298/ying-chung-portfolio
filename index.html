@@ -1443,7 +1443,7 @@ body[data-theme=lab]:has(#mic[aria-pressed=true]) .fx.lab,body[data-theme=lab]:h
 .statement .sec{font-size:.42em;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 </style>
 </head>
-<body data-theme="lab">
+<body data-theme="lab" data-type="plain" data-nav="seg" class="enter en-ripple final">
 <div class="fx lab" aria-hidden="true"></div>
 <canvas id="ripple" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
@@ -1490,7 +1490,7 @@ body[data-theme=lab]:has(#mic[aria-pressed=true]) .fx.lab,body[data-theme=lab]:h
   <button class="mb" id="tune" aria-expanded="false" aria-controls="panel">Tune</button>
 </div>
 
-<div id="intro" data-iv="a" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+<div id="intro" class="gone" data-iv="a" role="dialog" aria-modal="true" aria-labelledby="intro-h">
   <div class="in-box">
     <p class="in-kick mono">Best with your own music</p>
     <h2 id="intro-h"><span class="t t-a">This page moves with the song you play.</span><span class="t t-b">Put on a song you love, out loud.</span><span class="t t-c">Let this page hear your music.</span><span class="t t-d">Play me a song.</span><span class="t t-e">This page dances to your music.</span><span class="t t-f">Side A · How to play this page</span></h2>
