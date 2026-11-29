@@ -3165,8 +3165,11 @@ function playOne(s){
 }
 /* the playlist starts with Ying's pick, then the songs visitors left; it wraps, so there is always a Next song */
 function playlist(){const own=uniq(songs).filter(s=>s.preview);const p=PICK.song;if(!p)return own;const same=x=>x.title&&p.title&&x.title.toLowerCase()===p.title.toLowerCase()&&(x.artist||'').toLowerCase()===(p.artist||'').toLowerCase();p.isPick=true;return [p,...own.filter(x=>!same(x))]}
-function startQueue(list,i){Q={list,i,fails:0};close();playOne(list[i]);count()}
-function nextInQueue(){if(!Q)return;if(Q.fails>=Q.list.length){endQueue();try{_startDemo()}catch(_){}return}Q.i=(Q.i+1)%Q.list.length;playOne(Q.list[Q.i])}
+/* previews come through our own server (so the water can read them); a song nobody has played yet is slow on its first request, so warm the next few while the current one plays */
+const warmed=new Set();
+function warm(n){if(PREVIEW||!Q)return;for(let k=1;k<=(n||3);k++){const s=Q.list[(Q.i+k)%Q.list.length];if(!s||!s.preview||warmed.has(s.preview))continue;warmed.add(s.preview);try{fetch('/api/preview?u='+encodeURIComponent(s.preview),{priority:'low'}).catch(()=>warmed.delete(s.preview))}catch(_){}}}
+function startQueue(list,i){Q={list,i,fails:0};close();playOne(list[i]);count();warm(3)}
+function nextInQueue(){if(!Q)return;if(Q.fails>=Q.list.length){endQueue();try{_startDemo()}catch(_){}return}Q.i=(Q.i+1)%Q.list.length;playOne(Q.list[Q.i]);warm(2)}
 function endQueue(){Q=null;count()}
 // a preview ended: go on; someone switched to mic / their own music / paused: let go of the playlist
 setInterval(()=>{if(!Q||PREVIEW||Q.loading)return;
