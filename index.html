@@ -2742,7 +2742,7 @@ nipPick=function(h,L,loud){h=((h%360)+360)%360;const warm=V.major>.5;let best=NI
 function dropBurst(){DR.shock=1;pulses.push({t0:(performance.now()-t0)/1000,a:.95});if(pulses.length>8)pulses.shift()}
 // the water follows the pointer: moving the mouse leaves a trail of small ripples, and the centre drifts after it
 document.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||RMQ)return;
+  if(e.pointerType!=='mouse'||RMQ||!document.documentElement.dataset.home)return;   // preview only: ?home=n1|n2|n3
   MO.x=e.clientX/innerWidth-.5;MO.y=e.clientY/innerHeight-.5;
   const now=performance.now(),d=Math.hypot(e.clientX-MO.lx,e.clientY-MO.ly);
   if(now-MO.lt<(playing?260:130)||d<36||pulses.some(p=>p.intro))return;
