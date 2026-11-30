@@ -654,9 +654,9 @@ body.dark .lk:hover{background:rgba(255,255,255,.1);}
 @media (max-width:860px){
   .hero.st-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#EEE9E3;}
   .st-media{width:100%;}
-  /* narrow screens show the whole scene (her at the window and the phone), never a crop of the wall */
-  .st-media{position:relative;inset:auto;aspect-ratio:16/9;overflow:hidden;}
-  .st-media video,.st-media img{object-position:50% 50%;}
+  /* narrow screens keep both her at the window and the phone, with the phone large enough to read */
+  .st-media{position:relative;inset:auto;aspect-ratio:5/4;overflow:hidden;}
+  .st-media video,.st-media img{object-position:100% 50%;}
   .st-copy{position:static;transform:none;width:auto;padding:28px 24px 40px;}
   .hero.st-hero h1{font-size:56px;}
 }

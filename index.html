@@ -1357,18 +1357,22 @@ body.mic-note #navcue{opacity:1!important;white-space:normal;max-width:min(320px
 @keyframes nope{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 /* ===== iPhone Duo (and other book-style foldables) open: short and wide — a two-pane spread, like the Duo's own Split View ===== */
 @media (min-width:700px) and (max-height:620px) and (min-aspect-ratio:13/10){
-  main{justify-content:flex-start!important;align-items:flex-start!important;padding-left:max(28px,env(safe-area-inset-left))!important;padding-right:calc(50vw + 8px)!important}
-  .statement{--measure:none!important;width:auto!important;max-width:none!important;font-size:clamp(14.5px,1.75vw,17px)!important;line-height:1.4!important;margin-top:50px!important}
-  #statement>p:first-child{font-size:10px!important}
+  /* nothing picked: the page sits in the centre of the whole screen. A project opens the spread: text to the left page, card on the right */
+  main{padding-top:56px!important;padding-bottom:84px!important}
+  body.open main{justify-content:flex-start!important;align-items:center!important;padding-left:max(28px,env(safe-area-inset-left))!important;padding-right:calc(50vw + 8px)!important}
+  .statement{font-size:clamp(14.5px,1.75vw,17px)!important;line-height:1.4!important}
+  body.open .statement{--measure:none!important;width:auto!important;max-width:none!important}
+  body.open #statement>p:first-child{font-size:1.2em!important;margin-bottom:1em}
   #burst .sat,#burst .sat-img,#rays{display:none!important}
   #burst .card{position:fixed!important;left:auto!important;right:14px!important;top:46px!important;bottom:14px!important;width:calc(50vw - 28px)!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;overflow:auto;translate:none!important}
   #burst .card .stage{max-height:calc(100vh - 290px)}
-  #bar{bottom:12px!important;left:25vw!important}
+  #bar{bottom:12px!important}
+  body.open #bar{left:25vw!important}
   body.cue-bubble #navcue{white-space:nowrap}
   #bar[data-nav=seg] .b3 button{padding:8px 14px;font-size:13px}
   body.cue-bubble #navcue{font-size:12px;padding:7px 11px}
   /* the fold: a soft line down the middle, nothing sits on it */
-  body::after{content:"";position:fixed;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,rgba(21,24,28,.07) 20%,rgba(21,24,28,.07) 80%,transparent);pointer-events:none;z-index:2}
+  body.open::after{content:"";position:fixed;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,rgba(21,24,28,.07) 20%,rgba(21,24,28,.07) 80%,transparent);pointer-events:none;z-index:2}
 }
 /* every project card can be dismissed */
 .card{position:relative}
