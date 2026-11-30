@@ -655,8 +655,9 @@ body.dark .lk:hover{background:rgba(255,255,255,.1);}
   .hero.st-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#EEE9E3;}
   .st-media{width:100%;}
   /* narrow screens keep both her at the window and the phone, with the phone large enough to read */
-  .st-media{position:relative;inset:auto;aspect-ratio:5/4;overflow:hidden;}
-  .st-media video,.st-media img{object-position:100% 50%;}
+  .st-media{position:relative;inset:auto;aspect-ratio:5/4;overflow:hidden;background:linear-gradient(#bbb7b6,#b8b7ba 45%,#a6a7ac);}
+  /* the scene slides left so the phone sits nearer the centre; the wall colour carries on to the right edge */
+  .st-media video,.st-media img{inset:0 9% 0 auto;width:auto;height:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(to right,#000 95%,transparent);mask-image:linear-gradient(to right,#000 95%,transparent);}
   .st-copy{position:static;transform:none;width:auto;padding:28px 24px 40px;}
   .hero.st-hero h1{font-size:56px;}
 }
