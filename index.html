@@ -2092,8 +2092,8 @@ const order=['mimo','steeped','trail','ot','fifty','ltd','miscast'];
 const cv=document.getElementById('ripple');
 const pulses=[];
 const MO={x:0,y:0,ex:0,ey:0,lx:0,ly:0,lt:0};
-// tuned by Ying in the ripple dashboard (30 Nov); used only on the ?home= previews
-const HOME=!!document.documentElement.dataset.home;
+// tuned by Ying in the ripple dashboard (30 Nov)
+const HOME=true;   // tuned quiet-state ripple now on every home (default and ?home= previews)
 const RT={interval:30,minDist:4,baseA:.51,speedGain:.0032,maxA:1.86,spread:260,fade:1.7,ringW:64,k:.022,depth:.06,level:.09,rest:.51,calm:.98,light:.55,soft:28,rise:.12,ambient:.13,follow:.296,reach:0};
 
 // ---------- wave surface (shared by shader + words) ----------
@@ -2751,7 +2751,7 @@ nipPick=function(h,L,loud){h=((h%360)+360)%360;const warm=V.major>.5;let best=NI
 function dropBurst(){DR.shock=1;pulses.push({t0:(performance.now()-t0)/1000,a:.95});if(pulses.length>8)pulses.shift()}
 // the water follows the pointer: moving the mouse leaves a trail of small ripples, and the centre drifts after it
 document.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||RMQ||!HOME||playing)return;   // preview only: ?home=n1|n2|n3
+  if(e.pointerType!=='mouse'||RMQ||!HOME||playing)return;
   MO.x=e.clientX/innerWidth-.5;MO.y=e.clientY/innerHeight-.5;
   const now=performance.now(),d=Math.hypot(e.clientX-MO.lx,e.clientY-MO.ly);
   if(now-MO.lt<RT.interval||d<RT.minDist||pulses.some(p=>p.intro))return;
