@@ -2094,16 +2094,16 @@ const pulses=[];
 const MO={x:0,y:0,ex:0,ey:0,lx:0,ly:0,lt:0};
 // tuned by Ying in the ripple dashboard (30 Nov); used only on the ?home= previews
 const HOME=!!document.documentElement.dataset.home;
-const RT={interval:30,minDist:4,baseA:.51,speedGain:.0032,maxA:1.86,spread:260,fade:1.7,ringW:64,k:.022,depth:.06,level:.09,rest:.51,calm:.98,light:.55,ambient:.13,follow:.296,reach:0};
+const RT={interval:30,minDist:4,baseA:.51,speedGain:.0032,maxA:1.86,spread:260,fade:1.7,ringW:64,k:.022,depth:.06,level:.09,rest:.51,calm:.98,light:.55,soft:28,rise:.12,ambient:.13,follow:.296,reach:0};
 
 // ---------- wave surface (shared by shader + words) ----------
 const DPR=Math.min(devicePixelRatio||1,1.5);
 let GL=null,U={};
 const FS=`precision mediump float;
-uniform vec2 res;uniform float t,amp,k,w,disp,lvl,warm;uniform vec3 cA,cB;uniform vec2 c;uniform vec4 pu[8];uniform vec4 sr[3];uniform vec3 sc[3];uniform vec3 sk[3];uniform vec3 pc[8];uniform float gr,gs,gsoft,tsp;uniform vec2 gsw;uniform vec4 trc;uniform float ph,bsw,shim,psp,pdec,pwid,lgt,ambf;
+uniform vec2 res;uniform float t,amp,k,w,disp,lvl,warm;uniform vec3 cA,cB;uniform vec2 c;uniform vec4 pu[8];uniform vec4 sr[3];uniform vec3 sc[3];uniform vec3 sk[3];uniform vec3 pc[8];uniform float gr,gs,gsoft,tsp;uniform vec2 gsw;uniform vec4 trc;uniform float ph,bsw,shim,psp,pdec,pwid,lgt,ambf,csoft,crise;
 float H(vec2 p){vec2 d=p-c;float r=length(d);
  float h=.35*ambf*sin(k*r-ph)*exp(-r*.0009)+bsw*sin(k*.32*r-ph*.45)*exp(-r*.0005)+shim*sin(k*3.4*r-ph*2.8)*exp(-r*.0018);
- for(int i=0;i<8;i++){float age=t-pu[i].x;if(age<0.||age>12.)continue;float rr=pu[i].z<0.?r:length(p-pu[i].zw);float x=rr-age*psp;h+=pu[i].y*exp(-x*x/pwid)*sin(k*1.3*x)*exp(-age*pdec);}
+ for(int i=0;i<8;i++){float age=t-pu[i].x;if(age<0.||age>12.)continue;vec2 dq=p-pu[i].zw;float rr=pu[i].z<0.?r:sqrt(dot(dq,dq)+csoft*csoft)-csoft;float x=rr-age*psp;h+=smoothstep(0.,crise+.0001,age)*pu[i].y*exp(-x*x/pwid)*sin(k*1.3*x)*exp(-age*pdec);}
  for(int i=0;i<3;i++){float a=sr[i].z;if(a<.01)continue;float r2=length(p-sr[i].xy);h+=a*sin(sk[i].x*r2-sk[i].y*t)*exp(-r2*sk[i].z);}
  return h;}
 vec3 bg(vec2 p){vec2 a=vec2(res.x/res.y,1.);vec2 a2=a;vec2 uv=p/res;
@@ -2131,7 +2131,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/${DPR.toFixed(3)};
   const pr=g.createProgram();g.attachShader(pr,vs);g.attachShader(pr,fs);g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;
   g.useProgram(pr);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
   const loc=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-  ['res','t','amp','k','w','disp','lvl','c','pu','warm','cA','cB','sr','sc','sk','pc','gr','gs','gsoft','tsp','gsw','trc','ph','bsw','shim','psp','pdec','pwid','lgt','ambf'].forEach(n=>U[n]=g.getUniformLocation(pr,n));
+  ['res','t','amp','k','w','disp','lvl','c','pu','warm','cA','cB','sr','sc','sk','pc','gr','gs','gsoft','tsp','gsw','trc','ph','bsw','shim','psp','pdec','pwid','lgt','ambf','csoft','crise'].forEach(n=>U[n]=g.getUniformLocation(pr,n));
   GL=g;document.body.classList.add('gl');
 })();
 // wrap every word of the paragraph so each one can ride the wave
@@ -2223,7 +2223,7 @@ function drawWave(t,bass,now,bright){
   MAP.swx*=.95;MAP.swy*=.95;
   MAP.disp+=((playing?S.disp+S.mBuild*(vb.build||0)*.7:S.disp)-MAP.disp)*.05;
   lvlS+= (target-lvlS)*0.04;
-  if(GL){const g=GL;g.uniform2f(U.res,cv.width,cv.height);g.uniform1f(U.t,t);g.uniform1f(U.amp,(playing||IBOOST>0)?Math.max(DR.amp,IBOOST*.05,window.CB||0):Math.max(window.CB||0,HOME?RT.ambient*.06:0));g.uniform1f(U.lgt,QT?RT.light:1);g.uniform1f(U.ambf,AMBF);g.uniform1f(U.k,k);g.uniform1f(U.w,w);g.uniform1f(U.disp,MAP.disp);g.uniform1f(U.gr,MAP.gr);g.uniform1f(U.gs,MAP.gs);g.uniform1f(U.gsoft,MAP.soft);g.uniform1f(U.tsp,(typeof V!=='undefined'&&V.bpm)?Math.max(.6,Math.min(1.8,V.bpm/110)):1);g.uniform2f(U.gsw,MAP.swx,MAP.swy);g.uniform1f(U.ph,WPH);g.uniform1f(U.bsw,VC.bsw);g.uniform1f(U.shim,VC.shim);g.uniform1f(U.psp,PSP);g.uniform1f(U.pdec,PDEC);g.uniform1f(U.pwid,PWID);{const r=statement.getBoundingClientRect();if(IBOOST>0)g.uniform4f(U.trc,-999,-999,0,0);else g.uniform4f(U.trc,r.left,r.top,r.width,r.height)}g.uniform1f(U.lvl,Math.max(lvlS,IBOOST));g.uniform2f(U.c,cx,cy);g.uniform1f(U.warm,0);g.uniform3fv(U.cA,window.SC?SC.a:COL.a);g.uniform3fv(U.cB,window.SC?SC.b:COL.b);
+  if(GL){const g=GL;g.uniform2f(U.res,cv.width,cv.height);g.uniform1f(U.t,t);g.uniform1f(U.amp,(playing||IBOOST>0)?Math.max(DR.amp,IBOOST*.05,window.CB||0):Math.max(window.CB||0,HOME?RT.ambient*.06:0));g.uniform1f(U.lgt,QT?RT.light:1);g.uniform1f(U.csoft,QT?RT.soft:0);g.uniform1f(U.crise,QT?RT.rise:0);g.uniform1f(U.ambf,AMBF);g.uniform1f(U.k,k);g.uniform1f(U.w,w);g.uniform1f(U.disp,MAP.disp);g.uniform1f(U.gr,MAP.gr);g.uniform1f(U.gs,MAP.gs);g.uniform1f(U.gsoft,MAP.soft);g.uniform1f(U.tsp,(typeof V!=='undefined'&&V.bpm)?Math.max(.6,Math.min(1.8,V.bpm/110)):1);g.uniform2f(U.gsw,MAP.swx,MAP.swy);g.uniform1f(U.ph,WPH);g.uniform1f(U.bsw,VC.bsw);g.uniform1f(U.shim,VC.shim);g.uniform1f(U.psp,PSP);g.uniform1f(U.pdec,PDEC);g.uniform1f(U.pwid,PWID);{const r=statement.getBoundingClientRect();if(IBOOST>0)g.uniform4f(U.trc,-999,-999,0,0);else g.uniform4f(U.trc,r.left,r.top,r.width,r.height)}g.uniform1f(U.lvl,Math.max(lvlS,IBOOST));g.uniform2f(U.c,cx,cy);g.uniform1f(U.warm,0);g.uniform3fv(U.cA,window.SC?SC.a:COL.a);g.uniform3fv(U.cB,window.SC?SC.b:COL.b);
     const arr=new Float32Array(32);for(let i=0;i<8;i++){const p=pulses[i];arr[i*4]=p?p.t0:-99;arr[i*4+1]=p?p.a:0;arr[i*4+2]=p&&p.x!=null?p.x:-1;arr[i*4+3]=p&&p.y!=null?p.y:-1}g.uniform4fv(U.pu,arr);
     const sa=new Float32Array(12),ca=new Float32Array(9),ka=new Float32Array(9);SRC.forEach((q,i)=>{sa.set([q.x,q.y,q.a,0],i*4);ca.set(q.col,i*3);ka.set([q.k,q.w,q.d],i*3)});
     const pca=new Float32Array(24);for(let i=0;i<8;i++){const p=pulses[i];if(p&&p.col)pca.set(p.col,i*3)}g.uniform3fv(U.pc,pca);g.uniform4fv(U.sr,sa);g.uniform3fv(U.sc,ca);g.uniform3fv(U.sk,ka);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
