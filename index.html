@@ -418,6 +418,9 @@ body.retuned #tunebtn{color:var(--accent)}
 .cs-body .soon{margin-top:24px;font-size:13px;color:var(--soft)}
 body.cs-open .statement{opacity:.28;transition:opacity .4s}
 body.cs-open #burst{opacity:0;pointer-events:none}
+/* split keeps the list live beside the panel: hovering another title still shows its card */
+body.cs-open.pv-split #burst{opacity:1}
+body.cs-open.pv-split #burst,body.cs-open.pv-split .card{z-index:12}
 @media (prefers-reduced-motion:reduce){#cs{transition:none}}
 /* panel tools */
 .cs-tools{display:flex;align-items:center;gap:10px}
