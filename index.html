@@ -1444,6 +1444,10 @@ body[data-theme=lab] #ripple{filter:none;mix-blend-mode:normal}
 body[data-theme=lab]:has(#mic[aria-pressed=true]) #ripple,body[data-theme=lab]:has(#music[aria-pressed=true]) #ripple,body[data-theme=lab]:has(#bar .b3 button.on) #ripple{opacity:1}
 body[data-theme=lab]:has(#mic[aria-pressed=true]) .fx.lab,body[data-theme=lab]:has(#music[aria-pressed=true]) .fx.lab,body[data-theme=lab]:has(#bar .b3 button.on) .fx.lab{opacity:1;transition:opacity 2.4s ease}
 .statement .sec{font-size:.42em;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+/* Playground sits one step below the case studies */
+html:not([data-home]) .statement p.pg{font-size:.84em;line-height:1.5;margin-top:1.9em}
+html:not([data-home]) .statement p.pg .pgl{display:inline-block;margin-bottom:.35em}
+body[data-type=plain]:not(.reading) .statement p.pg :is(.pgl,.pgl .w){color:#6B675E!important}
 html[data-home] body[data-type=plain] .statement{--measure:760px;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
 html[data-home] .statement p{margin-bottom:1.15em}
 html[data-home] .statement .ph{font-weight:600}
@@ -1469,7 +1473,7 @@ html[data-home=n3] .statement .sec{font-size:.74em;letter-spacing:0;text-transfo
     <p><span class="sg sec" data-seg="s1a">Selected work</span><br><span class="ph" role="button" tabindex="0" data-k="mimo">MiMo<sup>01</sup></span><span class="sg" data-seg="s1b"> · sharing across time zones</span><br>
        <span class="sg" data-seg="s2a"></span><span class="ph" role="button" tabindex="0" data-k="steeped">Steeped<sup>02</sup></span><span class="sg" data-seg="s2b"> · self-care for new moms</span><br>
        <span class="sg" data-seg="s3a"></span><span class="ph" role="button" tabindex="0" data-k="trail">Decision Trail<sup>03</sup></span><span class="sg" data-seg="s3b"> · conversation design for Claude</span></p>
-    <p><span class="sg sec" data-seg="s4a">Playground</span><br><span class="ph" role="button" tabindex="0" data-k="miscast">MisCast<sup>04</sup></span><span class="sg" data-seg="s4b"> · two AI characters, one scene</span><br>
+    <p class="pg"><span class="sg pgl" data-seg="s4a">Below are pieces from play, before the scientist steps in.</span><br><span class="ph" role="button" tabindex="0" data-k="miscast">MisCast<sup>04</sup></span><span class="sg" data-seg="s4b"> · two AI characters, one scene</span><br>
        <span class="sg" data-seg="s5a"></span><span class="ph" role="button" tabindex="0" data-k="ot">Object Timer<sup>05</sup></span><span class="sg" data-seg="s5b"> · objects that keep time their own way</span><br>
        <span class="sg" data-seg="s6a"></span><span class="ph" role="button" tabindex="0" data-k="fifty">Fifty Something<sup>06</sup></span><span class="sg" data-seg="s6b"> · fifty things to learn, one tap at a time</span><br>
        <span class="sg" data-seg="s8a"></span><span class="ph" role="button" tabindex="0" data-k="ltd">Let Time Dream<sup>07</sup></span><span class="sg" data-seg="s8b"> · an experimental lock-screen clock</span></p>
@@ -1484,17 +1488,17 @@ var m=P("mimo","MiMo",1),st=P("steeped","Steeped",2),dt=P("trail","Decision Trai
 var L1="I love how design changes what people notice, so they see differently, and sometimes act differently.",L2="I care about the intention behind that change.",L3="I know how to design with good intention, and I know how much AI can harm, and how much it can help.",L4="So I want to be part of it. I know I can make something delightful.",L6="Below are pieces from play, before the scientist steps in.";
 var play=P("miscast","MisCast",4)+S(" · ")+P("ot","Object Timer",5)+S(" · ")+P("fifty","Fifty Something",6)+S(" · ")+P("ltd","Let Time Dream",7);
 var tail='<p hidden><span class="sg" data-seg="s7"></span></p><p class="closing" hidden></p>',h="";
-if(v=="n1"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
+if(v=="n1"){h='<p>'+S("I'm Ying, a product designer. I create like a child and edit like a scientist.")+'</p>'
 +'<p>'+S(L1)+'<br>'+m+S(" · sharing across time zones","dim")+'</p>'
 +'<p>'+S(L2)+'<br>'+st+S(" · self-care for new moms","dim")+'</p>'
 +'<p>'+S(L3)+'<br>'+dt+S(" · conversation design for Claude","dim")+'</p>'
 +'<p>'+S(L4)+'</p>'
 +'<p class="pl">'+S(L6)+'<br>'+play+'</p>'}
-if(v=="n2"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
+if(v=="n2"){h='<p>'+S("I'm Ying, a product designer. I create like a child and edit like a scientist.")+'</p>'
 +'<p>'+S(L1+" ")+m+S(" "+L2+" ")+st+S(" "+L3+" ")+dt+'</p>'
 +'<p>'+S(L4)+'</p>'
 +'<p class="pl">'+S(L6)+'<br>'+play+'</p>'}
-if(v=="n3"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
+if(v=="n3"){h='<p>'+S("I'm Ying, a product designer. I create like a child and edit like a scientist.")+'</p>'
 +'<p>'+S(L1,"sec")+'<br>'+m+S(" · sharing across time zones")+'</p>'
 +'<p>'+S(L2,"sec")+'<br>'+st+S(" · self-care for new moms")+'</p>'
 +'<p>'+S(L3,"sec")+'<br>'+dt+S(" · conversation design for Claude")+'</p>'
@@ -2089,14 +2093,17 @@ const order=['mimo','steeped','trail','ot','fifty','ltd','miscast'];
 const cv=document.getElementById('ripple');
 const pulses=[];
 const MO={x:0,y:0,ex:0,ey:0,lx:0,ly:0,lt:0};
+// tuned by Ying in the ripple dashboard (30 Nov); used only on the ?home= previews
+const HOME=!!document.documentElement.dataset.home;
+const RT={interval:30,minDist:4,baseA:.51,speedGain:.0032,maxA:1.86,spread:260,fade:1.7,ringW:64,k:.022,depth:.06,level:.09,rest:.51,calm:.98,light:.55,ambient:.13,follow:.296,reach:0};
 
 // ---------- wave surface (shared by shader + words) ----------
 const DPR=Math.min(devicePixelRatio||1,1.5);
 let GL=null,U={};
 const FS=`precision mediump float;
-uniform vec2 res;uniform float t,amp,k,w,disp,lvl,warm;uniform vec3 cA,cB;uniform vec2 c;uniform vec4 pu[8];uniform vec4 sr[3];uniform vec3 sc[3];uniform vec3 sk[3];uniform vec3 pc[8];uniform float gr,gs,gsoft,tsp;uniform vec2 gsw;uniform vec4 trc;uniform float ph,bsw,shim,psp,pdec,pwid;
+uniform vec2 res;uniform float t,amp,k,w,disp,lvl,warm;uniform vec3 cA,cB;uniform vec2 c;uniform vec4 pu[8];uniform vec4 sr[3];uniform vec3 sc[3];uniform vec3 sk[3];uniform vec3 pc[8];uniform float gr,gs,gsoft,tsp;uniform vec2 gsw;uniform vec4 trc;uniform float ph,bsw,shim,psp,pdec,pwid,lgt,ambf;
 float H(vec2 p){vec2 d=p-c;float r=length(d);
- float h=.35*sin(k*r-ph)*exp(-r*.0009)+bsw*sin(k*.32*r-ph*.45)*exp(-r*.0005)+shim*sin(k*3.4*r-ph*2.8)*exp(-r*.0018);
+ float h=.35*ambf*sin(k*r-ph)*exp(-r*.0009)+bsw*sin(k*.32*r-ph*.45)*exp(-r*.0005)+shim*sin(k*3.4*r-ph*2.8)*exp(-r*.0018);
  for(int i=0;i<8;i++){float age=t-pu[i].x;if(age<0.||age>12.)continue;float rr=pu[i].z<0.?r:length(p-pu[i].zw);float x=rr-age*psp;h+=pu[i].y*exp(-x*x/pwid)*sin(k*1.3*x)*exp(-age*pdec);}
  for(int i=0;i<3;i++){float a=sr[i].z;if(a<.01)continue;float r2=length(p-sr[i].xy);h+=a*sin(sk[i].x*r2-sk[i].y*t)*exp(-r2*sk[i].z);}
  return h;}
@@ -2116,7 +2123,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/${DPR.toFixed(3)};
  // colour bands: crests take the main colour, troughs the second colour
  float band=clamp(amp*7.,0.,.85)*lvl*calm;col=mix(col,cA*.92,clamp(h,0.,1.)*band);col=mix(col,cB*.85+vec3(.05),clamp(-h,0.,1.)*band*.8);
  vec3 n=normalize(vec3(-g/max(k,.0001)*amp*18.,1.));float l=dot(n,normalize(vec3(-.35,-.55,1.)));
- col+=(l-.985)*(.5+amp*1.6)*clamp(amp*16.,0.,1.)*lvl*calm;col+=pow(max(l,0.),80.)*.06*lvl;
+ col+=lgt*((l-.985)*(.5+amp*1.6)*clamp(amp*16.,0.,1.)*lvl*calm+pow(max(l,0.),80.)*.06*lvl);
  gl_FragColor=vec4(col,1.);}`;
 (function initGL(){
   const g=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!g)return;
@@ -2125,7 +2132,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/${DPR.toFixed(3)};
   const pr=g.createProgram();g.attachShader(pr,vs);g.attachShader(pr,fs);g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;
   g.useProgram(pr);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
   const loc=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,2,g.FLOAT,false,0,0);
-  ['res','t','amp','k','w','disp','lvl','c','pu','warm','cA','cB','sr','sc','sk','pc','gr','gs','gsoft','tsp','gsw','trc','ph','bsw','shim','psp','pdec','pwid'].forEach(n=>U[n]=g.getUniformLocation(pr,n));
+  ['res','t','amp','k','w','disp','lvl','c','pu','warm','cA','cB','sr','sc','sk','pc','gr','gs','gsoft','tsp','gsw','trc','ph','bsw','shim','psp','pdec','pwid','lgt','ambf'].forEach(n=>U[n]=g.getUniformLocation(pr,n));
   GL=g;document.body.classList.add('gl');
 })();
 // wrap every word of the paragraph so each one can ride the wave
@@ -2140,8 +2147,8 @@ const words=[];
 })();
 function measureWords(){words.forEach(o=>{const r=o.el.getBoundingClientRect(),m=new DOMMatrixReadOnly(getComputedStyle(o.el).transform);o.x=r.left+r.width/2-m.m41;o.y=r.top+r.height/2-m.m42})}
 addEventListener('scroll',measureWords,{passive:true});
-var PSP=430,PDEC=.9,PWID=16200,IBOOST=0,KNOW=.01,WCX=0,WCY=0;
-function Hjs(px,py,t,k,w,cx,cy){const r=Math.hypot(px-cx,py-cy);let h=.35*Math.sin(k*r-WPH)*Math.exp(-r*.0009)+VC.bsw*Math.sin(k*.32*r-WPH*.45)*Math.exp(-r*.0005);
+var PSP=430,PDEC=.9,PWID=16200,IBOOST=0,KNOW=.01,WCX=0,WCY=0,AMBF=1;
+function Hjs(px,py,t,k,w,cx,cy){const r=Math.hypot(px-cx,py-cy);let h=.35*AMBF*Math.sin(k*r-WPH)*Math.exp(-r*.0009)+VC.bsw*Math.sin(k*.32*r-WPH*.45)*Math.exp(-r*.0005);
   for(const p of pulses){const age=t-p.t0;if(age<0||age>12)continue;const rr=p.x==null?r:Math.hypot(px-p.x,py-p.y);const x=rr-age*PSP;h+=p.a*Math.exp(-x*x/PWID)*Math.sin(k*1.3*x)*Math.exp(-age*PDEC)}
   for(const q of SRC){if(q.a<.01)continue;const r2=Math.hypot(px-q.x,py-q.y);h+=q.a*Math.sin(q.k*r2-q.w*t)*Math.exp(-r2*q.d)}return h}
 // three listening wells: bass (low left, long slow waves), voice (centre right, medium), treble (top right, fine fast ripples)
@@ -2195,7 +2202,10 @@ function drawWave(t,bass,now,bright){
   VC.shim=ease(VC.shim,playing&&!RMQ?S.mTre*tre*.22:0,.02,.25);
   // brightness → ring spacing
   const kfT=playing?1+S.mBright*(bright||0)*1.1+DR.shock*.5:1;DR.kf=ease(DR.kf,kfT,.5,.5);
-  const k=S.freq*0.0004*DR.kf;KNOW=k;
+  const QT=HOME&&!playing;   // the tuned mouse ripple only lives in the quiet state; with a song on, everything is as before
+  const k=(QT?RT.k:S.freq*0.0004)*DR.kf;KNOW=k;
+  if(HOME&&!pulses.some(p=>p.intro)){if(QT){PSP=RT.spread;PDEC=RT.fade;PWID=RT.ringW*RT.ringW}else{PSP=430;PDEC=.9;PWID=16200}}
+  AMBF=QT?RT.ambient:1;
   // BPM → flow speed
   const w=S.speed*2.2*Math.pow(bpmF,S.mBpm)*(1+DR.shock*.4);
   VC.m={mLoud:I,mBass:bass,mBeat:VC.beat,mTre:tre,mBright:bright||0,mBpm:Math.min(1,(vb.bpm||0)/180),mVoice:feat.mid||0,mBuild:vb.build||0,mPeak:Math.max(DR.kick,DR.shock)};
@@ -2204,9 +2214,9 @@ function drawWave(t,bass,now,bright){
   if(!panel.hidden&&(!VC._t||now-VC._t>60)){VC._t=now;MV.forEach(k=>{const el=document.getElementById('mt-'+k);if(el)el.style.setProperty('--v',Math.round(Math.min(1,VC.m[k]||0)*100)+'%')})}
   // the centre glides to a new spot every 8 beats
   DR.cx=S.cx;DR.cy=S.cy;   // the centre stays put
-  MO.ex+=(MO.x-MO.ex)*.03;MO.ey+=(MO.y-MO.ey)*.03;   // the centre drifts after the pointer
-  const cx=W/2+DR.cx*W/2+MO.ex*W*.3,cy=H/2+DR.cy*H/2+MO.ey*H*.3;
-  const target=RMQ?0:(playing?0.25+bass*.45+(typeof SI!=='undefined'?SI.i:0)*.7:0.08);
+  if(playing){MO.x=0;MO.y=0}MO.ex+=(MO.x-MO.ex)*RT.follow;MO.ey+=(MO.y-MO.ey)*RT.follow;   // the centre drifts after the pointer (reach 0 = stays put)
+  const cx=W/2+DR.cx*W/2+MO.ex*W*RT.reach,cy=H/2+DR.cy*H/2+MO.ey*H*RT.reach;
+  const target=RMQ?0:(playing?0.25+bass*.45+(typeof SI!=='undefined'?SI.i:0)*.7:(HOME?RT.rest:0.08));
   // colour bleed: loudness → strength, build → spread, key → soft & wide (major) or tight & deep (minor), bass → sway
   MAP.gr+=((playing?.8+S.mVoice*(feat.mid||0)*.6+DR.shock*.3:1)-MAP.gr)*.03;
   MAP.gs+=((playing?.75+S.mVoice*(feat.mid||0)*.5:1)-MAP.gs)*.04;
@@ -2214,7 +2224,7 @@ function drawWave(t,bass,now,bright){
   MAP.swx*=.95;MAP.swy*=.95;
   MAP.disp+=((playing?S.disp+S.mBuild*(vb.build||0)*.7:S.disp)-MAP.disp)*.05;
   lvlS+= (target-lvlS)*0.04;
-  if(GL){const g=GL;g.uniform2f(U.res,cv.width,cv.height);g.uniform1f(U.t,t);g.uniform1f(U.amp,(playing||IBOOST>0)?Math.max(DR.amp,IBOOST*.05,window.CB||0):(window.CB||0));g.uniform1f(U.k,k);g.uniform1f(U.w,w);g.uniform1f(U.disp,MAP.disp);g.uniform1f(U.gr,MAP.gr);g.uniform1f(U.gs,MAP.gs);g.uniform1f(U.gsoft,MAP.soft);g.uniform1f(U.tsp,(typeof V!=='undefined'&&V.bpm)?Math.max(.6,Math.min(1.8,V.bpm/110)):1);g.uniform2f(U.gsw,MAP.swx,MAP.swy);g.uniform1f(U.ph,WPH);g.uniform1f(U.bsw,VC.bsw);g.uniform1f(U.shim,VC.shim);g.uniform1f(U.psp,PSP);g.uniform1f(U.pdec,PDEC);g.uniform1f(U.pwid,PWID);{const r=statement.getBoundingClientRect();if(IBOOST>0)g.uniform4f(U.trc,-999,-999,0,0);else g.uniform4f(U.trc,r.left,r.top,r.width,r.height)}g.uniform1f(U.lvl,Math.max(lvlS,IBOOST));g.uniform2f(U.c,cx,cy);g.uniform1f(U.warm,0);g.uniform3fv(U.cA,window.SC?SC.a:COL.a);g.uniform3fv(U.cB,window.SC?SC.b:COL.b);
+  if(GL){const g=GL;g.uniform2f(U.res,cv.width,cv.height);g.uniform1f(U.t,t);g.uniform1f(U.amp,(playing||IBOOST>0)?Math.max(DR.amp,IBOOST*.05,window.CB||0):Math.max(window.CB||0,HOME?RT.ambient*.06:0));g.uniform1f(U.lgt,QT?RT.light:1);g.uniform1f(U.ambf,AMBF);g.uniform1f(U.k,k);g.uniform1f(U.w,w);g.uniform1f(U.disp,MAP.disp);g.uniform1f(U.gr,MAP.gr);g.uniform1f(U.gs,MAP.gs);g.uniform1f(U.gsoft,MAP.soft);g.uniform1f(U.tsp,(typeof V!=='undefined'&&V.bpm)?Math.max(.6,Math.min(1.8,V.bpm/110)):1);g.uniform2f(U.gsw,MAP.swx,MAP.swy);g.uniform1f(U.ph,WPH);g.uniform1f(U.bsw,VC.bsw);g.uniform1f(U.shim,VC.shim);g.uniform1f(U.psp,PSP);g.uniform1f(U.pdec,PDEC);g.uniform1f(U.pwid,PWID);{const r=statement.getBoundingClientRect();if(IBOOST>0)g.uniform4f(U.trc,-999,-999,0,0);else g.uniform4f(U.trc,r.left,r.top,r.width,r.height)}g.uniform1f(U.lvl,Math.max(lvlS,IBOOST));g.uniform2f(U.c,cx,cy);g.uniform1f(U.warm,0);g.uniform3fv(U.cA,window.SC?SC.a:COL.a);g.uniform3fv(U.cB,window.SC?SC.b:COL.b);
     const arr=new Float32Array(32);for(let i=0;i<8;i++){const p=pulses[i];arr[i*4]=p?p.t0:-99;arr[i*4+1]=p?p.a:0;arr[i*4+2]=p&&p.x!=null?p.x:-1;arr[i*4+3]=p&&p.y!=null?p.y:-1}g.uniform4fv(U.pu,arr);
     const sa=new Float32Array(12),ca=new Float32Array(9),ka=new Float32Array(9);SRC.forEach((q,i)=>{sa.set([q.x,q.y,q.a,0],i*4);ca.set(q.col,i*3);ka.set([q.k,q.w,q.d],i*3)});
     const pca=new Float32Array(24);for(let i=0;i<8;i++){const p=pulses[i];if(p&&p.col)pca.set(p.col,i*3)}g.uniform3fv(U.pc,pca);g.uniform4fv(U.sr,sa);g.uniform3fv(U.sc,ca);g.uniform3fv(U.sk,ka);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
@@ -2742,14 +2752,14 @@ nipPick=function(h,L,loud){h=((h%360)+360)%360;const warm=V.major>.5;let best=NI
 function dropBurst(){DR.shock=1;pulses.push({t0:(performance.now()-t0)/1000,a:.95});if(pulses.length>8)pulses.shift()}
 // the water follows the pointer: moving the mouse leaves a trail of small ripples, and the centre drifts after it
 document.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||RMQ||!document.documentElement.dataset.home)return;   // preview only: ?home=n1|n2|n3
+  if(e.pointerType!=='mouse'||RMQ||!HOME||playing)return;   // preview only: ?home=n1|n2|n3
   MO.x=e.clientX/innerWidth-.5;MO.y=e.clientY/innerHeight-.5;
   const now=performance.now(),d=Math.hypot(e.clientX-MO.lx,e.clientY-MO.ly);
-  if(now-MO.lt<(playing?260:130)||d<36||pulses.some(p=>p.intro))return;
+  if(now-MO.lt<RT.interval||d<RT.minDist||pulses.some(p=>p.intro))return;
   MO.lt=now;MO.lx=e.clientX;MO.ly=e.clientY;
-  pulses.push({t0:(now-t0)/1000,a:Math.min(.6,.22+d/500),x:e.clientX,y:e.clientY,mouse:1});
+  pulses.push({t0:(now-t0)/1000,a:Math.min(RT.maxA,RT.baseA+d*RT.speedGain),x:e.clientX,y:e.clientY,mouse:1});
   if(pulses.length>8){const i=pulses.findIndex(p=>p.mouse);pulses.splice(i<0?0:i,1)}
-  lvlS=Math.max(lvlS,.55);window.CB=Math.max(window.CB||0,.05);
+  lvlS=Math.max(lvlS,RT.level);window.CB=Math.max(window.CB||0,RT.depth);
 },{passive:true});
 // interaction: tap the water anywhere empty and a ripple starts there
 document.addEventListener('pointerdown',e=>{
@@ -2868,7 +2878,7 @@ burst.addEventListener('mouseout',e=>{const n=e.target.closest('.node');if(n&&!(
   const isOn=()=>!!document.querySelector('#bar .b3 button.on,#mic[aria-pressed=true],#music[aria-pressed=true]');
   let ws=[],tot=0,start=0,was=false,sc=0,ph=0,lastP=0,fr=0,prog=0,lastT=0,avgA=0,lastKick=0,buf=null,floor=.002,avgS=0;
   const collect=()=>{ws=[...st.querySelectorAll('.w')];tot=ws.reduce((a,w)=>a+w.textContent.length,0)||1};
-  const loop=now=>{requestAnimationFrame(loop);if(window.CB){window.CB*=.975;if(window.CB<.001)window.CB=0}
+  const loop=now=>{requestAnimationFrame(loop);if(window.CB){window.CB*=HOME&&!playing?RT.calm:.975;if(window.CB<.001)window.CB=0}
     const on=isOn();
     if(on&&!was){collect();start=now;lastP=0;prog=0;lastT=now;avgA=0;avgS=0;floor=.002;document.querySelectorAll('#statement .ph.lit').forEach(x=>x.classList.remove('lit'));B.classList.add('reading')}
     if(!on&&was){B.classList.remove('reading');hideNP();ws.forEach(w=>w.style.removeProperty('--fp'));st.style.filter=''}
