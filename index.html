@@ -1444,6 +1444,16 @@ body[data-theme=lab] #ripple{filter:none;mix-blend-mode:normal}
 body[data-theme=lab]:has(#mic[aria-pressed=true]) #ripple,body[data-theme=lab]:has(#music[aria-pressed=true]) #ripple,body[data-theme=lab]:has(#bar .b3 button.on) #ripple{opacity:1}
 body[data-theme=lab]:has(#mic[aria-pressed=true]) .fx.lab,body[data-theme=lab]:has(#music[aria-pressed=true]) .fx.lab,body[data-theme=lab]:has(#bar .b3 button.on) .fx.lab{opacity:1;transition:opacity 2.4s ease}
 .statement .sec{font-size:.42em;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+html[data-home] body[data-type=plain] .statement{--measure:760px;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+html[data-home] .statement p{margin-bottom:1.15em}
+html[data-home] .statement .ph{font-weight:600}
+html[data-home] .statement .dim,html[data-home] .statement .dim .w{color:#6B675E!important}
+html[data-home] .statement .pl{font-size:.86em;margin-top:1.8em}
+html[data-home=n2] body[data-type=plain] .statement{--measure:680px;font-size:clamp(18px,1.6vw,23px);line-height:1.45}
+html[data-home=n3] body[data-type=plain] .statement{font-size:clamp(18px,1.55vw,22px)}
+html[data-home=n3] body[data-type=plain]:not(.reading) .statement :is(.sec,.sec .w){color:#4a4740!important}
+html[data-home] .statement .ph{white-space:nowrap}
+html[data-home=n3] .statement .sec{font-size:.74em;letter-spacing:0;text-transform:none;line-height:1.35;display:inline-block;max-width:34em;margin-bottom:.25em}
 </style>
 </head>
 <body data-theme="lab" data-type="plain" data-nav="seg" class="enter en-ripple final">
@@ -1466,6 +1476,30 @@ body[data-theme=lab]:has(#mic[aria-pressed=true]) .fx.lab,body[data-theme=lab]:h
     <p hidden><span class="sg" data-seg="s7"></span></p>
     <p class="closing" hidden></p>
   </div>
+<script>/* home narrative previews: ?home=n1|n2|n3 (default = live) */
+(function(){var v;try{v=new URLSearchParams(location.search).get("home")}catch(e){}if(!/^n[123]$/.test(v||""))return;
+document.documentElement.dataset.home=v;
+var P=function(k,n,i){return '<span class="ph" role="button" tabindex="0" data-k="'+k+'">'+n+'<sup>0'+i+'</sup></span>'},S=function(t,c){return '<span class="sg'+(c?' '+c:'')+'">'+t+'</span>'};
+var m=P("mimo","MiMo",1),st=P("steeped","Steeped",2),dt=P("trail","Decision Trail",3);
+var L1="I love how design changes what people notice, so they see differently, and sometimes act differently.",L2="I care about the intention behind that change.",L3="I know how to design with good intention, and I know how much AI can harm, and how much it can help.",L4="So I want to be part of it. I know I can make something delightful.",L6="Below are pieces from play, before the scientist steps in.";
+var play=P("miscast","MisCast",4)+S(" · ")+P("ot","Object Timer",5)+S(" · ")+P("fifty","Fifty Something",6)+S(" · ")+P("ltd","Let Time Dream",7);
+var tail='<p hidden><span class="sg" data-seg="s7"></span></p><p class="closing" hidden></p>',h="";
+if(v=="n1"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
++'<p>'+S(L1)+'<br>'+m+S(" · sharing across time zones","dim")+'</p>'
++'<p>'+S(L2)+'<br>'+st+S(" · self-care for new moms","dim")+'</p>'
++'<p>'+S(L3)+'<br>'+dt+S(" · conversation design for Claude","dim")+'</p>'
++'<p>'+S(L4)+'</p>'
++'<p class="pl">'+S(L6)+'<br>'+play+'</p>'}
+if(v=="n2"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
++'<p>'+S(L1+" ")+m+S(" "+L2+" ")+st+S(" "+L3+" ")+dt+'</p>'
++'<p>'+S(L4)+'</p>'
++'<p class="pl">'+S(L6)+'<br>'+play+'</p>'}
+if(v=="n3"){h='<p>'+S("I'm Ying, a product designer.")+'</p>'
++'<p>'+S(L1,"sec")+'<br>'+m+S(" · sharing across time zones")+'</p>'
++'<p>'+S(L2,"sec")+'<br>'+st+S(" · self-care for new moms")+'</p>'
++'<p>'+S(L3,"sec")+'<br>'+dt+S(" · conversation design for Claude")+'</p>'
++'<p class="pl">'+S(L4+" "+L6,"sec")+'<br>'+play+'</p>'}
+document.getElementById("statement").innerHTML=h+tail})();</script>
 </main>
 
 <div class="bar" id="bar" data-v="a" role="region" aria-label="Music">
@@ -2054,6 +2088,7 @@ let fbuf=null,avg=0,lastBeat=0,beatCount=0,deliverIdx=0,userHold=false,rngState=
 const order=['mimo','steeped','trail','ot','fifty','ltd','miscast'];
 const cv=document.getElementById('ripple');
 const pulses=[];
+const MO={x:0,y:0,ex:0,ey:0,lx:0,ly:0,lt:0};
 
 // ---------- wave surface (shared by shader + words) ----------
 const DPR=Math.min(devicePixelRatio||1,1.5);
@@ -2069,7 +2104,7 @@ vec3 bg(vec2 p){vec2 a=vec2(res.x/res.y,1.);vec2 a2=a;vec2 uv=p/res;
  float g1=exp(-pow(distance(uv*a,(vec2(.02,.74)+gsw)*a)/(.40*gr),gsoft));
  float g2=exp(-pow(distance(uv*a,(vec2(.98,.22)-gsw*.7)*a)/(.34*gr),gsoft));
  vec3 col=vec3(.965,.961,.945);col=mix(col,cB,g2*.76*gs);col=mix(col,cA,g1*.7*gs);
- for(int i=0;i<8;i++){if(pu[i].z<0.)continue;float age=t-pu[i].x;if(age<0.||age>6.)continue;vec2 q=pu[i].zw/res;float rad=.06+min(age*tsp,2.5)*.11;
+ for(int i=0;i<8;i++){if(pu[i].z<0.||pc[i].r+pc[i].g+pc[i].b<.01)continue;float age=t-pu[i].x;if(age<0.||age>6.)continue;vec2 q=pu[i].zw/res;float rad=.06+min(age*tsp,2.5)*.11;
    float gi=exp(-pow(distance(uv*a2,q*a2)/rad,2.));col=mix(col,pc[i],gi*.72*smoothstep(6.,1.5,age)*smoothstep(0.,.25,age));}
  return col;}
 void main(){vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/${DPR.toFixed(3)};
@@ -2169,7 +2204,8 @@ function drawWave(t,bass,now,bright){
   if(!panel.hidden&&(!VC._t||now-VC._t>60)){VC._t=now;MV.forEach(k=>{const el=document.getElementById('mt-'+k);if(el)el.style.setProperty('--v',Math.round(Math.min(1,VC.m[k]||0)*100)+'%')})}
   // the centre glides to a new spot every 8 beats
   DR.cx=S.cx;DR.cy=S.cy;   // the centre stays put
-  const cx=W/2+DR.cx*W/2,cy=H/2+DR.cy*H/2;
+  MO.ex+=(MO.x-MO.ex)*.03;MO.ey+=(MO.y-MO.ey)*.03;   // the centre drifts after the pointer
+  const cx=W/2+DR.cx*W/2+MO.ex*W*.3,cy=H/2+DR.cy*H/2+MO.ey*H*.3;
   const target=RMQ?0:(playing?0.25+bass*.45+(typeof SI!=='undefined'?SI.i:0)*.7:0.08);
   // colour bleed: loudness → strength, build → spread, key → soft & wide (major) or tight & deep (minor), bass → sway
   MAP.gr+=((playing?.8+S.mVoice*(feat.mid||0)*.6+DR.shock*.3:1)-MAP.gr)*.03;
@@ -2704,6 +2740,17 @@ nipPick=function(h,L,loud){h=((h%360)+360)%360;const warm=V.major>.5;let best=NI
 
 // a drop sends one big ring out from the centre
 function dropBurst(){DR.shock=1;pulses.push({t0:(performance.now()-t0)/1000,a:.95});if(pulses.length>8)pulses.shift()}
+// the water follows the pointer: moving the mouse leaves a trail of small ripples, and the centre drifts after it
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||RMQ)return;
+  MO.x=e.clientX/innerWidth-.5;MO.y=e.clientY/innerHeight-.5;
+  const now=performance.now(),d=Math.hypot(e.clientX-MO.lx,e.clientY-MO.ly);
+  if(now-MO.lt<(playing?260:130)||d<36||pulses.some(p=>p.intro))return;
+  MO.lt=now;MO.lx=e.clientX;MO.ly=e.clientY;
+  pulses.push({t0:(now-t0)/1000,a:Math.min(.6,.22+d/500),x:e.clientX,y:e.clientY,mouse:1});
+  if(pulses.length>8){const i=pulses.findIndex(p=>p.mouse);pulses.splice(i<0?0:i,1)}
+  lvlS=Math.max(lvlS,.55);window.CB=Math.max(window.CB||0,.05);
+},{passive:true});
 // interaction: tap the water anywhere empty and a ripple starts there
 document.addEventListener('pointerdown',e=>{
   if(e.target.closest('.ph,#burst .node,.musicbar,.bar,.barpick,#coach,#panel,nav,button,input,label,a'))return;
