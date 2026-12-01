@@ -2986,7 +2986,7 @@ body.open #lvCount,body.open #lv{opacity:0;pointer-events:none}
 /* phone nav · Capsule: one row that folds while music plays (like the iOS mini player) and opens when it stops.
    Open: song card on top, Songs + Add below, Yours on the right. Folded: songs circle · song capsule · mic. */
 #mnav,#mmenu{display:none}
-@media (max-width:720px){
+@media (max-width:720px),(min-width:700px) and (max-height:620px) and (min-aspect-ratio:13/10){
  #bar,#lvCount,#navcue{display:none!important}
  #mnav{display:block;position:fixed;z-index:5;left:0;right:0;bottom:env(safe-area-inset-bottom);height:0;transition:opacity .3s}
  body.open #mnav{opacity:.35}
@@ -3034,6 +3034,13 @@ body.open #lvCount,body.open #lv{opacity:0;pointer-events:none}
  #np{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.2,1),bottom .35s cubic-bezier(.2,.9,.2,1)}
  #lv{bottom:calc(74px + env(safe-area-inset-bottom))}
  #np{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+}
+/* iPhone Duo open: the same phone music bar, phone-wide in the centre; on the left page once a project is open */
+@media (min-width:700px) and (max-height:620px) and (min-aspect-ratio:13/10){
+ #mnav,#mmenu{left:calc(50vw - 215px);right:calc(50vw - 215px)}
+ #mmenu{left:calc(50vw - 201px);right:calc(50vw - 201px)}
+ body.open #mnav{opacity:1;left:8px;right:calc(50vw + 8px)}
+ body.open #mmenu{left:22px;right:calc(50vw + 22px)}
 }
 @media (prefers-reduced-motion:reduce){#mnav *,#mmenu{transition:none!important;animation:none!important}}
 </style>
