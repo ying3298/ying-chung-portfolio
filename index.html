@@ -2041,6 +2041,9 @@ function close(){
 function soonClose(){clearTimeout(openT);if(pinned||document.body.classList.contains('arranging'))return;clearTimeout(closeT);closeT=setTimeout(close,420)}
 
 const hoverable=matchMedia('(hover:hover)').matches;
+// a click or tap on a project title goes straight to its case study; hover still previews the card.
+// The About logo and projects without a case study yet keep the card.
+function straightToCS(k){const p=P[k];if(k==='about'||!p||p.wip||typeof openCS!=='function')return false;clearTimeout(openT);openCS(k);return true}
 function bindPh(el){
   el.setAttribute('aria-expanded','false');
   el.setAttribute('aria-label',el.textContent.replace(/\d+$/,'')+' — '+P[el.dataset.k].name);
@@ -2051,10 +2054,10 @@ function bindPh(el){
   // touch: open on the tap itself (focus + the follow-up click used to open then close the card)
   el.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse')el._down=performance.now()});
   el.addEventListener('pointerup',ev=>{if(ev.pointerType==='mouse')return;ev.preventDefault();window._phTap=performance.now();
-    const k=el.dataset.k;if(current===k&&pinned){pinned=null;close()}else{pinned=k;current=null;open(k,el,ev)}});
+    const k=el.dataset.k;if(straightToCS(k))return;if(current===k&&pinned){pinned=null;close()}else{pinned=k;current=null;open(k,el,ev)}});
   el.addEventListener('focus',()=>{if(document.body.classList.contains('arranging'))return;if(performance.now()-(el._down||0)<900)return;pinned=null;open(el.dataset.k,el)});
   el.addEventListener('blur',soonClose);
-  el.addEventListener('click',ev=>{ev.stopPropagation();if(performance.now()-(window._phTap||0)<900)return;if(current===el.dataset.k&&pinned){pinned=null;close()}else{pinned=el.dataset.k;current=null;open(el.dataset.k,el,ev)}});
+  el.addEventListener('click',ev=>{ev.stopPropagation();if(performance.now()-(window._phTap||0)<900)return;if(straightToCS(el.dataset.k))return;if(current===el.dataset.k&&pinned){pinned=null;close()}else{pinned=el.dataset.k;current=null;open(el.dataset.k,el,ev)}});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
 }
 phs.forEach(bindPh);
