@@ -499,9 +499,10 @@ body.dark .lk:hover{background:rgba(255,255,255,.1);}
   .mv-tabs{position:relative;left:auto;top:auto;order:-2;}
   .mv-tabs button{padding:8px 12px 8px 8px;font-size:13px;}
   .mv-hint{display:none;}
-  .mv-set{position:static;display:none;width:100%;}
+  .mv-set{position:relative;display:none;width:100%;}
   .mv-set.on{display:flex;flex-direction:column;align-items:center;gap:6px;}
-  .mv-set .fl:not(.mv-hd):not(.mv-ph){display:none!important;}
+  /* the screen recording stays on phones: it sits on the phone picture (placed by placeScr) */
+  .mv-set .fl:not(.mv-hd):not(.mv-ph):not(.mv-scr){display:none!important;}
   .mv-set .mv-hd{position:static!important;text-align:center;}
   .mv-set .mv-hd img{margin:6px auto 0!important;}
   .mv-set .mv-ph{position:static!important;width:min(86%,340px)!important;}
@@ -3435,9 +3436,15 @@ route();
     var avail=innerHeight-32-textH-32;
     root.style.setProperty('--k', Math.max(.5,Math.min(1.3,w/1040,avail/600)));
   }
+  /* phones stack the stage, so the recording is re-anchored onto the phone picture: same perspective, scaled to the picture */
+  function placeScr(){ sets.forEach(function(s){ var scr=s.querySelector('.mv-scr'), ph=s.querySelector('.mv-ph'); if(!scr||!ph) return;
+    if(!scr.dataset.m) scr.dataset.m=scr.style.transform;
+    if(narrow()){ var w=ph.offsetWidth; if(!w) return; var L=parseFloat(ph.style.left)||0, T=parseFloat(ph.style.top)||0, W0=parseFloat(ph.style.width)||435, k=w/W0;
+      scr.style.left=ph.offsetLeft+'px'; scr.style.top=ph.offsetTop+'px'; scr.style.transform='scale('+k+') translate('+(-L)+'px,'+(-T)+'px) '+scr.dataset.m; }
+    else { scr.style.left=''; scr.style.top=''; scr.style.transform=scr.dataset.m; } }); }
   function topOff(){ return parseFloat(wrap.style.getPropertyValue('--mv-top'))||0; }
   function layout(){
-    scale();
+    scale(); placeScr();
     if(narrow()){ wrap.style.height=''; return; }
     var vh=innerHeight, h=pin.offsetHeight, top=Math.max(16,Math.round((vh-h)/2));
     wrap.style.setProperty('--mv-top', top+'px');
@@ -3449,7 +3456,7 @@ route();
     tabs.forEach(function(t){ var on=t.dataset.f===f; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
     sets.forEach(function(s){ var on=s.dataset.f===f; s.classList.toggle('on', on); var v=s.querySelector('.mv-scr video'); if(!v) return;
       v.loop=!narrow(); if(on && !small()){ if(v.preload!=='auto'){ v.preload='auto'; v.load(); } try{ v.currentTime=0; }catch(e){} v.play().catch(function(){}); } else { v.pause(); } });
-    held=performance.now(); if(typeof setP==='function') setP(0);
+    placeScr(); held=performance.now(); if(typeof setP==='function') setP(0);
   }
   function range(){ return Math.max(1, wrap.offsetHeight-pin.offsetHeight); }
   /* phones: the three flows play in turn. Each step plays its whole screen recording, then hands over to the next,
@@ -3466,6 +3473,7 @@ route();
       if(v.currentTime>=v.duration-.3){ autoNext(); return; } }
     else { p=(now-held)/7000; if(p>=1){ autoNext(); return; } }
     setP(p); }
+  sets.forEach(function(s){ var ph=s.querySelector('.mv-ph'); if(ph) ph.addEventListener('load',placeScr); });
   sets.forEach(function(s){ var v=s.querySelector('.mv-scr video'); if(v){ v.addEventListener('ended',function(){ if(narrow()&&s.classList.contains('on')) autoNext(); }); } });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting;
     if(seen && narrow() && !small()){ held=performance.now(); go(cur); var v=curVid(); if(v){ v.loop=false; v.play().catch(function(){}); } if(!raf) raf=requestAnimationFrame(tick); } }); },{threshold:.15}).observe(root); }
