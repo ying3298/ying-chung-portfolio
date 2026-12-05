@@ -2252,7 +2252,7 @@ function ensureCtx(){
   ac=new (window.AudioContext||window.webkitAudioContext)();
   analyser=ac.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=0.78;
   master=ac.createGain();master.gain.value=0.55;
-  master.connect(analyser);outG=ac.createGain();outG.gain.value=1;master.connect(outG);outG.connect(ac.destination);
+  master.connect(analyser);outG=ac.createGain();outG.gain.value=1;master.connect(outG);duckG=ac.createGain();duckG.gain.value=document.body.classList.contains('cs-open')?DUCK:1;outG.connect(duckG);duckG.connect(ac.destination);
   // Safari only runs nodes that lead to the speakers: a silent tap keeps the analyser (and the mic) alive
   {const sink=ac.createGain();sink.gain.value=0;analyser.connect(sink);sink.connect(ac.destination)}
   // iPhone can interrupt audio when the mic opens or a call comes in: wake it on the next touch
@@ -2305,6 +2305,9 @@ function audioRoute(kind){try{if(navigator.audioSession)navigator.audioSession.t
     iosKeep.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}iosKeep.play().catch(()=>{})}catch(e){}}
 function startDemo(auto){if(!auto)audioRoute('play');ensureCtx();stopAll();ac.resume();silent=false;document.body.classList.remove('silent');if(outG){outG.gain.cancelScheduledValues(ac.currentTime);outG.gain.setValueAtTime(1,ac.currentTime)}if(!auto){autoPending=false;master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.55,ac.currentTime)}else{master.gain.setValueAtTime(0,ac.currentTime);master.gain.linearRampToValueAtTime(.42,ac.currentTime+4)}nextT=ac.currentTime+.05;step=0;demoTimer=setInterval(schedule,40);schedule();mode='demo';setPlaying(true,'Built-in loop')}
 var autoPending=false,outG=null,silent=false;
+// reading a case study: the music steps back (speakers only; the analyser, so the ripple, still hears it at full level)
+var duckG=null;const DUCK=.18;
+function duck(on){if(!duckG||!ac)return;const t=ac.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setValueAtTime(duckG.gain.value,t);duckG.gain.linearRampToValueAtTime(on?DUCK:1,t+(on?.8:1.2))}
 function startSilent(){startDemo();silent=true;outG.gain.setValueAtTime(0,ac.currentTime);document.body.classList.add('silent');labelBar();if(songEl)songEl.textContent='No sound · moving to my loop'}
 function soundOn(){if(!outG)return;audioRoute('play');silent=false;document.body.classList.remove('silent');outG.gain.cancelScheduledValues(ac.currentTime);outG.gain.setValueAtTime(0,ac.currentTime);outG.gain.linearRampToValueAtTime(1,ac.currentTime+1.5);labelBar()}
 function autoStart(){if(playing||CONFIG.autoplay===false)return;startDemo(true);autoPending=true;document.body.classList.add('auto-on');
@@ -2848,11 +2851,11 @@ addEventListener('resize',barRoom);setTimeout(barRoom,50);
 document.getElementById('cs-veil').addEventListener('click',e=>{e.stopPropagation();closeCS()});
 function showCS(p){barRoom();
   document.getElementById('cs-kick').innerHTML=`<b>${p.n}</b> · ${esc(p.kind)}`;
-  csEl.hidden=false;document.body.classList.add('cs-open');userHold=true;
+  csEl.hidden=false;document.body.classList.add('cs-open');userHold=true;duck(true);
   fitFrame();requestAnimationFrame(()=>requestAnimationFrame(()=>{csEl.classList.add('in');fitFrame()}));
   setTimeout(()=>{csBody.focus({preventScroll:true});fitFrame()},60);
 }
-function closeCS(){if(csEl.hidden)return;csEl.classList.remove('in');document.body.classList.remove('cs-open');userHold=false;
+function closeCS(){if(csEl.hidden)return;csEl.classList.remove('in');document.body.classList.remove('cs-open');userHold=false;duck(false);
   csBody.querySelectorAll('video').forEach(v=>v.pause());setTimeout(()=>{csEl.hidden=true;csBody.innerHTML=''},RMQ?0:520);
   if(csFrom&&csFrom.focus)csFrom.focus({preventScroll:true})}
 document.getElementById('cs-x').addEventListener('click',e=>{e.stopPropagation();closeCS()});
