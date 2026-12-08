@@ -43,6 +43,12 @@ th{font-weight:600;color:var(--ink-2);font-size:13px}
 .proj dd{margin:0}
 .proj .hook{font-size:20px;line-height:1.4;max-width:720px}
 .bridge{border-left:3px solid var(--ink);padding-left:16px;margin:20px 0}
+.summary{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:28px 0 0;max-width:760px}
+.summary p{margin:0 0 10px}.summary p:last-child{margin:0}
+details{border-top:1px solid var(--rule);padding:14px 0;margin-top:18px}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details[open] summary{margin-bottom:12px}
 footer{border-top:1px solid var(--rule);padding:48px 0 72px;font-size:15px}
 footer a{margin-right:20px}
 @media (max-width:640px){
@@ -58,49 +64,54 @@ footer a{margin-right:20px}
 
 <section id="top">
   <p class="eyebrow">For the EDEN team at OXMAN · Ying Chung, product designer, Brooklyn</p>
-  <h1>Who is EDEN's first user? My first guess, and how I'd find out.</h1>
-  <p class="lede">Your posting asks the first designer to identify the first user and their workflow, so I started there. From public information, my guess is a site planning lead at a logistics developer, not an ecologist. I built a working prototype to test that guess: set goals, lock areas, and ask "how sure?" on any number. It is my concept, not an OXMAN product, and its numbers are samples.</p>
+  <h1>How I'd start the first job of this role: finding EDEN's first user.</h1>
+  <p class="lede">Your posting asks the first designer to identify the first user and their workflow. I'm on the outside, with only public information, so this isn't a plan for how you should work. It's how I would begin, and what I'd want to learn from you.</p>
+
+  <div class="summary">
+    <p><strong>The question:</strong> who uses EDEN first, and what would make them trust a plan they didn't draw?</p>
+    <p><strong>My starting guess:</strong> a site planning lead at a logistics developer, not an ecologist. <span class="hyp">[hypothesis]</span></p>
+    <p><strong>How I'd find out:</strong> one-on-one sessions first, then possibly a co-design session with the people around the decision.</p>
+    <p><strong>A research prototype:</strong> something concrete to react to in those sessions. My concept, not an OXMAN product; its numbers are samples.</p>
+    <p><strong>What I don't know:</strong> your web demos, your clients, and what your applied technology team has already learned.</p>
+  </div>
+
   <div class="btns">
-    <a class="btn primary" href="prototype.html">Try the prototype →</a>
-    <a class="btn" href="#first-user">Why this user ↓</a>
+    <a class="btn primary" href="#problem">Read the reasoning ↓</a>
+    <a class="btn" href="prototype.html">Try the prototype →</a>
   </div>
 </section>
 
-<section id="first-user">
-  <span class="tag">01 · EDEN concept</span>
-  <h2>The first-user guess</h2>
+<section id="problem">
+  <span class="tag">01 · EDEN, a starting point</span>
+  <h2>The problem, and my starting guess</h2>
   <p>My guess is a site planning lead at a logistics and industrial developer. Call them Dana. <span class="hyp">[hypothesis]</span></p>
-
-  <h3>Why this guess</h3>
   <ul>
     <li>EDEN's roles page lists logistics campuses first among its project types, and names developers, landowners and operators as clients. <span class="pub">[public]</span></li>
-    <li>OXMAN partners with Goodman Group, a listed logistics and industrial developer. <span class="pub">[public]</span></li>
     <li>The posting asks for a tool non-experts can use. Dana knows cost, schedule and permits, but not species or habitat. <span class="hyp">[hypothesis]</span></li>
   </ul>
-
   <p><strong>Dana's decision:</strong> pick one green-space plan for a campus of about 20 hectares before it goes for approval, then explain it to a manager on one page. <span class="hyp">[hypothesis]</span> EDEN explores about 60,000 site configurations on average <span class="pub">[public]</span>, so nobody can read them one by one.</p>
 
-  <p><strong>What the prototype tries:</strong> Dana sets what matters, keeps some areas as they are, compares a few plans, and asks "why?" about any number. The answer says what the number is based on, how sure it is, and what is still uncertain. Uncertain items go back to the ecology team. That marks the line between self-serve and where EDEN staff are still needed.</p>
+  <h3>What I don't know</h3>
+  <ul>
+    <li>The current web demos your posting mentions. I haven't seen them.</li>
+    <li>Who your clients are today, and who on their side uses EDEN's work.</li>
+    <li>What your applied technology team has already learned on live projects.</li>
+  </ul>
+  <p>Any of these could change the guess. That's why the next part is about how I'd find out, not what I'd build.</p>
 
-  <figure>
-    <a href="prototype.html"><img src="prototype-step5-ask-why.png" alt="The prototype's Ask why step: a number opened to show what it is based on, how sure it is, and what is still uncertain." loading="lazy"></a>
-    <figcaption>The "Ask why" step. <a href="prototype.html">Open the prototype →</a></figcaption>
-  </figure>
+  <details>
+    <summary>What I read</summary>
+    <ul>
+      <li><a href="https://oxman.com/projects/eden" target="_blank" rel="noopener">EDEN project page</a>: EDEN models species, site conditions and how they interact as a "computational rulebook." It explores about 60,000 site configurations on average. It outputs green-space layouts, sun and shade zones, species placement, and metrics for carbon, cooling and biodiversity.</li>
+      <li><a href="https://www.oxman.com/job/designer-a4ba390a-0efa-417e-9365-e65265968aa9" target="_blank" rel="noopener">EDEN roles page</a>: the project types, with logistics campuses listed first, and the clients: developers, landowners and operators.</li>
+      <li><a href="https://www.prnewswire.com/news-releases/neri-oxman-launches-oxman-a-revolutionary-practice-transforming-design-generation-manufacturing-and-construction-for-the-simultaneous-benefit-of-humans-and-the-natural-environment-302263320.html" target="_blank" rel="noopener">OXMAN launch release, Oct 2024</a>.</li>
+      <li><a href="https://www.oxman.com/job/ux-ui-design-317b92eb-2d8c-46d3-b5a8-78fc4ce00fc6" target="_blank" rel="noopener">This posting</a>: the first responsibility is to identify the first user and their workflow.</li>
+    </ul>
+  </details>
+</section>
 
-  <h3>Why a prototype, and how I'd find out</h3>
-  <p>The prototype isn't the answer. It's how I'd ask the question. A planner asked "what do you care about?" gives the answer they think they should give. Put a plan in front of them and their choices show it: what they set first, what they ask for, and what they'd repeat to their boss.</p>
-  <p>So I'd use it in one 20-minute session with someone in development, landscape or architecture. They pick a plan and explain it to their boss in one sentence. Each step checks one part of my guess.</p>
-  <table>
-    <thead><tr><th>My guess</th><th>Step that tests it</th><th>What I'd watch or ask</th></tr></thead>
-    <tbody>
-      <tr><td>The first user is a planner, not an ecologist</td><td>The whole session</td><td>"Who made the last green-space decision on your projects?"</td></tr>
-      <tr><td>Cost and approval come before ecology</td><td>What matters</td><td>Which priority they set first</td></tr>
-      <tr><td>A short comparison is enough to decide</td><td>Compare</td><td>Whether they ask to see more plans</td></tr>
-      <tr><td>"Why?" is what earns trust in a number</td><td>Ask why</td><td>"Which number would you repeat to your boss, and why?"</td></tr>
-    </tbody>
-  </table>
-  <p>If a guess fails, the prototype changes before the design goes any further.</p>
-
+<section id="method">
+  <h2>How I'd find out</h2>
   <h3>Who decides depends on scale and power</h3>
   <p>A green-space plan passes through many hands before it's built. Who holds the decision likely changes with the size of the project and who has leverage: the developer paying for it, the consultants drawing it, the authority that can say no, the tenant who will live with it. <span class="hyp">[hypothesis]</span> So one session can't confirm Dana. It can show me how the decision moves between these people, and where EDEN fits.</p>
   <figure>
@@ -108,84 +119,91 @@ footer a{margin-right:20px}
     <figcaption>My hypothesis from public information. The developer, landowner and operator roles and the EDEN team are named on OXMAN's pages; the rest is my guess, to test in sessions.</figcaption>
   </figure>
 
-  <h3>What one session narrows down</h3>
-  <table>
-    <thead><tr><th>What I listen for</th><th>If I hear&hellip;</th><th>What it tells the team</th></tr></thead>
-    <tbody>
-      <tr><td rowspan="2"><strong>Scale</strong></td><td>One building on an existing estate</td><td>Fewer people in the room. Check whether EDEN's value shows at this size.</td></tr>
-      <tr><td>A campus with a masterplan</td><td>More consultants. Look for the person who coordinates them.</td></tr>
-      <tr><td rowspan="2"><strong>Signs off vs. draws</strong></td><td>The developer signs off, and a consultant draws the planting</td><td>Two users: one decides, one runs the tool. EDEN may need a view for each.</td></tr>
-      <tr><td>One person does both</td><td>A single first user is realistic.</td></tr>
-      <tr><td rowspan="2"><strong>Who can say no</strong></td><td>Planning conditions set the minimum</td><td>Ecology should be shown as approval risk.</td></tr>
-      <tr><td>A large tenant sets green targets</td><td>The tenant’s ask may be the trigger.</td></tr>
-      <tr><td rowspan="2"><strong>Trigger and cost today</strong></td><td>Weeks of back-and-forth, or rework at approval</td><td>A cost EDEN can beat.</td></tr>
-      <tr><td>A standard planting plan that’s good enough</td><td>Weak need at this scale.</td></tr>
-      <tr><td rowspan="1"><strong>Reading and trust</strong></td><td>They explain a plan in one sentence, and repeat a number with its “how sure”</td><td>The non-expert framing and the “why?” layer work.</td></tr>
-      <tr><td rowspan="1"><strong>Reachable</strong></td><td>“Talk to my colleague who runs that”</td><td>The next interview.</td></tr>
-    </tbody>
-  </table>
-  <p><strong>What the team gets:</strong> one page after each session. It says how the decision moved, who I'd talk to next, and what I'd change in the prototype.</p>
+  <details>
+    <summary>What one session narrows down</summary>
+    <table>
+      <thead><tr><th>What I listen for</th><th>If I hear&hellip;</th><th>What it tells the team</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><strong>Scale</strong></td><td>One building on an existing estate</td><td>Fewer people in the room. Check whether EDEN's value shows at this size.</td></tr>
+        <tr><td>A campus with a masterplan</td><td>More consultants. Look for the person who coordinates them.</td></tr>
+        <tr><td rowspan="2"><strong>Signs off vs. draws</strong></td><td>The developer signs off, and a consultant draws the planting</td><td>Two users: one decides, one runs the tool. EDEN may need a view for each.</td></tr>
+        <tr><td>One person does both</td><td>A single first user is realistic.</td></tr>
+        <tr><td rowspan="2"><strong>Who can say no</strong></td><td>Planning conditions set the minimum</td><td>Ecology should be shown as approval risk.</td></tr>
+        <tr><td>A large tenant sets green targets</td><td>The tenant’s ask may be the trigger.</td></tr>
+        <tr><td rowspan="2"><strong>Trigger and cost today</strong></td><td>Weeks of back-and-forth, or rework at approval</td><td>A cost EDEN can beat.</td></tr>
+        <tr><td>A standard planting plan that’s good enough</td><td>Weak need at this scale.</td></tr>
+        <tr><td rowspan="1"><strong>Reading and trust</strong></td><td>They explain a plan in one sentence, and repeat a number with its “how sure”</td><td>The non-expert framing and the “why?” layer work.</td></tr>
+        <tr><td rowspan="1"><strong>Reachable</strong></td><td>“Talk to my colleague who runs that”</td><td>The next interview.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>What the team gets:</strong> one page after each session. It says how the decision moved, who I'd talk to next, and what I'd change in the prototype.</p>
+  </details>
 
   <h3>How might we design a co-design session to identify who our first user is?</h3>
-  <p>A potential approach I think could work to figure out the first user. <span class="hyp">[proposed, not run]</span></p>
-  <p>One interview sees the decision from one seat. Putting the roles in one room shows the power between them, which no single interview can. I used co-design on Steeped, where sessions with two single moms changed who we were designing for.</p>
-  <p><strong>Who:</strong> 5 to 7 people, 90 minutes, around one real or sample site so everyone argues about the same plan.</p>
+  <p>A potential approach, not yet run. One interview sees the decision from one seat. Bringing the people on the map into one room could show what no single interview can:</p>
   <ul>
-    <li>A developer's planning lead</li>
-    <li>An architect or masterplanner</li>
-    <li>A landscape consultant</li>
-    <li>Someone who handles planning approval</li>
-    <li>An operator or tenant</li>
-    <li>EDEN's applied technology and ecology team</li>
+    <li>who drives the decision, and who only signs it</li>
+    <li>which numbers each role trusts, and why</li>
+    <li>where EDEN staff are still needed</li>
   </ul>
-  <p><strong>How it runs:</strong></p>
-  <ol>
-    <li><strong>Fix the map (20 min).</strong> Each person places themselves and the others on the stakeholder map, then corrects it: who's missing, and who can overrule whom.</li>
-    <li><strong>One plan, every seat (30 min).</strong> Everyone compares the same two plans in the prototype and picks one on their own, silently, before any discussion. Then each person explains their pick. Watch where the picks split.</li>
-    <li><strong>Ask why, together (25 min).</strong> Each person names the number they'd defend, and which "why?" answer convinces them. List what only the ecology team can answer.</li>
-    <li><strong>Close (15 min).</strong> Who would open EDEN first, and who would only read what it produces?</li>
-  </ol>
-  <p><strong>What it shows:</strong> who drives the decision and who signs it, the moment it gets made, which number each seat trusts, and where EDEN staff are still needed.</p>
-  <p><strong>What the team gets:</strong> a corrected map, a shortlist of first users ranked by five tests (reachable, trigger, workaround cost, why EDEN and not a consultant, can exclude others), and the prototype changes to make next.</p>
-  <p><strong>Watch for:</strong> the person with the most power in the room setting the answer. Silent individual picks before discussion are there to stop that.</p>
+  <p><strong>When:</strong> after the first one-on-one interviews, around day 30 to 60, once I know who to invite. If not everyone can be in one room, start with smaller groups of two or three roles.</p>
+</section>
+
+<section id="prototype">
+  <h2>The prototype, as a research instrument</h2>
+  <p>The prototype isn't a proposal for EDEN's product. It's how I'd ask the question. A planner asked "what do you care about?" gives the answer they think they should give. Put a plan in front of them and their choices show it: what they set first, what they ask for, and what they'd repeat to their boss.</p>
+  <p>In it, Dana sets what matters, keeps some areas as they are, compares a few plans, and asks "why?" about any number. The answer says what the number is based on, how sure it is, and what is still uncertain. Uncertain items go back to the ecology team.</p>
+  <figure>
+    <a href="prototype.html"><img src="prototype-step5-ask-why.png" alt="The prototype's Ask why step: a number opened to show what it is based on, how sure it is, and what is still uncertain." loading="lazy"></a>
+    <figcaption>The "Ask why" step. <a href="prototype.html">Open the prototype →</a></figcaption>
+  </figure>
+
+  <details>
+    <summary>Each step checks one part of my guess</summary>
+    <p>One 20-minute session with someone in development, landscape or architecture. They pick a plan and explain it to their boss in one sentence.</p>
+    <table>
+      <thead><tr><th>My guess</th><th>Step that tests it</th><th>What I'd watch or ask</th></tr></thead>
+      <tbody>
+        <tr><td>The first user is a planner, not an ecologist</td><td>The whole session</td><td>"Who made the last green-space decision on your projects?"</td></tr>
+        <tr><td>Cost and approval come before ecology</td><td>What matters</td><td>Which priority they set first</td></tr>
+        <tr><td>A short comparison is enough to decide</td><td>Compare</td><td>Whether they ask to see more plans</td></tr>
+        <tr><td>"Why?" is what earns trust in a number</td><td>Ask why</td><td>"Which number would you repeat to your boss, and why?"</td></tr>
+      </tbody>
+    </table>
+    <p>If a guess fails, the prototype changes before the design goes any further.</p>
+  </details>
+
+  <details>
+    <summary>Speaking Dana's language</summary>
+    <p>EDEN's terms stay accurate but get translated into what a planner already decides on.</p>
+    <table>
+      <thead><tr><th>EDEN term</th><th>What Dana sees</th><th>Behind "why?"</th></tr></thead>
+      <tbody>
+        <tr><td>Thermal buffering</td><td>Summer ground temperature at the loading area, down about X°C</td><td>Which shade caused it, which days were simulated</td></tr>
+        <tr><td>Carbon sequestration</td><td>About X tonnes of CO₂ a year</td><td>Which planting, and after how many years</td></tr>
+        <tr><td>Habitat connectivity</td><td>Green corridors animals can cross, and where they break</td><td>Which species use them</td></tr>
+        <tr><td>Keystone species</td><td>"Remove these and the whole area gets worse"</td><td>One line on what each one holds up</td></tr>
+      </tbody>
+    </table>
+    <p class="note">X = sample number.</p>
+  </details>
+
+  <details>
+    <summary>Drawing reference</summary>
+    <p>The site plan borrows drawing conventions from a public developer leasing brochure (Goodman, <a href="https://au.goodman.com/-/media/project/goodman/australia/files/property-lease-site/oakdale-east/nsw_dev_oakdale_east_ie_building_3a_241128.pdf" target="_blank" rel="noopener">Oakdale East Building 3A</a>): area schedule, docks, hardstand, setbacks. The plan should look like something Dana already reads.</p>
+    <figure>
+      <img src="canvas-process.png" alt="Left: my prototype's site plan. Right: a small detail of the reference brochure, one dock row with its dock and hardstand labels." loading="lazy">
+      <figcaption>My prototype's plan (left) beside a detail of the reference (right), Nov 2024 brochure. In mine, green only means planting.</figcaption>
+    </figure>
+  </details>
 
   <p class="label-box">My concept, based on public information. Not an OXMAN product. All numbers are samples. Not yet tested with a real user.</p>
 </section>
 
-<section id="process">
-  <h2>How I got here</h2>
-
-  <h3>1 · What I read</h3>
-  <p>Everything EDEN has made public.</p>
-  <ul>
-    <li><a href="https://oxman.com/projects/eden" target="_blank" rel="noopener">EDEN project page</a>: EDEN models species, site conditions and how they interact as a "computational rulebook." It explores about 60,000 site configurations on average. It outputs green-space layouts, sun and shade zones, species placement, and metrics for carbon, cooling and biodiversity.</li>
-    <li><a href="https://www.oxman.com/job/designer-a4ba390a-0efa-417e-9365-e65265968aa9" target="_blank" rel="noopener">EDEN roles page</a>: the project types, with logistics campuses listed first, and the clients: developers, landowners and operators.</li>
-    <li><a href="https://www.prnewswire.com/news-releases/neri-oxman-launches-oxman-a-revolutionary-practice-transforming-design-generation-manufacturing-and-construction-for-the-simultaneous-benefit-of-humans-and-the-natural-environment-302263320.html" target="_blank" rel="noopener">OXMAN launch release, Oct 2024</a>: the partnership with Goodman Group.</li>
-    <li><a href="https://www.oxman.com/job/ux-ui-design-317b92eb-2d8c-46d3-b5a8-78fc4ce00fc6" target="_blank" rel="noopener">This posting</a>: the first responsibility is to identify the first user and their workflow.</li>
-  </ul>
-
-  <h3>2 · The angle I picked</h3>
-  <p>I could have started with a polished map or dashboard. I started with the posting's first line instead: who uses EDEN first, and what would make them trust a plan they didn't draw? A screen is only as good as the person it's for, and deciding who that person is falls to the first designer.</p>
-
-  <h3>3 · Speaking Dana's language</h3>
-  <p>EDEN's terms stay accurate but get translated into what a planner already decides on.</p>
-  <table>
-    <thead><tr><th>EDEN term</th><th>What Dana sees</th><th>Behind "why?"</th></tr></thead>
-    <tbody>
-      <tr><td>Thermal buffering</td><td>Summer ground temperature at the loading area, down about X°C</td><td>Which shade caused it, which days were simulated</td></tr>
-      <tr><td>Carbon sequestration</td><td>About X tonnes of CO₂ a year</td><td>Which planting, and after how many years</td></tr>
-      <tr><td>Habitat connectivity</td><td>Green corridors animals can cross, and where they break</td><td>Which species use them</td></tr>
-      <tr><td>Keystone species</td><td>"Remove these and the whole area gets worse"</td><td>One line on what each one holds up</td></tr>
-    </tbody>
-  </table>
-  <p class="note">X = sample number.</p>
-
-  <h3>4 · What the prototype is based on</h3>
-  <p>A real developer's leasing brochure (Goodman, <a href="https://au.goodman.com/-/media/project/goodman/australia/files/property-lease-site/oakdale-east/nsw_dev_oakdale_east_ie_building_3a_241128.pdf" target="_blank" rel="noopener">Oakdale East Building 3A</a>) set how the site plan is drawn and labeled: area schedule, docks, hardstand, setbacks. The plan should look like something Dana already reads.</p>
-  <figure>
-    <img src="canvas-process.png" alt="Left: my prototype's site plan. Right: a small detail of the reference brochure, one dock row with its dock and hardstand labels." loading="lazy">
-    <figcaption>My prototype's plan (left) beside a detail of the reference (right). Reference detail: Goodman, <a href="https://au.goodman.com/-/media/project/goodman/australia/files/property-lease-site/oakdale-east/nsw_dev_oakdale_east_ie_building_3a_241128.pdf" target="_blank" rel="noopener">Oakdale East Building 3A leasing brochure</a>, Nov 2024. In mine, green only means planting.</figcaption>
-  </figure>
+<section id="question">
+  <h2>A question for you</h2>
+  <p class="lede">On your first client projects, who opened the tool first? I'd love to hear what you've seen.</p>
+  <p><a href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">yingchung0321@gmail.com</a></p>
 </section>
 
 <section id="decision-trail" class="proj">
