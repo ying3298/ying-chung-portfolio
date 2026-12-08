@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" font-family="PingFang TC,Noto Sans TC,-apple-system,BlinkMacSystemFont,SF Pro Text,Helvetica Neue,Arial,sans-serif">
+<rect width="1200" height="690" fill="#fff"/>
+<text x="30" y="48" font-size="26" font-weight="600" fill="#1d1d1f">EDEN 可能會合作的人：從基地到營運</text>
+<text x="30" y="76" font-size="15" fill="#6e6e73">依公開資料做的假設，要在訪談中驗證。不是 OXMAN 的流程。</text>
+<circle cx="40" cy="104" r="7" fill="#1d1d1f"/><text x="54" y="109" font-size="14" fill="#1d1d1f">握有決定權</text>
+<circle cx="200" cy="104" r="7" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><text x="214" y="109" font-size="14" fill="#1d1d1f">影響決定</text>
+<rect x="310" y="96" width="16" height="16" rx="3" fill="#e8f1fc" stroke="#0071e3" stroke-width="1.5"/><text x="334" y="109" font-size="14" fill="#1d1d1f">原型所在的位置</text>
+<text x="262.0" y="136" font-size="14" font-weight="600" fill="#6e6e73">1 · 基地與需求</text>
+<text x="492.0" y="136" font-size="14" font-weight="600" fill="#6e6e73">2 · 總體規劃與設計</text>
+<text x="722.0" y="136" font-size="14" font-weight="600" fill="#6e6e73">3 · 送審</text>
+<text x="952.0" y="136" font-size="14" font-weight="600" fill="#6e6e73">4 · 興建與營運</text>
+<rect x="484.0" y="152" width="222.0" height="368" rx="10" fill="#e8f1fc" stroke="#0071e3" stroke-width="1.5"/>
+<line x1="30" y1="150" x2="1170" y2="150" stroke="#d2d2d7"/>
+<text x="30" y="178" font-size="16" font-weight="600" fill="#1d1d1f">開發商／地主</text>
+<text x="30" y="198" font-size="12" fill="#6e6e73">[公開] · <tspan fill="#0071e3">Dana 在這裡 [假設]</tspan></text>
+<circle cx="274.0" cy="181" r="8" fill="#1d1d1f"/>
+<text x="290.0" y="186" font-size="14" fill="#1d1d1f">定預算與需求</text>
+<circle cx="504.0" cy="181" r="8" fill="#1d1d1f"/>
+<text x="520.0" y="186" font-size="14" fill="#1d1d1f">核准方案</text>
+<circle cx="734.0" cy="181" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="750.0" y="186" font-size="14" fill="#1d1d1f">回應審查條件</text>
+<line x1="30" y1="212" x2="1170" y2="212" stroke="#d2d2d7"/>
+<text x="30" y="240" font-size="16" font-weight="600" fill="#1d1d1f">建築師／總體規劃師</text>
+<text x="30" y="260" font-size="12" fill="#6e6e73">[假設]</text>
+<circle cx="504.0" cy="243" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="520.0" y="248" font-size="14" fill="#1d1d1f">畫配置</text>
+<circle cx="734.0" cy="243" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="750.0" y="248" font-size="14" fill="#1d1d1f">送圖</text>
+<line x1="30" y1="274" x2="1170" y2="274" stroke="#d2d2d7"/>
+<text x="30" y="302" font-size="16" font-weight="600" fill="#1d1d1f">景觀顧問</text>
+<text x="30" y="322" font-size="12" fill="#6e6e73">[假設]</text>
+<circle cx="504.0" cy="305" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="520.0" y="310" font-size="14" fill="#1d1d1f">畫植栽</text>
+<circle cx="734.0" cy="305" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="750.0" y="310" font-size="14" fill="#1d1d1f">提生態報告</text>
+<line x1="30" y1="336" x2="1170" y2="336" stroke="#d2d2d7"/>
+<text x="30" y="364" font-size="16" font-weight="600" fill="#1d1d1f">主管機關</text>
+<text x="30" y="384" font-size="12" fill="#6e6e73">[假設]</text>
+<circle cx="734.0" cy="367" r="8" fill="#1d1d1f"/>
+<text x="750.0" y="372" font-size="14" fill="#1d1d1f">可以否決</text>
+<line x1="30" y1="398" x2="1170" y2="398" stroke="#d2d2d7"/>
+<text x="30" y="426" font-size="16" font-weight="600" fill="#1d1d1f">營運方／租戶</text>
+<text x="30" y="446" font-size="12" fill="#6e6e73">[營運方：公開；租戶：假設]</text>
+<circle cx="274.0" cy="429" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="290.0" y="434" font-size="14" fill="#1d1d1f">提出需求</text>
+<circle cx="964.0" cy="429" r="8" fill="#1d1d1f"/>
+<text x="980.0" y="434" font-size="14" fill="#1d1d1f">長期使用</text>
+<line x1="30" y1="460" x2="1170" y2="460" stroke="#d2d2d7"/>
+<text x="30" y="488" font-size="16" font-weight="600" fill="#1d1d1f">EDEN 團隊</text>
+<text x="30" y="508" font-size="12" fill="#6e6e73">[公開]</text>
+<circle cx="274.0" cy="491" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="290.0" y="496" font-size="14" fill="#1d1d1f">和客戶訂目標</text>
+<circle cx="504.0" cy="491" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="520.0" y="496" font-size="14" fill="#1d1d1f">產生並比較方案</text>
+<circle cx="734.0" cy="491" r="8" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
+<text x="750.0" y="496" font-size="14" fill="#1d1d1f">送審用的指標？</text>
+<line x1="30" y1="522" x2="1170" y2="522" stroke="#d2d2d7"/>
+<rect x="22" y="155" width="236" height="52" rx="8" fill="none" stroke="#0071e3" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="30" y="556" font-size="16" font-weight="600" fill="#1d1d1f">規模會改變權力分配 <tspan font-weight="400" font-size="12" fill="#6e6e73">[假設]</tspan></text>
+<rect x="30" y="570" width="555" height="78" rx="10" fill="#f5f5f7"/>
+<text x="48" y="596" font-size="14" font-weight="600" fill="#1d1d1f">既有園區裡的一棟建築</text>
+<text x="48" y="618" font-size="14" fill="#1d1d1f">參與的人較少。標準植栽方案</text>
+<text x="48" y="636" font-size="14" fill="#1d1d1f">可能就夠了，EDEN 得證明自己的價值。</text>
+<rect x="615" y="570" width="555" height="78" rx="10" fill="#f5f5f7"/>
+<text x="633" y="596" font-size="14" font-weight="600" fill="#1d1d1f">有總體規劃的整個園區</text>
+<text x="633" y="618" font-size="14" fill="#1d1d1f">顧問和審查條件更多。需要有人</text>
+<text x="633" y="636" font-size="14" fill="#1d1d1f">居中協調，而那個人可能就是使用者。</text>
+</svg>

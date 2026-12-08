@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EDEN 案例（中文版）· Ying Chung</title>
+<meta name="claude:search" content="EDEN 案例研究的繁體中文版：一位產品設計師說明她會如何找出一個生態規劃平台的第一個使用者，包含利害關係人地圖、研究用原型與兩個相關專案摘要。版面為白底黑字的單欄長文，部分細節可展開。">
+
+<style>
+:root{--ink:#1d1d1f;--ink-2:#6e6e73;--paper:#fff;--paper-2:#f5f5f7;--rule:#d2d2d7;--blue:#0071e3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:72px 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+.eyebrow{font-size:14px;color:var(--ink-2);margin:0 0 20px;letter-spacing:.01em}
+h1{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.02em;font-weight:600;margin:0 0 24px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;letter-spacing:-.015em;font-weight:600;margin:0 0 20px}
+h3{font-size:19px;font-weight:600;margin:32px 0 8px}
+p{margin:0 0 14px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:720px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;color:var(--ink);padding:12px 22px;border-radius:980px;font-size:16px;font-weight:500;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{text-decoration:none;opacity:.85}
+.note{font-size:14px;color:var(--ink-2)}
+.tag{display:inline-block;font-size:13px;color:var(--ink-2);background:var(--paper-2);border-radius:6px;padding:3px 9px;margin:0 0 12px}
+.hyp,.pub{font-size:13px;color:var(--ink-2);font-style:italic;white-space:nowrap}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:0 0 6px}
+figure{margin:28px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:12px}
+figcaption{font-size:14px;color:var(--ink-2);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--ink-2);font-size:13px}
+.label-box{border:1px solid var(--rule);background:var(--paper-2);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--ink-2);margin-top:24px}
+.proj dl{display:grid;grid-template-columns:150px 1fr;gap:10px 20px;margin:20px 0}
+.proj dt{font-size:14px;color:var(--ink-2);padding-top:2px}
+.proj dd{margin:0}
+.proj .hook{font-size:20px;line-height:1.4;max-width:720px}
+.bridge{border-left:3px solid var(--ink);padding-left:16px;margin:20px 0}
+.summary{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:28px 0 0;max-width:760px}
+.summary p{margin:0 0 10px}.summary p:last-child{margin:0}
+details{border-top:1px solid var(--rule);padding:14px 0;margin-top:18px}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details[open] summary{margin-bottom:12px}
+footer{border-top:1px solid var(--rule);padding:48px 0 72px;font-size:15px}
+footer a{margin-right:20px}
+@media (max-width:640px){
+  section{padding:52px 0}
+  .proj dl{grid-template-columns:1fr;gap:2px}
+  .proj dd{margin-bottom:12px}
+  th,td{padding-right:8px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="top">
+  <p class="eyebrow">給 OXMAN 的 EDEN 團隊 · Ying Chung，產品設計師，Brooklyn</p>
+  <h1>我會怎麼開始這個職位的第一份工作：找出 EDEN 的第一個使用者。</h1>
+  <p class="lede">職缺寫到，第一位設計師要找出第一個使用者和他們的工作流程。我在外面，只有公開資料，所以這不是在說你們該怎麼做，而是我會怎麼開始，以及我想向你們請教什麼。</p>
+
+  <div class="summary">
+    <p><strong>問題：</strong>誰會第一個用 EDEN？要怎樣他們才會相信一個不是自己畫的方案？</p>
+    <p><strong>我的起點猜測：</strong>物流開發商的園區規劃負責人，不是生態專家。<span class="hyp">[假設]</span></p>
+    <p><strong>怎麼驗證：</strong>先做一對一訪談，之後或許辦一場 co-design，請參與這個決定的人一起來。</p>
+    <p><strong>研究用原型：</strong>在訪談中讓對方有具體東西可以反應。這是我的概念，不是 OXMAN 的產品，數字都是示意。</p>
+    <p><strong>我不知道的事：</strong>你們的網頁 demo、你們的客戶，以及應用技術團隊已經學到的東西。</p>
+  </div>
+
+  <div class="btns">
+    <a class="btn primary" href="#problem">看推論 ↓</a>
+    <a class="btn" href="../prototype.html" target="_blank" rel="noopener">試用原型（英文）→</a>
+  </div>
+</section>
+
+<section id="problem">
+  <span class="tag">01 · EDEN，一個起點</span>
+  <h2>問題，和我的起點猜測</h2>
+  <p>我的猜測是物流與工業地產開發商的園區規劃負責人，先叫他 Dana。<span class="hyp">[假設]</span></p>
+  <ul>
+    <li>EDEN 的職缺頁在案子類型裡把物流園區列在第一個，客戶寫的是開發商、地主和營運方。<span class="pub">[公開]</span></li>
+    <li>職缺說要做一個非專家也能用的工具。Dana 懂成本、工期和法規，但不懂物種和棲地。<span class="hyp">[假設]</span></li>
+  </ul>
+  <p><strong>Dana 要做的決定：</strong>在送審前，為一塊約 20 公頃的園區選一個綠地方案，再用一頁向主管說明。<span class="hyp">[假設]</span> EDEN 平均每個基地會探索約 6 萬種配置 <span class="pub">[公開]</span>，沒有人能一個一個看。</p>
+
+  <h3>我不知道的事</h3>
+  <ul>
+    <li>職缺提到的現有網頁 demo，我沒看過。</li>
+    <li>你們現在的客戶是誰，以及客戶那邊是誰在用 EDEN 的成果。</li>
+    <li>應用技術團隊在實際案子上已經學到什麼。</li>
+  </ul>
+  <p>任何一項都可能推翻這個猜測。所以下一段講的是我會怎麼驗證，不是我會做什麼。</p>
+
+  <details>
+    <summary>我讀了什麼</summary>
+    <ul>
+      <li><a href="https://oxman.com/projects/eden" target="_blank" rel="noopener">EDEN 專案頁</a>：EDEN 把物種、基地條件和它們之間的互動建成一套「運算規則書」。平均每個基地探索約 6 萬種配置，產出綠地配置、日照與遮蔭分區、物種配置，以及碳、降溫和生物多樣性的指標。</li>
+      <li><a href="https://www.oxman.com/job/designer-a4ba390a-0efa-417e-9365-e65265968aa9" target="_blank" rel="noopener">EDEN 職缺頁</a>：案子類型（物流園區列第一）和客戶：開發商、地主、營運方。</li>
+      <li><a href="https://www.prnewswire.com/news-releases/neri-oxman-launches-oxman-a-revolutionary-practice-transforming-design-generation-manufacturing-and-construction-for-the-simultaneous-benefit-of-humans-and-the-natural-environment-302263320.html" target="_blank" rel="noopener">OXMAN 成立新聞稿，2024 年 10 月</a>。</li>
+      <li><a href="https://www.oxman.com/job/ux-ui-design-317b92eb-2d8c-46d3-b5a8-78fc4ce00fc6" target="_blank" rel="noopener">這份職缺</a>：第一項任務是找出第一個使用者和他們的工作流程。</li>
+    </ul>
+  </details>
+</section>
+
+<section id="method">
+  <h2>我會怎麼驗證</h2>
+  <h3>誰做決定，取決於規模和權力</h3>
+  <p>一個綠地方案在蓋出來之前會經過很多人。誰握有決定權，很可能隨案子大小和誰有影響力而改變：出錢的開發商、畫圖的顧問、可以否決的主管機關、之後要長期使用的租戶。<span class="hyp">[假設]</span> 所以一場訪談沒辦法確認 Dana，但可以讓我看到決定怎麼在這些人之間移動，以及 EDEN 適合放在哪裡。</p>
+  <figure>
+    <img src="stakeholder-map-zh.svg" alt="EDEN 可能合作對象的地圖：開發商或地主、建築師、景觀顧問、主管機關、營運方或租戶、EDEN 團隊，橫跨基地與需求、總體規劃與設計、送審、興建與營運四個階段，標出誰握有決定權、誰影響決定。標示為我的假設。" loading="lazy">
+    <figcaption>依公開資料做的假設。開發商、地主、營運方和 EDEN 團隊出自 OXMAN 的網頁；其餘是我的猜測，要在訪談中驗證。</figcaption>
+  </figure>
+
+  <details>
+    <summary>一場訪談能縮小什麼範圍</summary>
+    <table>
+      <thead><tr><th>我在聽什麼</th><th>如果聽到…</th><th>對團隊的意義</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><strong>規模</strong></td><td>既有園區裡的一棟建築</td><td>參與的人較少。確認 EDEN 的價值在這個規模看不看得出來。</td></tr>
+        <tr><td>有總體規劃的整個園區</td><td>顧問更多。找出負責協調他們的人。</td></tr>
+        <tr><td rowspan="2"><strong>誰核准、誰畫圖</strong></td><td>開發商核准，顧問畫植栽</td><td>兩種使用者：一個做決定，一個操作工具。EDEN 可能要為兩邊各做一個視角。</td></tr>
+        <tr><td>同一個人兩件事都做</td><td>單一的第一個使用者是可行的。</td></tr>
+        <tr><td rowspan="2"><strong>誰能否決</strong></td><td>審查條件訂出最低標準</td><td>生態應該用送審風險的語言來呈現。</td></tr>
+        <tr><td>大租戶訂了綠化目標</td><td>租戶的要求可能就是啟動點。</td></tr>
+        <tr><td rowspan="2"><strong>啟動點和現在的成本</strong></td><td>來回好幾週，或送審時重做</td><td>這是 EDEN 能省下的成本。</td></tr>
+        <tr><td>標準植栽方案就夠用了</td><td>在這個規模需求不強。</td></tr>
+        <tr><td><strong>看懂與信任</strong></td><td>能用一句話說明方案，並連同「多有把握」一起轉述某個數字</td><td>非專家的呈現方式和「為什麼」這一層有用。</td></tr>
+        <tr><td><strong>接觸得到</strong></td><td>「你去問我那個負責的同事」</td><td>下一場訪談。</td></tr>
+      </tbody>
+    </table>
+    <p><strong>團隊會拿到：</strong>每場訪談後一頁紀錄，寫決定怎麼移動、下一個該找誰談，以及原型要改什麼。</p>
+  </details>
+
+  <h3>我們可以怎麼設計一場 co-design，來找出第一個使用者？</h3>
+  <p>一個可能的做法，還沒執行。一場訪談只能從一個位置看這個決定。把地圖上的人請到同一個房間，可以看到單一訪談看不到的事：</p>
+  <ul>
+    <li>誰在推動決定，誰只是簽核</li>
+    <li>每個角色相信哪些數字，為什麼</li>
+    <li>哪些地方還需要 EDEN 的人</li>
+  </ul>
+  <p><strong>時機：</strong>在第一輪一對一訪談之後，大約第 30 到 60 天，等我知道該請誰再辦。如果沒辦法讓所有人到齊，先從兩三個角色的小組開始。</p>
+</section>
+
+<section id="prototype">
+  <h2>原型，作為研究工具</h2>
+  <p>這個原型不是 EDEN 產品的提案，而是我提問的方式。問規劃負責人「你在乎什麼？」，他會給他覺得應該給的答案。把一個方案放到他面前，他的選擇會說出真話：他先設定什麼、要求看什麼、會把什麼轉述給主管。</p>
+  <p>在原型裡，Dana 設定什麼重要、把某些區域保留不動、比較幾個方案，並對任何一個數字問「為什麼」。答案會說明這個數字依據什麼、有多少把握、哪裡還不確定。不確定的項目交回生態團隊。</p>
+  <figure>
+    <a href="../prototype.html" target="_blank" rel="noopener"><img src="../prototype-step5-ask-why.png" alt="原型的「問為什麼」步驟：展開一個數字，顯示它的依據、把握程度和還不確定的地方。" loading="lazy"></a>
+    <figcaption>「問為什麼」步驟（原型介面為英文）。<a href="../prototype.html" target="_blank" rel="noopener">打開原型 →</a></figcaption>
+  </figure>
+
+  <details>
+    <summary>每一步檢驗猜測的一部分</summary>
+    <p>和一位做開發、景觀或建築的人進行一場 20 分鐘的訪談。請他選一個方案，再用一句話向主管說明。</p>
+    <table>
+      <thead><tr><th>我的猜測</th><th>檢驗它的步驟</th><th>我會觀察或問什麼</th></tr></thead>
+      <tbody>
+        <tr><td>第一個使用者是規劃負責人，不是生態專家</td><td>整場訪談</td><td>「你們案子上次綠地配置是誰決定的？」</td></tr>
+        <tr><td>成本和送審優先於生態</td><td>什麼重要</td><td>他先設定哪個優先順序</td></tr>
+        <tr><td>比較少數幾個方案就足以做決定</td><td>比較</td><td>他會不會要求看更多方案</td></tr>
+        <tr><td>「為什麼」是讓人相信數字的關鍵</td><td>問為什麼</td><td>「你會把哪個數字講給主管聽？為什麼？」</td></tr>
+      </tbody>
+    </table>
+    <p>如果某個猜測不成立，原型會先改，設計才往下走。</p>
+  </details>
+
+  <details>
+    <summary>說 Dana 聽得懂的話</summary>
+    <p>EDEN 的用語保持準確，但換成規劃負責人原本就在做決定的說法。</p>
+    <table>
+      <thead><tr><th>EDEN 的用語</th><th>Dana 看到的</th><th>「為什麼」背後</th></tr></thead>
+      <tbody>
+        <tr><td>熱緩衝（Thermal buffering）</td><td>夏天裝卸區地面溫度降約 X°C</td><td>是哪裡的遮蔭造成的，模擬了哪幾天</td></tr>
+        <tr><td>固碳（Carbon sequestration）</td><td>每年吸收約 X 噸 CO₂</td><td>哪些植栽，幾年後達到</td></tr>
+        <tr><td>棲地連結度（Habitat connectivity）</td><td>動物走得通的綠帶，以及斷在哪裡</td><td>哪些物種會用到</td></tr>
+        <tr><td>關鍵物種（Keystone species）</td><td>「拿掉這幾種，整片都會變差」</td><td>一句話說明它撐住了什麼</td></tr>
+      </tbody>
+    </table>
+    <p class="note">X ＝示意數字。</p>
+  </details>
+
+  <details>
+    <summary>繪圖參考</summary>
+    <p>基地平面圖借用了一份公開的開發商招租手冊的繪圖慣例（Goodman，<a href="https://au.goodman.com/-/media/project/goodman/australia/files/property-lease-site/oakdale-east/nsw_dev_oakdale_east_ie_building_3a_241128.pdf" target="_blank" rel="noopener">Oakdale East Building 3A</a>）：面積表、卸貨碼頭、硬鋪面、退縮。讓平面圖看起來像 Dana 平常就在看的東西。</p>
+    <figure>
+      <img src="../canvas-process.png" alt="左：我的原型基地平面圖。右：參考手冊的一小塊局部，一排卸貨碼頭和它的碼頭與硬鋪面標註。" loading="lazy">
+      <figcaption>左是我原型的平面圖，右是參考資料的局部（2024 年 11 月手冊，圖中文字為英文）。在我的圖裡，綠色只代表植栽。</figcaption>
+    </figure>
+  </details>
+
+  <p class="label-box">依公開資料做的個人概念。不是 OXMAN 的產品。所有數字都是示意。還沒和真實使用者測試過。</p>
+</section>
+
+<section id="question">
+  <h2>想請教你們的一個問題</h2>
+  <p class="lede">在你們最早的幾個客戶案子裡，是誰第一個打開工具？很想聽聽你們看到的情況。</p>
+  <p><a href="mailto:yingchung0321@gmail.com">yingchung0321@gmail.com</a></p>
+</section>
+
+<section id="decision-trail" class="proj">
+  <span class="tag">02 · 證明：引導產出、鎖定限制、相信答案</span>
+  <h2>Decision Trail</h2>
+  <p class="hook">當 AI 的計畫違背你已經做過的決定，你不該需要自己一個一個抓出來。</p>
+  <dl>
+    <dt>問題</dt>
+    <dd>一個時裝週快閃店專案進行了一個月，Claude 的計畫和幾週前做的決定互相矛盾，製作人只好在新的對話裡從頭解釋一次。測試中，5 個人裡有 4 個會請 AI 重述進度，但並不完全相信它的回答。</dd>
+    <dt>我設計了什麼</dt>
+    <dd>使用者用自己的話標記決定。當計畫會違背某個決定時，Claude 會把那個決定原文引用回來；「跳回」功能可以回到做決定的那一刻。AI 只提出建議，由使用者核准、略過或移除。</dd>
+    <dt>成果</dt>
+    <dd>5 位測試者共 8 場測試。5 人都給「跳回」功能 7 分（滿分 7）的易用度，其中 3 人認為它是最突出的功能。下一輪：5 位新的測試者。</dd>
+    <dt>角色</dt>
+    <dd>自發專案，獨立完成：研究、對話設計、程式原型。2026。</dd>
+  </dl>
+  <p class="bridge">一個被鎖定的決定就是一個限制條件。這和 EDEN 引擎的需求一樣：記住使用者固定了什麼，並說明每個答案從哪裡來。</p>
+  <a href="../decision-trail/" target="_blank" rel="noopener">看完整案例（英文）→</a>
+</section>
+
+<section id="steeped" class="proj">
+  <span class="tag">03 · 證明：找到第一個使用者、讓非專家感受到數據</span>
+  <h2>Steeped</h2>
+  <p class="hook">我們原本要為單親媽媽設計。遇到的人讓我們轉向產後幾個月的每一位新手媽媽。</p>
+  <dl>
+    <dt>問題</dt>
+    <dd>約 5 位女性中有 1 位會在產後三個月內經歷憂鬱發作。孤獨是核心，而多數支持方式都需要新手媽媽沒有的時間。</dd>
+    <dt>我們設計了什麼</dt>
+    <dd>一個智慧杯墊會秤她的茶。她坐下來時支持內容展開，茶喝完時漸漸收起，依剩下的茶量分成五個階段，從不用計時器。</dd>
+    <dt>成果</dt>
+    <dd>和兩位單親媽媽 co-design、訪談兩位周產期專家之後，題目從單親媽媽重新定義為主動的周產期支持。數位概念已和 2 位媽媽做過易用性測試；杯墊仍是原型。</dd>
+    <dt>角色</dt>
+    <dd>App 設計負責人，4 人團隊（研究和概念共同完成）。2025–2026。</dd>
+  </dl>
+  <p class="bridge">第一個使用者不是坐在桌前選出來的。在這裡，兩場 co-design 和兩位專家改變了我們設計的對象。</p>
+  <a href="../steeped/" target="_blank" rel="noopener">看完整案例（英文）→</a>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>Ying Chung</strong> · 產品設計師 · Brooklyn</p>
+    <p>yingchung0321@gmail.com · <a href="https://www.linkedin.com/in/ying-chung-77897933b" target="_blank" rel="noopener">LinkedIn</a> · <a href="../" target="_blank" rel="noopener">英文原版頁面</a></p>
+  </div>
+</footer>
+</body>
+</html>
