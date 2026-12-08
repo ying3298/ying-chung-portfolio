@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/ripple", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/ripple", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/oxman-eden-7q4k/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/oxman-eden-7q4k", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
 }
