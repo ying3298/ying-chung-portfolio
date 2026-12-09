@@ -51,7 +51,7 @@ p{margin:0 0 14px}
 .map-drag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:none;white-space:nowrap}
 .map-card{position:absolute;left:22px;top:84px;width:min(360px,calc(100% - 44px));max-height:calc(100% - 150px);overflow:auto;background:rgba(250,249,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:18px 20px 16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);animation:cardIn .35s ease}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.map-card h4{font-weight:400;font-size:24px;letter-spacing:-.015em;margin:4px 0 12px;line-height:1.15}
+.map-card h2{font-weight:400;font-size:24px;letter-spacing:-.015em;margin:4px 0 12px;line-height:1.15}
 .map-card dl{margin:0;display:grid;gap:4px}
 .map-card dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
 .map-card dd{margin:0;font-size:14px;line-height:1.45;color:#2c2c2a}
@@ -170,7 +170,7 @@ h1.thesis{max-width:22ch;font-size:clamp(34px,4.9vw,66px);line-height:1.06}
 .goal .g-n{grid-column:1/-1}
 .goal input{width:100%;accent-color:#121212;margin:0}
 .goal .g-l{font-size:12px;color:var(--ink2);min-width:4.5em;text-align:right}
-.map-locks .law{opacity:.85;cursor:default;background:#e3e1db!important;color:var(--ink)!important;border-color:var(--rule)!important}
+.map-locks .law{opacity:.85;cursor:default;background:#e3e1db!important;color:var(--ink)!important;border-color:var(--edge)!important}
 .search-row{display:grid;grid-template-columns:auto 260px 1fr;gap:18px;align-items:center}
 .map-search{font:inherit;font-size:15px;font-weight:500;background:#121212;color:#fff;border:0;border-radius:999px;padding:10px 22px;min-height:42px;cursor:pointer}
 .map-search:disabled{opacity:.55;cursor:progress}
@@ -229,7 +229,7 @@ ul.quotes li{font-size:20px;font-weight:300;line-height:1.4;padding:16px 0;borde
 .map-sum-btn{font:inherit;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:none;cursor:pointer}
 .map-sum-btn:hover{background:var(--ink);color:#fff}
 .map-sum{position:relative;margin-top:12px;background:#fbfaf7;border:1px solid var(--rule);padding:22px 24px;max-width:760px;font-size:14px}
-.map-sum h4{font-size:20px;font-weight:400;margin:6px 0 4px}
+.map-sum h2{font-size:20px;font-weight:400;margin:6px 0 4px}
 .map-sum .sum-idea{color:var(--ink2);margin:0 0 12px}
 .map-sum dl{display:grid;grid-template-columns:160px 1fr;gap:6px 16px;margin:0}
 .map-sum dt{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
@@ -261,3 +261,15 @@ details.tune[open]{padding:0}
 }
 @media (min-width:1000px){.map-drag{display:none}.map-plans .pm img{height:118px;object-fit:contain;background:#f4f2ed}}
 @media (max-width:640px){.map-readout .ro-v{font-size:44px}}
+/* HUD moves to the bottom-left so it never collides with the readout */
+@media (min-width:641px){.map-hud{top:auto;bottom:54px}.map-readout{max-width:72%}}
+@media (min-width:1000px){.map-readout .ro-v{font-size:clamp(48px,5vw,84px)}.map-readout .ro-word{font-size:clamp(24px,2.4vw,34px)}}
+@media (max-width:999px){html{scroll-padding-top:calc(max(46vh,300px) + 64px)}}
+@media (max-width:640px){.map-readout .ro-word{font-size:22px}.map-readout .ro-s{font-size:11.5px}}
+/* WCAG fixes: control edges ≥3:1, larger hit areas */
+:root{--edge:#807e77}
+.chips button{border-color:var(--edge)}
+.goal-add .ga-btn{border-color:var(--edge)}
+.goal input[type=range]{height:28px}
+.tune summary{padding:6px 0;min-height:24px}
+.goal-add input{border-color:var(--edge)}
