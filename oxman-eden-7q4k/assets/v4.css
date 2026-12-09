@@ -273,3 +273,5 @@ details.tune[open]{padding:0}
 .goal input[type=range]{height:28px}
 .tune summary{padding:6px 0;min-height:24px}
 .goal-add input{border-color:var(--edge)}
+@media (min-width:1000px){.map-note{grid-column:2}.read-row{flex-direction:column;align-items:flex-start;gap:8px}.map-year{border-left:0!important;padding-left:0!important}}
+.map-hint{font-size:13px;color:var(--ink2);margin:8px 0 0}
