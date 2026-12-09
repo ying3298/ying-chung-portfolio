@@ -69,7 +69,7 @@ footer a{margin-right:20px}
 
   <div class="summary">
     <p><strong>The question:</strong> who uses EDEN first, and what would make them trust a plan they didn't draw?</p>
-    <p><strong>My starting guess:</strong> two candidates on the developer's side: a site planning lead, or the entitlement team with their landscape architect at a developer that holds sites long-term. Not an ecologist. <span class="hyp">[hypothesis]</span></p>
+    <p><strong>My starting guess:</strong> a developer that holds its logistics sites long-term, on a site that must give land to green anyway. The user is their entitlement and design team, with the landscape architect. Not an ecologist. <span class="hyp">[hypothesis]</span></p>
     <p><strong>How I'd find out:</strong> one-on-one sessions first, then possibly a co-design session with the people around the decision.</p>
     <p><strong>A research prototype:</strong> something concrete to react to in those sessions. My concept, not an OXMAN product; its numbers are samples.</p>
     <p><strong>What I don't know:</strong> your web demos, your clients, and what your applied technology team has already learned.</p>
@@ -84,12 +84,7 @@ footer a{margin-right:20px}
 <section id="problem">
   <span class="tag">01 · EDEN, a starting point</span>
   <h2>The problem, and my starting guess</h2>
-  <p>My guess is a site planning lead at a logistics and industrial developer. Call them Dana. <span class="hyp">[hypothesis]</span></p>
-  <ul>
-    <li>EDEN's roles page lists logistics campuses first among its project types, and names developers, landowners and operators as clients. <span class="pub">[public]</span></li>
-    <li>The posting asks for a tool non-experts can use. Dana knows cost, schedule and permits, but not species or habitat. <span class="hyp">[hypothesis]</span></li>
-  </ul>
-  <p><strong>Dana's decision:</strong> pick one green-space plan for a campus of about 20 hectares before it goes for approval, then explain it to a manager on one page. <span class="hyp">[hypothesis]</span> EDEN explores about 60,000 site configurations on average <span class="pub">[public]</span>, so nobody can read them one by one.</p>
+  <p>EDEN's roles page lists logistics campuses first among its project types, and names developers, landowners and operators as clients. <span class="pub">[public]</span> So I started with logistics developers, and asked what they already face before guessing who would use EDEN.</p>
 
   <h3>Before the prototype: one conversation, then a check against public sources</h3>
   <p><strong>1 · A conversation with an architect</strong> <span class="hyp">[one informal phone call, a family member, not a user interview]</span></p>
@@ -102,12 +97,21 @@ footer a{margin-right:20px}
     <li><strong>Green costs more up front.</strong> Sustainable construction adds about 10% to shell cost, so it's rarely built on spec. In 2020, 7% of US logistics buildings were green-certified, against 25% in Asia. (<a href="https://www.wealthmanagement.com/industrial/why-us-lags-much-world-sustainable-warehouse-development" target="_blank" rel="noopener">Wealth Management, Dec 2021, citing GRESB</a>)</li>
     <li><strong>Tenants pay the upkeep.</strong> Landscaping and irrigation are typical shared maintenance charges in industrial triple-net leases. (<a href="https://www.linklogistics.com/news/basics/triple-net-leases-in-industrial-real-estate/" target="_blank" rel="noopener">Link Logistics</a>)</li>
   </ul>
-  <p><strong>What this suggests</strong>: on most warehouse sites, green space is a requirement to meet and a cost someone carries. A developer who only wants the code minimum doesn't need EDEN, which aims for net positive ecological impact. <span class="pub">[public]</span> So a sharper candidate is a developer that holds its sites long-term or builds for tenants with ESG targets, on a site that must give land to green anyway, such as a buffer rule. Their entitlement and design team, with the landscape architect, would want that required land to do the most (shade, carbon and habitat), with numbers they can show investors, tenants and regulators. <span class="hyp">[hypothesis]</span></p>
+  <h3>Who this points to</h3>
+  <p>On most warehouse sites, green space is a requirement to meet and a cost someone carries. A developer who only wants the code minimum doesn't need EDEN, which aims for net positive ecological impact. <span class="pub">[public]</span> The best fit is narrower: <span class="hyp">[hypothesis]</span></p>
+  <ul>
+    <li><strong>Who pays:</strong> a developer that holds its logistics sites long-term, or builds them for a tenant with ESG targets.</li>
+    <li><strong>Which site:</strong> one that must give land to green anyway, such as a buffer rule or pressure from neighbors.</li>
+    <li><strong>Who uses it:</strong> their entitlement and design team, with the landscape architect. Call the lead Dana. Dana knows cost, schedule and permits, but not species or habitat: the non-expert the posting describes.</li>
+    <li><strong>Not a fit:</strong> a spec build aiming at the code minimum.</li>
+  </ul>
+  <p><strong>Dana's decision:</strong> before approval, turn the land the site must give to green into the plan that does the most (shade, carbon and habitat) without losing parking or truck flow, then defend the numbers to investors, tenants and regulators. <span class="hyp">[hypothesis]</span> EDEN explores about 60,000 site configurations on average <span class="pub">[public]</span>, so nobody can read them one by one.</p>
   <h3>What I don't know</h3>
   <ul>
     <li>The current web demos your posting mentions. I haven't seen them.</li>
     <li>Who your clients are today, and who on their side uses EDEN's work.</li>
     <li>What your applied technology team has already learned on live projects.</li>
+    <li>Whether these developers will pay for more than the code minimum. Everything above depends on it.</li>
   </ul>
   <p>Any of these could change the guess. That's why the next part is about how I'd find out, not what I'd build.</p>
 
@@ -136,6 +140,8 @@ footer a{margin-right:20px}
     <table>
       <thead><tr><th>What I listen for</th><th>If I hear&hellip;</th><th>What it tells the team</th></tr></thead>
       <tbody>
+        <tr><td rowspan="2"><strong>Holding and ESG</strong></td><td>They hold the site long-term, or build for a tenant with ESG targets</td><td>Best fit: land that does more pays them back.</td></tr>
+        <tr><td>They build on spec and sell</td><td>Not a fit: the code minimum wins.</td></tr>
         <tr><td rowspan="2"><strong>Scale</strong></td><td>One building on an existing estate</td><td>Fewer people in the room. Check whether EDEN's value shows at this size.</td></tr>
         <tr><td>A campus with a masterplan</td><td>More consultants. Look for the person who coordinates them.</td></tr>
         <tr><td rowspan="2"><strong>Signs off vs. draws</strong></td><td>The developer signs off, and a consultant draws the planting</td><td>Two users: one decides, one runs the tool. EDEN may need a view for each.</td></tr>
@@ -176,7 +182,8 @@ footer a{margin-right:20px}
     <table>
       <thead><tr><th>My guess</th><th>Step that tests it</th><th>What I'd watch or ask</th></tr></thead>
       <tbody>
-        <tr><td>The first user is a planner, not an ecologist</td><td>The whole session</td><td>"Who made the last green-space decision on your projects?"</td></tr>
+        <tr><td>The first user is the developer's entitlement and design team, not an ecologist</td><td>The whole session</td><td>"Who made the last green-space decision on your projects?"</td></tr>
+        <tr><td>They'd pay for more than the code minimum</td><td>Compare, against the code-minimum plan</td><td>"Would you spend more than the minimum here? What would make it worth it?"</td></tr>
         <tr><td>Cost and approval come before ecology</td><td>What matters</td><td>Which priority they set first</td></tr>
         <tr><td>A short comparison is enough to decide</td><td>Compare</td><td>Whether they ask to see more plans</td></tr>
         <tr><td>"Why?" is what earns trust in a number</td><td>Ask why</td><td>"Which number would you repeat to your boss, and why?"</td></tr>
