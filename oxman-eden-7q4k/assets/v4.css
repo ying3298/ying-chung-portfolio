@@ -357,3 +357,18 @@ details.r-why[open]{padding:0}
 .ask{grid-template-columns:minmax(0,1fr)}.ask-sugw .chips{flex:1 1 100%;min-width:0}
 .ask-card{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:22px minmax(0,1fr)}.r-b{grid-template-columns:minmax(0,1fr)}
 @media (max-width:640px){.ctl .ask-sug,.ctl .r-q,.ctl .r-ed{flex-wrap:wrap;margin:0;padding:0;overflow:visible}}
+/* overnight polish */
+.ask-rr{display:flex;align-items:center;gap:12px}
+.ask-kbd{font-size:12px;color:var(--ink2)}
+@media (hover:none){.ask-kbd{display:none}}
+.r.in{animation:rIn .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes rIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.r.in{animation:none}}
+.r.s-ok .r-t{color:var(--ink)}
+.r:not(.s-ok):not(.s-removed):not(.r-ask) .r-ic{opacity:.55}
+.ctl.step.done .step-h::after{content:"✓";margin-left:auto;font-size:12px;letter-spacing:0;color:#286e60}
+.ctl.step:not(.closed)>div{animation:fold .28s ease}
+.map-sun .sun-cmp{padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.map-stage:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.r-act button[data-a=edit],.r-act button[data-a=rm],.r-act button[data-a=undo]{border-color:transparent;padding-left:6px;padding-right:6px;text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+.r-act button[data-a=edit]:hover,.r-act button[data-a=rm]:hover{color:var(--ink)}
