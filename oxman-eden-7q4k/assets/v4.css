@@ -275,3 +275,11 @@ details.tune[open]{padding:0}
 .goal-add input{border-color:var(--edge)}
 @media (min-width:1000px){.map-note{grid-column:2}.read-row{flex-direction:column;align-items:flex-start;gap:8px}.map-year{border-left:0!important;padding-left:0!important}}
 .map-hint{font-size:13px;color:var(--ink2);margin:8px 0 0}
+/* critique fixes: clearer steps, folded site data */
+.map-controls>.ctl>.k{font-size:12.5px;color:var(--ink);font-weight:600;letter-spacing:.06em;border-top:1px solid var(--rule);padding-top:14px;margin-top:12px}
+.map-controls>.ctl:first-child>.k{border-top:0;margin-top:0;padding-top:6px}
+.data-fold summary.data-sum{font-size:14px;color:var(--ink);padding:4px 0}
+.data-fold .map-data{margin-top:8px}
+.map-readout .ro-s+.ro-s{margin-top:2px}
+@media (max-width:999px){.map-controls>.ctl>.k{margin-top:14px}}
+@media (max-width:640px){.map-readout .ro-v{font-size:40px}.map-readout .ro-u{display:block;margin:4px 0 0;font-size:13px}.map-readout .ro-s+.ro-s{display:none}.map-readout{background:rgba(239,238,234,.82);padding:6px 8px;border-radius:4px;backdrop-filter:blur(6px)}}
