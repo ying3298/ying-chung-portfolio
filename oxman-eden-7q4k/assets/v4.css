@@ -196,3 +196,12 @@ ul.quotes li{font-size:20px;font-weight:300;line-height:1.4;padding:16px 0;borde
 .duty-table td:first-child{font-weight:500;width:26%}
 @media (max-width:860px){.map-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.search-row{grid-template-columns:auto 1fr}.map-status{grid-column:1/-1}.map-plans{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:640px){.map-controls{grid-template-columns:minmax(0,1fr)}.map-goals{grid-template-columns:1fr}.goal input{min-width:0;width:100%}.map-plans .pm{flex:0 0 140px}.map-year{border-left:0;padding-left:0}.duty-table td:first-child{width:auto}}
+.goal-add{grid-column:1/-1;font-size:14px}
+.goal-add .ga-btn{background:none;border:1px dashed #9a9a96;border-radius:999px;padding:6px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.goal-add .ga-btn:hover{border-color:var(--ink)}
+.goal-add form{display:flex;gap:8px;max-width:520px}
+.goal-add input{flex:1;min-width:0;font:inherit;padding:7px 12px;border:1px solid #b9b9b5;border-radius:999px;background:#fff}
+.goal-add form button{font:inherit;padding:7px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.ga-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ga-list li{display:grid;gap:2px;padding:8px 12px;border-left:2px solid var(--ink);background:rgba(255,255,255,.5)}
+.ga-list span{color:var(--ink2);font-size:13px}
