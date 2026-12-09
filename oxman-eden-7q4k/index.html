@@ -73,7 +73,7 @@
     </dl>
     <h3>So the interface has to carry that judgment. Four moves:</h3>
     <ol class="decisions">
-      <li><b>Say what the land should do for you.</b> In business terms: win tenants, ESG and green finance, smoother approval, low upkeep. The interface shows how that becomes engine goals with weights, cost included, and lets you adjust it. That translation is the judgment a specialist makes today.</li>
+      <li><b>Say what the land should do for you.</b> In business terms: save water and running costs, LEED, win tenants, support nature. The interface shows how each becomes engine goals, says which ones EDEN measures directly and which it translates, and lets you adjust it. Approval is a pass-or-fail check, not a goal. That translation is the judgment a specialist makes today.</li>
       <li><b>Lock what matters.</b> Structures, lots, roads, parking, legal buffers. The engine works around them, as EDEN's own method does with "structural elements and large trees".</li>
       <li><b>See the trade-offs, and time.</b> The best few designs side by side, at year 1 and year 10, against a baseline.</li>
       <li><b>Know when to doubt.</b> Every number shows what it's based on, how sure it is, what's still uncertain, and when to call an EDEN specialist.</li>
@@ -152,9 +152,50 @@
   </div>
 </section>
 
+<section id="checked" class="duty">
+  <div class="narrow">
+    <p class="k num">04 · What I checked</p>
+    <h2>Four beliefs, each written so it could be proved wrong.</h2>
+    <p><b>The moment I'm designing for.</b> A project lead at a US owner that holds its warehouses long term. The building and truck routes are set. Before the plan goes to the city and the investment committee, they decide how much landscape to do beyond code, and explain in a paragraph what the extra money buys. Today that means PDFs, spreadsheets and consultant reports, and every layout change waits for a rerun. <span class="hyp">[inferred and simulated]</span></p>
+    <p>I had no developer to talk to. So I used public owner reports and county guidance, a table matching each reason owners give against what EDEN's public pages say it measures, four interviews that are <b>simulated</b> (used to find holes, not as proof), and a pass looking only for evidence against each belief.</p>
+    <table class="duty-table">
+      <thead><tr><th>Belief</th><th>Result</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>US long-hold owners talk about landscape in cost and approval terms, not ecology</td><td>Held</td><td>Water savings, tenant running costs, approvals and LEED lead in Rexford, EastGroup, Terreno, Goodman, Prologis and Link sources. Biodiversity is mostly UK and Australian owners' language. <span class="pub">[public sources]</span></td></tr>
+        <tr><td>Their reasons don't map one to one onto what EDEN measures</td><td>Held</td><td>Of 11 reasons, EDEN's public outputs measure 2 directly, 5 after translation, 4 not at all: upkeep cost, approvals, green finance, screening from neighbours. <span class="hyp">[EDEN's internal tools not checked]</span></td></tr>
+        <tr><td>A non-expert needs to see what a number is based on before repeating it</td><td>Narrowed</td><td>Studies outside this industry show uncertainty can make people agree with a model more without being more right. So: one plain line and a confidence level, with the detail kept for specialists. <span class="hyp">[supported here only in simulation]</span></td></tr>
+        <tr><td>The first user is the developer's project lead</td><td>Narrowed</td><td>Public guidance has developers directing consultants to run the analysis. The person who decides and the person at the controls may differ. <span class="hyp">[the first thing I'd test]</span></td></tr>
+      </tbody>
+    </table>
+    <h3>What changed in the prototype above</h3>
+    <ol class="decisions">
+      <li><b>Approval is a check, not a goal.</b> Step 1 shows pass or fail on the items reviews look at: buffer, truck-bay distance to homes, landscape coverage, parking-lot trees, stormwater, fire lanes, setbacks. Parking locks only at the code minimum.</li>
+      <li><b>Your reasons say whether EDEN measures them.</b> Step 2 tags each one measured directly or translated. What EDEN can't measure goes to a specialist instead of into a score.</li>
+      <li><b>Money says who pays.</b> Step 4 notes that upkeep is usually paid by tenants through CAM.</li>
+      <li><b>One line of basis, one confidence level.</b> Step 6 leads with both and folds the detail.</li>
+      <li><b>A summary for two readers.</b> Step 7's top half is for whoever explains it upward; the bottom half is for the consultant who picks it up.</li>
+    </ol>
+    <p class="note">Dropped: a photoreal render mode. Design review asks for accurate views, so the map keeps an eye-level neighbour view, labelled illustrative.</p>
+    <details>
+      <summary>What simulation can't tell me</summary>
+      <p>Who actually sets landscape scope on a real warehouse. Whether a project lead would use the tool themselves or ask a consultant to. How much an owner will pay above code. Which screen a real person gets stuck on. The simulated interviewees also all drew on the same research I did, so their agreement proves little.</p>
+    </details>
+    <details>
+      <summary>Sources for the counter-evidence</summary>
+      <ul>
+        <li><a href="https://www.asla.org/news-insights/dirt/asla-survey-biodiversity-becoming-a-top-priority" target="_blank" rel="noopener">ASLA 2024 biodiversity survey</a>: US landscape architects list lack of client demand as a top barrier.</li>
+        <li><a href="https://arxiv.org/pdf/2011.06167v1" target="_blank" rel="noopener">McGrath et al., When Does Uncertainty Matter?</a>: people agree with a model more when they see its uncertainty.</li>
+        <li><a href="https://www.nationalacademies.org/read/11699/chapter/4" target="_blank" rel="noopener">National Research Council, Completing the Forecast (2006)</a>: some agencies prefer a single number.</li>
+        <li><a href="https://bohlerengineering.com/?p=20516" target="_blank" rel="noopener">Bohler, Developing Distribution Centers (2021)</a>: developers ask consultants for code review and grading.</li>
+        <li><a href="https://testfit.io/typologies/industrial" target="_blank" rel="noopener">TestFit Industrial</a>: a comparable tool reports yield and cost, not water, upkeep or approvals.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
 <section id="duties" class="duty">
   <div class="narrow">
-    <p class="k num">04 · Checked against the posting</p>
+    <p class="k num">05 · Checked against the posting</p>
     <h2>The five responsibilities.</h2>
     <table class="duty-table">
       <thead><tr><th>Responsibility</th><th>Evidence so far</th><th>At EDEN I'd</th></tr></thead>
