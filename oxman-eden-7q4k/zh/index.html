@@ -2,122 +2,104 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>EDEN 案例（中文版）· Ying Chung</title>
-<meta name="claude:search" content="EDEN 案例研究的繁體中文版：一位產品設計師說明她會如何找出一個生態規劃平台的第一個使用者，包含利害關係人地圖、研究用原型與兩個相關專案摘要。版面為白底黑字的單欄長文，部分細節可展開。">
-
-<style>
-:root{--ink:#1d1d1f;--ink-2:#6e6e73;--paper:#fff;--paper-2:#f5f5f7;--rule:#d2d2d7;--blue:#0071e3}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-section{padding:72px 0;border-top:1px solid var(--rule)}
-section:first-of-type{border-top:0}
-.eyebrow{font-size:14px;color:var(--ink-2);margin:0 0 20px;letter-spacing:.01em}
-h1{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:clamp(34px,5.4vw,56px);line-height:1.06;letter-spacing:-.02em;font-weight:600;margin:0 0 24px;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,34px);line-height:1.12;letter-spacing:-.015em;font-weight:600;margin:0 0 20px}
-h3{font-size:19px;font-weight:600;margin:32px 0 8px}
-p{margin:0 0 14px}
-.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:720px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;color:var(--ink);padding:12px 22px;border-radius:980px;font-size:16px;font-weight:500;border:1px solid var(--ink)}
-.btn.primary{background:var(--ink);color:#fff}
-.btn:hover{text-decoration:none;opacity:.85}
-.note{font-size:14px;color:var(--ink-2)}
-.tag{display:inline-block;font-size:13px;color:var(--ink-2);background:var(--paper-2);border-radius:6px;padding:3px 9px;margin:0 0 12px}
-.hyp,.pub{font-size:13px;color:var(--ink-2);font-style:italic;white-space:nowrap}
-ul,ol{padding-left:22px;margin:0 0 14px}
-li{margin:0 0 6px}
-figure{margin:28px 0}
-figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:12px}
-figcaption{font-size:14px;color:var(--ink-2);margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
-th{font-weight:600;color:var(--ink-2);font-size:13px}
-.label-box{border:1px solid var(--rule);background:var(--paper-2);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--ink-2);margin-top:24px}
-.proj dl{display:grid;grid-template-columns:150px 1fr;gap:10px 20px;margin:20px 0}
-.proj dt{font-size:14px;color:var(--ink-2);padding-top:2px}
-.proj dd{margin:0}
-.proj .hook{font-size:20px;line-height:1.4;max-width:720px}
-.bridge{border-left:3px solid var(--ink);padding-left:16px;margin:20px 0}
-.summary{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;margin:28px 0 0;max-width:760px}
-.summary p{margin:0 0 10px}.summary p:last-child{margin:0}
-details{border-top:1px solid var(--rule);padding:14px 0;margin-top:18px}
-details:last-of-type{border-bottom:1px solid var(--rule)}
-summary{cursor:pointer;font-weight:600;font-size:17px}
-details[open] summary{margin-bottom:12px}
-footer{border-top:1px solid var(--rule);padding:48px 0 72px;font-size:15px}
-footer a{margin-right:20px}
-@media (max-width:640px){
-  section{padding:52px 0}
-  .proj dl{grid-template-columns:1fr;gap:2px}
-  .proj dd{margin-bottom:12px}
-  th,td{padding-right:8px;font-size:14px}
-}
-</style>
+<title>給 EDEN 團隊 · Ying Chung</title>
+<link rel="icon" href="/assets/icon/smile-32.png?v=7">
+<link rel="stylesheet" href="/oxman-eden-7q4k/assets/v4.css?v=1">
 </head>
 <body>
-<main class="wrap">
+<header class="top"><div class="wide"><a href="/" class="me">Ying Chung</a><span class="k">給 OXMAN 的 EDEN 團隊 · 不公開頁面</span><a class="lang" href="../">English</a></div></header>
+<main>
 
-<section id="top">
-  <p class="eyebrow">給 OXMAN 的 EDEN 團隊 · Ying Chung，產品設計師，Brooklyn</p>
-  <h1>我會怎麼開始這個職位的第一份工作：找出 EDEN 的第一個使用者。</h1>
-  <p class="lede">職缺寫到，第一位設計師要找出第一個使用者和他們的工作流程。我在外面，只有公開資料，所以這不是在說你們該怎麼做，而是我會怎麼開始，以及我想向你們請教什麼。</p>
-
-  <div class="summary">
-    <p><strong>問題：</strong>誰會第一個用 EDEN？要怎樣他們才會相信一個不是自己畫的方案？</p>
-    <p><strong>我的起點猜測：</strong>長期持有物流園區、而且基地本來就得讓地做綠化的開發商。使用者是他們負責送審與設計的團隊，以及景觀建築師。不是生態專家。<span class="hyp">[假設]</span></p>
-    <p><strong>怎麼驗證：</strong>先做一對一訪談，之後或許辦一場 co-design，請參與這個決定的人一起來。</p>
-    <p><strong>研究用原型：</strong>在訪談中讓對方有具體東西可以反應。這是我的概念，不是 OXMAN 的產品，數字都是示意。</p>
-    <p><strong>我不知道的事：</strong>你們的網頁 demo、你們的客戶，以及應用技術團隊已經學到的東西。</p>
+<section id="top" class="hero">
+  <div class="wide">
+    <p class="k">產品設計師 · Brooklyn</p>
+    <h1>這個職位要做的五件事，以及我會從哪裡開始。</h1>
+    <div class="hero-cols">
+      <p class="lede">我在 OXMAN 外面，手上只有公開資料。職缺裡的每一項職責，我都附上一句我作品裡的證據，和一句我在 EDEN 會怎麼開始。</p>
+      <p class="honest"><span class="k">老實說</span>我以前沒有設計過 GIS、3D 或科學工具。下面這張地圖是我第一次嘗試，讓你們判斷我會怎麼學。</p>
+    </div>
   </div>
 
-  <div class="btns">
-    <a class="btn primary" href="#problem">看推論 ↓</a>
-    <a class="btn" href="prototype.html" target="_blank" rel="noopener">試用原型 →</a>
+  <div id="site-map" class="map wide">
+    <div class="map-stage">
+      <figure class="map-fallback"><img src="/oxman-eden-7q4k/assets/site-hero.jpg" alt="範例物流基地的白色素模：倉庫、停車場和道路，邊緣和停車列之間有成排的樹。" width="1600" height="1000"><figcaption></figcaption></figure>
+      <div class="map-hud k"></div>
+      <div class="map-readout"></div>
+      <div class="map-legend k" hidden></div>
+      <div class="map-view" role="group" aria-label="視角"><button type="button" data-v="3d" aria-pressed="true">3D</button><button type="button" data-v="2d" aria-pressed="false">Plan</button></div>
+      <p class="map-drag k"></p>
+      <div class="map-card" hidden role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="map-controls">
+      <div class="ctl"><p class="k lbl-layer">圖層</p><div class="chips map-layers" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-plan">方案</p><div class="chips map-plans" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-zone">點一個區域問為什麼</p><div class="chips map-zones" role="group"></div></div>
+      <p class="map-hint"></p>
+    </div>
+    <p class="map-note">這裡每個數字都是我原型裡的範例，不是 EDEN 的產出。重點是非專業的人怎麼讀懂它。<a href="prototype.html">試用完整原型 →</a></p>
+  </div>
+
+  <div class="narrow">
+    <div class="summary">
+      <p><span class="k">EDEN 第一個客戶，我的最佳猜測</span>長期持有物流園區、或替有 ESG 目標的租戶量身興建的開發商，而且基地本來就得讓出一塊緩衝綠地。<span class="hyp">[假設，信心約 5/10]</span></p>
+      <p><span class="k">EDEN 給他們的價值</span>讓這塊非給不可的地發揮最大生態效益，數字也能拿給投資人和主管機關看。</p>
+      <p><span class="k">不適合</span>只想做到法規最低標的投機型開發商，因為 EDEN 的目標是 net positive。</p>
+      <p><span class="k">我怎麼驗證</span>先用研究用原型做一對一訪談，之後可能辦一場 co-design。</p>
+    </div>
+    <nav class="duties" aria-label="五項職責">
+      <a href="#d1"><b>01</b>誰在用、怎麼用</a><a href="#d2"><b>02</b>生成引擎的介面</a><a href="#d3"><b>03</b>給非專業者的數據</a><a href="#d4"><b>04</b>設計基礎</a><a href="#d5"><b>05</b>原型與測試</a>
+    </nav>
   </div>
 </section>
 
-<section id="problem">
-  <span class="tag">01 · EDEN，一個起點</span>
-  <h2>問題，和我的起點猜測</h2>
-  <p>EDEN 的職缺頁在案子類型裡把物流園區列在第一個，客戶寫的是開發商、地主和營運方。<span class="pub">[公開]</span> 所以我從物流開發商開始，先了解他們已經面對什麼，再猜誰會用 EDEN。</p>
-
-  <h3>做原型之前：先談一次，再用公開資料檢查</h3>
-  <p><strong>1 · 和一位建築師的對話</strong> <span class="hyp">[一次非正式電話，家人，不是使用者訪談]</span></p>
+<section id="d1" class="duty">
+  <div class="narrow">
+    <p class="k num">01 · 職缺原文</p>
+    <h2>定義誰在用 EDEN，以及怎麼用。</h2>
+    <p>使用者是這家開發商的開發許可與設計團隊，和景觀建築師一起工作。我把負責人叫做 Dana。Dana 懂成本、時程和許可，不懂物種或棲地：正是職缺描述的那種非專家。<span class="hyp">[假設]</span></p>
+    <h3>他們會怎麼用 <span class="hyp">[假設]</span></h3>
+    <dl class="how">
+      <dt class="k">什麼時候</dt><dd>送規劃申請之前，緩衝帶和植栽都還沒定案的時候。</dd>
+      <dt class="k">和誰</dt><dd>景觀建築師和土木工程師，加上 EDEN 的應用技術團隊。</dd>
+      <dt class="k">拿結果做什麼</dt><dd>選一個方案，再把它的數字拿給投資人、租戶和主管機關。</dd>
+    </dl>
+    <div class="ev">
+      <div><p class="k">證據</p><p>和一位建築師的一次非正式通話（家人，不是使用者訪談），再用四個公開資料來源檢查。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>跟著應用技術團隊進駐的客戶一起工作，問問看是誰最先打開這個工具。</p></div>
+    </div>
+    <h3>我不知道的事</h3>
+    <ul>
+      <li>職缺提到的現有網頁 demo。我沒看過。</li>
+      <li>你們現在的客戶是誰，以及他們那邊是誰在用 EDEN 的成果。</li>
+      <li>應用技術團隊在實際專案中已經學到什麼。</li>
+      <li>這些開發商願不願意花超過法規最低標的錢。上面的一切都取決於這點。</li>
+    </ul>
+    <details>
+      <summary>我怎麼縮小範圍</summary>
+      <ol class="steps">
+        <li><b>沒有 EDEN 時他們怎麼做。</b>照法規最低標種植，或請景觀建築師加生態顧問手工規劃。<span class="hyp">[文獻 + 建築師通話]</span></li>
+        <li><b>只有 EDEN 有的。</b>平均探索約 60,000 種基地配置，同時權衡生物多樣性、碳與韌性。<span class="pub">[公開]</span></li>
+        <li><b>為什麼重要。</b>非給不可的綠地發揮更大作用，數字也站得住。<span class="hyp">[假設]</span></li>
+        <li><b>誰最在乎。</b>長期持有或替 ESG 租戶興建、基地必須留緩衝綠地的物流開發商。<span class="hyp">[假設]</span></li>
+        <li><b>不適合誰。</b>只求法規最低標的投機型開發。綠色建築外殼約貴 10%，很少用於投機開發。<span class="pub">[公開]</span></li>
+      </ol>
+    </details>
+    <details>
+      <summary>這些從哪裡來</summary>
+      <p><strong>1 · 和一位建築師的對話</strong> <span class="hyp">[一次非正式電話，家人，不是使用者訪談]</span></p>
   <p>依他在物流園區的經驗，那裡的綠地是功能性的，不是裝飾。要耐用、好維護，而且不能擋到貨車動線。他舉的例子：停車格之間留一條 2 m 植栽帶，種兩棵樹，樹冠同時替兩側遮蔭，有綠化、有遮蔭、有固碳，又不少一個車位。大樹間距要 4 到 5 m，樹冠要夠高，駕駛才看得到前方。</p>
   <p>他也排出開發商重視的順序（用 AI 整理、依他的經驗確認）：法規與建造成本第一，其次是招租，再來是 ESG 與綠色融資，最後是維護。</p>
-  <p><strong>2 · 用公開資料檢查開發商的優先順序</strong> <span class="hyp">[桌上研究]</span></p>
+      <p><strong>2 · 用公開資料檢查開發商的優先順序</strong> <span class="hyp">[桌上研究]</span></p>
   <ul>
     <li><strong>法規訂出最低標準。</strong>加州 AB 98 規定，裝卸碼頭位在敏感受體 900 英尺內的新倉庫，必須設 50 到 100 英尺寬的景觀緩衝帶，包含至少 10 英尺高的牆或土堤，以及兩排常綠樹。（<a href="https://www.sandiego.gov/development-services/forms-publications/information-bulletins/498/ab-98-warehouse-design-and-build-standards" target="_blank" rel="noopener">聖地牙哥市，2026 年 2 月</a>）</li>
     <li><strong>租戶在搶人。</strong>開發商把步道和景觀當成吸引租戶的條件，因為租戶需要招募並留住員工。（<a href="https://www.costar.com/article/914558637/why-new-warehouses-include-pickleball-courts-and-food-halls" target="_blank" rel="noopener">CoStar，2025 年 4 月</a>）</li>
     <li><strong>綠建築前期比較貴。</strong>永續工法讓建築主體成本增加約 10%，所以投機性開發很少這樣蓋。2020 年美國只有 7% 的物流建築取得綠建築認證，亞洲是 25%。（<a href="https://www.wealthmanagement.com/industrial/why-us-lags-much-world-sustainable-warehouse-development" target="_blank" rel="noopener">Wealth Management，2021 年 12 月，引用 GRESB</a>）</li>
     <li><strong>維護費由租戶付。</strong>在工業用三淨租約裡，景觀與灌溉是常見的公共維護費用。（<a href="https://www.linklogistics.com/news/basics/triple-net-leases-in-industrial-real-estate/" target="_blank" rel="noopener">Link Logistics</a>）</li>
   </ul>
-  <h3>這指向誰</h3>
-  <p>在多數倉庫基地上，綠地是一項非做不可的規定，也是有人要負擔的成本。只想做到法規最低標準的開發商不需要 EDEN，因為 EDEN 追求的是生態上的淨正面影響。<span class="pub">[公開]</span> 最適合的客戶範圍更窄：<span class="hyp">[假設]</span></p>
-  <ul>
-    <li><strong>誰付錢：</strong>長期持有物流園區，或替有 ESG 目標的租戶興建的開發商。</li>
-    <li><strong>哪種基地：</strong>本來就得讓地做綠化的基地，例如有緩衝帶法規或鄰居壓力。</li>
-    <li><strong>誰使用：</strong>他們負責送審與設計的團隊，以及景觀建築師。負責人先叫 Dana。Dana 懂成本、工期和法規，但不懂物種和棲地，正是職缺說的非專家。</li>
-    <li><strong>不適合：</strong>只求法規最低標準的投機型開發案。</li>
-  </ul>
-  <p><strong>Dana 要做的決定：</strong>送審前，把基地非給不可的綠地，變成效益最大的方案（遮蔭、固碳、棲地），不少車位、不擋貨車動線，再把數字拿去說服投資人、租戶和主管機關。<span class="hyp">[假設]</span> EDEN 平均每個基地會探索約 6 萬種配置 <span class="pub">[公開]</span>，沒有人能一個一個看。</p>
-
-  <h3>我不知道的事</h3>
-  <ul>
-    <li>職缺提到的現有網頁 demo，我沒看過。</li>
-    <li>你們現在的客戶是誰，以及客戶那邊是誰在用 EDEN 的成果。</li>
-    <li>應用技術團隊在實際案子上已經學到什麼。</li>
-    <li>這些開發商願不願意花超過法規最低標準的錢。上面所有推論都建立在這一點上。</li>
-  </ul>
-  <p>任何一項都可能推翻這個猜測。所以下一段講的是我會怎麼驗證，不是我會做什麼。</p>
-
-  <details>
+    </details>
+    <details>
     <summary>我讀了什麼</summary>
     <ul>
       <li><a href="https://oxman.com/projects/eden" target="_blank" rel="noopener">EDEN 專案頁</a>：EDEN 把物種、基地條件和它們之間的互動建成一套「運算規則書」。平均每個基地探索約 6 萬種配置，產出綠地配置、日照與遮蔭分區、物種配置，以及碳、降溫和生物多樣性的指標。</li>
@@ -126,12 +108,9 @@ footer a{margin-right:20px}
       <li><a href="https://www.oxman.com/job/ux-ui-design-317b92eb-2d8c-46d3-b5a8-78fc4ce00fc6" target="_blank" rel="noopener">這份職缺</a>：第一項任務是找出第一個使用者和他們的工作流程。</li>
     </ul>
   </details>
-</section>
-
-<section id="method">
-  <h2>我會怎麼驗證</h2>
-  <h3>誰做決定，取決於規模和權力</h3>
-  <p>一個綠地方案在蓋出來之前會經過很多人。誰握有決定權，很可能隨案子大小和誰有影響力而改變：出錢的開發商、畫圖的顧問、可以否決的主管機關、之後要長期使用的租戶。<span class="hyp">[假設]</span> 所以一場訪談沒辦法確認 Dana，但可以讓我看到決定怎麼在這些人之間移動，以及 EDEN 適合放在哪裡。</p>
+    <details>
+      <summary>誰做決定，取決於規模和權力</summary>
+      <p>一個綠地方案在蓋出來之前會經過很多人。誰握有決定權，很可能隨案子大小和誰有影響力而改變：出錢的開發商、畫圖的顧問、可以否決的主管機關、之後要長期使用的租戶。<span class="hyp">[假設]</span> 所以一場訪談沒辦法確認 Dana，但可以讓我看到決定怎麼在這些人之間移動，以及 EDEN 適合放在哪裡。</p>
   <figure>
     <img src="stakeholder-map-zh.svg" alt="EDEN 可能合作對象的地圖：開發商或地主、建築師、景觀顧問、主管機關、營運方或租戶、EDEN 團隊，橫跨基地與需求、總體規劃與設計、送審、興建與營運四個階段，標出誰握有決定權、誰影響決定。標示為我的假設。" loading="lazy">
     <figcaption>依公開資料做的假設。開發商、地主、營運方和 EDEN 團隊出自 OXMAN 的網頁；其餘是我的猜測，要在訪談中驗證。</figcaption>
@@ -158,43 +137,40 @@ footer a{margin-right:20px}
     </table>
     <p><strong>團隊會拿到：</strong>每場訪談後一頁紀錄，寫決定怎麼移動、下一個該找誰談，以及原型要改什麼。</p>
   </details>
-
-  <h3>我們可以怎麼設計一場 co-design，來找出第一個使用者？</h3>
-  <p>一個可能的做法，還沒執行。一場訪談只能從一個位置看這個決定。把地圖上的人請到同一個房間，可以看到單一訪談看不到的事：</p>
-  <ul>
-    <li>誰在推動決定，誰只是簽核</li>
-    <li>每個角色相信哪些數字，為什麼</li>
-    <li>哪些地方還需要 EDEN 的人</li>
-  </ul>
-  <p><strong>時機：</strong>在第一輪一對一訪談之後，大約第 30 到 60 天，等我知道該請誰再辦。如果沒辦法讓所有人到齊，先從兩三個角色的小組開始。</p>
+    </details>
+  </div>
 </section>
 
-<section id="prototype">
-  <h2>原型，作為研究工具</h2>
-  <p>這個原型不是 EDEN 產品的提案，而是我提問的方式。問規劃負責人「你在乎什麼？」，他會給他覺得應該給的答案。把一個方案放到他面前，他的選擇會說出真話：他先設定什麼、要求看什麼、會把什麼轉述給主管。</p>
-  <p>在原型裡，Dana 設定什麼重要、把某些區域保留不動、比較幾個方案，並對任何一個數字問「為什麼」。答案會說明這個數字依據什麼、有多少把握、哪裡還不確定。不確定的項目交回生態團隊。</p>
-  <figure>
-    <a href="prototype.html" target="_blank" rel="noopener"><img src="../prototype-step5-ask-why.png" alt="原型的「問為什麼」步驟：展開一個數字，顯示它的依據、把握程度和還不確定的地方。" loading="lazy"></a>
-    <figcaption>「問為什麼」步驟（截圖為英文版）。<a href="prototype.html" target="_blank" rel="noopener">打開原型 →</a></figcaption>
-  </figure>
-
-  <details>
-    <summary>每一步檢驗猜測的一部分</summary>
-    <p>和一位做開發、景觀或建築的人進行一場 20 分鐘的訪談。請他選一個方案，再用一句話向主管說明。</p>
+<section id="d2" class="duty">
+  <div class="narrow">
+    <p class="k num">02 · 職缺原文</p>
+    <h2>設計生成式設計引擎的介面。</h2>
+    <p>如果上面的客戶猜對了，Dana 需要五件事。每一件都變成原型的一個步驟，讓一次訪談就能證實或推翻它。<span class="hyp">[假設]</span></p>
     <table>
-      <thead><tr><th>我的猜測</th><th>檢驗它的步驟</th><th>我會觀察或問什麼</th></tr></thead>
+      <thead><tr><th>Dana 需要的</th><th>原型步驟</th><th>依據</th></tr></thead>
       <tbody>
-        <tr><td>第一個使用者是開發商負責送審與設計的團隊，不是生態專家</td><td>整場訪談</td><td>「你們案子上次綠地配置是誰決定的？」</td></tr>
-        <tr><td>他們願意花超過法規最低標準的錢</td><td>比較（對照最低標準方案）</td><td>「這裡你會花超過最低標準的錢嗎？要怎樣才值得？」</td></tr>
-        <tr><td>成本和送審優先於生態</td><td>什麼重要</td><td>他先設定哪個優先順序</td></tr>
-        <tr><td>比較少數幾個方案就足以做決定</td><td>比較</td><td>他會不會要求看更多方案</td></tr>
-        <tr><td>「為什麼」是讓人相信數字的關鍵</td><td>問為什麼</td><td>「你會把哪個數字講給主管聽？為什麼？」</td></tr>
+        <tr><td>讓非給不可的綠地發揮最大作用：遮蔭、碳、棲地</td><td>2 · 讓必要的綠地發揮最大作用</td><td>建築師通話（2 m 樹帶）</td></tr>
+        <tr><td>不犧牲停車和貨車動線，也一定符合法定緩衝</td><td>3 · 保留不動</td><td>建築師通話；AB 98</td></tr>
+        <tr><td>知道多花錢超過法規最低標值不值得</td><td>4 · 比較前兩名，對照法規最低標</td><td>Wealth Management（約貴 10%）</td></tr>
+        <tr><td>拿得出手給投資人和主管機關的數字</td><td>5 · 問為什麼</td><td>EDEN 的 net positive 目標；我的猜測</td></tr>
+        <tr><td>把決定帶去審查或社區會議</td><td>6 · 分享</td><td>我的猜測</td></tr>
       </tbody>
     </table>
-    <p>如果某個猜測不成立，原型會先改，設計才往下走。</p>
-  </details>
-
-  <details>
+    <h3>設計決策，尤其是信任</h3>
+    <ol class="decisions">
+      <li>由人設定目標、鎖住不能動的部分。引擎提案，人做決定。</li>
+      <li>每個數字都帶著它的依據、有多確定、還有哪些不確定。點上面地圖的任何區域就能看到。</li>
+      <li>每個方案都和法規最低標準比較，「更好」才有基準。</li>
+    </ol>
+    <div class="ev">
+      <div><p class="k">證據</p><p>Decision Trail：AI 提出一個決定，由人核准、忽略或駁回。測試者相信這份紀錄，因為決定權在他們手上。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>測試哪一種信任提示，會讓 Dana 願意把數字轉述給主管。</p></div>
+    </div>
+    <figure>
+      <a href="prototype.html"><img src="../prototype-step5-ask-why.png" alt="原型的「問為什麼」步驟：展開一個數字，顯示它的依據、有多確定、還有哪些不確定。" loading="lazy"></a>
+      <figcaption>原型的「問為什麼」步驟（截圖為英文版）。<a href="prototype.html">打開原型 →</a></figcaption>
+    </figure>
+    <details>
     <summary>說 Dana 聽得懂的話</summary>
     <p>EDEN 的用語保持準確，但換成規劃負責人原本就在做決定的說法。</p>
     <table>
@@ -208,8 +184,20 @@ footer a{margin-right:20px}
     </table>
     <p class="note">X ＝示意數字。</p>
   </details>
+  </div>
+</section>
 
-  <details>
+<section id="d3" class="duty">
+  <div class="narrow">
+    <p class="k num">03 · 職缺原文</p>
+    <h2>讓非專業的人看懂複雜的空間與科學數據。</h2>
+    <p>Steeped 顯示杯裡還剩多少茶，分成五個階段，從不用毫升數或倒數計時。上面的地圖用了同一招：每個圖層用白話命名，一個畫面只服務一個決定。</p>
+    <p>這也是我第一個空間介面。我會先學的是：你們的基地資料、地形和模擬輸出是怎麼組成的，又是怎麼送到瀏覽器的。</p>
+    <div class="ev">
+      <div><p class="k">證據</p><p>Steeped（用階段，不用原始數字），以及這頁的分層地圖。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>從使用者要做的決定出發，再挑出最少、但足以支撐它的圖層。</p></div>
+    </div>
+    <details>
     <summary>繪圖參考</summary>
     <p>基地平面圖借用了一份公開的開發商招租手冊的繪圖慣例（Goodman，<a href="https://au.goodman.com/-/media/project/goodman/australia/files/property-lease-site/oakdale-east/nsw_dev_oakdale_east_ie_building_3a_241128.pdf" target="_blank" rel="noopener">Oakdale East Building 3A</a>）：面積表、卸貨碼頭、硬鋪面、退縮。讓平面圖看起來像 Dana 平常就在看的東西。</p>
     <figure>
@@ -217,18 +205,60 @@ footer a{margin-right:20px}
       <figcaption>左是我原型的平面圖，右是參考資料的局部（2024 年 11 月手冊，圖中文字為英文）。在我的圖裡，綠色只代表植栽。</figcaption>
     </figure>
   </details>
-
-  <p class="label-box">依公開資料做的個人概念。不是 OXMAN 的產品。所有數字都是示意。還沒和真實使用者測試過。</p>
+  </div>
 </section>
 
-<section id="question">
-  <h2>想請教你們的一個問題</h2>
-  <p class="lede">在你們最早的幾個客戶案子裡，是誰第一個打開工具？很想聽聽你們看到的情況。</p>
-  <p><a href="mailto:yingchung0321@gmail.com">yingchung0321@gmail.com</a></p>
+<section id="d4" class="duty">
+  <div class="narrow">
+    <p class="k num">04 · 職缺原文</p>
+    <h2>建立設計基礎。</h2>
+    <p>我沒有替數據產品建過設計系統。我會這樣開始：</p>
+    <ul>
+      <li>盤點現有的網頁 demo。</li>
+      <li>替數據圖層訂 token，顏色加上紋理，不靠顏色也讀得懂。</li>
+      <li>把可信度（確定、可能、不確定）做成元件，而不是註腳。</li>
+      <li>和工程團隊講好設計怎麼變成程式碼。</li>
+    </ul>
+    <div class="ev">
+      <div><p class="k">證據</p><p>我用 AI 程式工具直接寫程式做原型，包括這一頁。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>在畫任何元件之前，先和工程團隊講好交接方式。</p></div>
+    </div>
+  </div>
 </section>
 
+<section id="d5" class="duty">
+  <div class="narrow">
+    <p class="k num">05 · 職缺原文</p>
+    <h2>和真實客戶一起做原型、做測試。</h2>
+    <dl class="how">
+      <dt class="k">已經準備好</dt><dd>原型（6 個步驟，中英文）和一份 20 分鐘的訪談指南。</dd>
+      <dt class="k">以前測試過</dt><dd>Steeped 的概念和 2 位媽媽測過。Decision Trail 和 5 位用 AI 做長期專案的人測過。</dd>
+      <dt class="k">還沒有</dt><dd>還沒和開發商訪談過。這頁沒有任何地方聲稱有。</dd>
+    </dl>
+    <div class="ev">
+      <div><p class="k">證據</p><p>下面的 Steeped 和 Decision Trail。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>頭幾週就把粗糙的東西拿到客戶面前，猜錯了就改原型。</p></div>
+    </div>
+    <details>
+      <summary>我們可以怎麼設計一場 co-design，來找出第一個使用者？</summary>
+      <p>一個可能的做法，還沒執行過。一場訪談只能從一個位置看決定。把地圖上的人請進同一個房間，可能看出誰在推動決定、誰只是簽名，每個角色相信哪些數字，以及哪裡還需要 EDEN 的人。</p>
+      <p><strong>時機：</strong>第一輪一對一訪談之後，大約第 30 到 60 天。如果沒辦法讓所有人同時到場，先從兩三個角色的小組開始。</p>
+    </details>
+    <p class="label-box">依公開資料做的個人概念。不是 OXMAN 的產品。所有數字都是範例。還沒和真實使用者測試過。</p>
+  </div>
+</section>
+
+<section id="question" class="duty">
+  <div class="narrow">
+    <h2>想請教你們的一個問題</h2>
+    <p class="lede">在你們最早的客戶專案裡，是誰最先打開這個工具？很想聽聽你們看到的情況。</p>
+    <p><a href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">yingchung0321@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="narrow cards">
 <section id="decision-trail" class="proj">
-  <span class="tag">02 · 證明：引導產出、鎖定限制、相信答案</span>
+  <span class="tag">證據對應 02 · 引導產出、鎖定限制、相信答案</span>
   <h2>Decision Trail</h2>
   <p class="hook">當 AI 的計畫違背你已經做過的決定，你不該需要自己一個一個抓出來。</p>
   <dl>
@@ -246,7 +276,7 @@ footer a{margin-right:20px}
 </section>
 
 <section id="steeped" class="proj">
-  <span class="tag">03 · 證明：找到第一個使用者、讓非專家感受到數據</span>
+  <span class="tag">證據對應 01 和 03 · 找到第一個使用者、讓非專家感受到數據</span>
   <h2>Steeped</h2>
   <p class="hook">我們原本要為單親媽媽設計。遇到的人讓我們轉向產後幾個月的每一位新手媽媽。</p>
   <dl>
@@ -262,13 +292,17 @@ footer a{margin-right:20px}
   <p class="bridge">第一個使用者不是坐在桌前選出來的。在這裡，兩場 co-design 和兩位專家改變了我們設計的對象。</p>
   <a href="../steeped/" target="_blank" rel="noopener">看完整案例（英文）→</a>
 </section>
-
+</div>
 </main>
 <footer>
-  <div class="wrap">
+  <div class="narrow">
     <p><strong>Ying Chung</strong> · 產品設計師 · Brooklyn</p>
-    <p>yingchung0321@gmail.com · <a href="https://www.linkedin.com/in/ying-chung-77897933b" target="_blank" rel="noopener">LinkedIn</a> · <a href="../" target="_blank" rel="noopener">英文原版頁面</a></p>
+    <a href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">yingchung0321@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ying-chung-77897933b" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="/Ying_Chung_Resume.pdf" target="_blank" rel="noopener">履歷</a>
+    <a href="../">英文版頁面</a> <a href="/">完整作品集</a>
   </div>
 </footer>
+<script type="module" src="/oxman-eden-7q4k/assets/site3d.min.js?v=1"></script>
 </body>
 </html>
