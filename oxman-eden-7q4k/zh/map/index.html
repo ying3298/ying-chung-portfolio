@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>給 EDEN 團隊 · Ying Chung</title>
+<link rel="icon" href="/assets/icon/smile-32.png?v=7">
+<link rel="stylesheet" href="/oxman-eden-7q4k/assets/v4.css?v=1">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<style>html.embed .top,html.embed main>section:not(#top),html.embed main>.cards,html.embed footer,html.embed #top>.wide:first-child{display:none!important}html.embed #top{padding-top:0}html.embed body{background:#efeeea}</style>
+</head>
+<body>
+<header class="top"><div class="wide"><a href="/" class="me">Ying Chung</a><span class="k">給 OXMAN 的 EDEN 團隊 · 不公開頁面</span><a class="lang" href="/oxman-eden-7q4k/map/">English</a></div></header>
+<main>
+
+<section id="top" class="hero">
+  <div class="wide">
+    <p class="k">給 EDEN 團隊 · Ying Chung，產品設計師</p>
+    <h1 class="thesis">EDEN 在專家手上管用，是因為他們知道什麼時候該懷疑一個數字。產品的工作，是把這份判斷交到客戶手上。</h1>
+    <div class="hero-cols">
+      <p class="lede">我在 OXMAN 外面，手上只有你們的職缺說明和 EDEN 的公開頁面。這是我會怎麼開始這份工作，以及一個我拿來思考的原型。</p>
+      <p class="honest"><span class="k">老實說</span>我沒有設計過 GIS、3D 或科學工具。下面這張地圖是我第一次嘗試。</p>
+    </div>
+  </div>
+
+  <div id="site-map" class="map wide">
+    <div class="map-stage">
+      <figure class="map-fallback"><img src="/oxman-eden-7q4k/assets/site-hero.jpg" alt="範例物流基地的白色模型：倉庫、停車場和道路，邊緣和停車列之間種著一排排樹。" width="1600" height="1000"><figcaption></figcaption></figure>
+      <div class="map-hud k"></div>
+      <div class="map-readout"></div>
+      <div class="map-legend k" hidden></div>
+      <div class="map-view" role="group" aria-label="視角"><button type="button" data-v="3d" aria-pressed="true">3D</button><button type="button" data-v="2d" aria-pressed="false">平面</button></div>
+      <p class="map-drag k"></p>
+      <div class="map-card" hidden role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="map-controls">
+      <div class="ctl"><p class="k lbl-data">0 · 你的基地</p><details class="tune data-fold"><summary class="data-sum"></summary><ul class="map-data"></ul><p class="map-data-note"></p></details></div>
+      <div class="ctl"><p class="k lbl-locks">1 · 從你的需求自動鎖住</p><div class="chips map-locks" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-goals">2 · 這塊地能幫你做什麼？</p><div><div class="chips map-reasons" role="group"></div><p class="map-reasons-note"></p><p class="map-trans"></p><details class="tune"><summary></summary><div class="map-goals"></div></details></div></div>
+      <div class="ctl"><p class="k lbl-search">3 · 搜尋</p><div class="search-row"><button type="button" class="map-search">搜尋設計</button><div class="chart-wrap"><canvas class="map-chart" aria-hidden="true"></canvas><p class="map-chart-k k"></p></div><p class="map-status" aria-live="polite"></p></div></div>
+      <div class="ctl"><p class="k lbl-plan">4 · 和法規最低標準比</p><div><div class="chips map-plans" role="group"></div><p class="map-appr"></p><p class="map-out"></p></div></div>
+      <div class="ctl"><p class="k lbl-steer">5 · 調整</p><div><div class="chips map-steer" role="group"></div><p class="map-steer-note" aria-live="polite"></p></div></div>
+      <div class="ctl"><p class="k lbl-layer">讀圖</p><div><div class="read-row"><div class="chips map-layers" role="group"></div><div class="chips map-year" role="group"></div></div><p class="map-hint"></p></div></div>
+      <div class="ctl"><p class="k lbl-zone">6 · 問為什麼</p><div class="chips map-zones" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-sum">7 · 帶去給老闆看</p><div><button type="button" class="map-sum-btn"></button><div class="map-sum" hidden></div></div></div>
+    </div>
+    <p class="map-note">一個範例基地（物流園區）上的範例數據。這是我的概念，不是 OXMAN 的產品，也不是 EDEN 的產出。搜尋只是示意：它排序的是我的 5 個範例方案。流程從我認為最適合的開發商出發：他的基地資料和缺口、他的需求、他的生意理由、他用的單位。這些理由、翻譯成目標的方式和鎖定條件都是我挑的，還沒和客戶確認 <span class="hyp">[待驗證]</span>。</p>
+  </div>
+</section>
+
+<section id="read" class="duty">
+  <div class="narrow">
+    <p class="k num">01 · 我讀到什麼</p>
+    <h2>一個在 EDEN 手上管用的技術，正要交到客戶手上。</h2>
+    <ul class="quotes">
+      <li>EDEN 補的是一個缺口：「遙測觀察的是地面上已經存在的東西，傳統模擬評估的是別人已經畫好的固定方案。」EDEN 則是從目標成果出發。</li>
+      <li>「今天，這些工具由我們自己的團隊操作。下一步是一個由客戶自己操作的產品。」</li>
+      <li>考驗在於「一個在 EDEN 手上管用的技術，在客戶手上是否也管用」。</li>
+    </ul>
+    <p class="note">引自你們的職缺說明（中文為我的翻譯）。EDEN 專案頁面上寫：「相對於以減少負面影響為目標的『淨零』建築，我們追求的是讓生態福祉最大化。」</p>
+  </div>
+</section>
+
+<section id="judgment" class="duty">
+  <div class="narrow">
+    <p class="k num">02 · 我的觀點 <span class="hyp">[待驗證]</span></p>
+    <h2>專家知道、客戶不知道的事。</h2>
+    <p>EDEN 團隊操作引擎時，帶著產出畫面上看不到的判斷：</p>
+    <dl class="how">
+      <dt class="k">輸入不可靠</dt><dd>哪些輸入資料還不可靠，例如基地還沒做土壤測試。</dd>
+      <dt class="k">互相拉扯</dt><dd>哪些成果彼此拉扯：降溫對上成本，野生動物空間對上可用地面積。</dd>
+      <dt class="k">好得不像真的</dt><dd>什麼時候一個結果好得不像能成立。</dd>
+      <dt class="k">撐得久</dt><dd>什麼到第 10 年還有效，什麼能通過審查。</dd>
+    </dl>
+    <h3>所以介面必須承載這份判斷。四個動作：</h3>
+    <ol class="decisions">
+      <li><b>說出這塊地要幫你做什麼。</b>用生意上的話說：省水與營運成本、LEED、吸引租戶、支持自然。介面顯示每一項怎麼變成引擎的目標，標明哪些 EDEN 直接量、哪些要換算，而且可以調整。核准是通過或不通過的檢查，不是目標。這層翻譯，就是今天專家在做的判斷。</li>
+      <li><b>鎖住重要的。</b>建築、地塊、道路、停車、法定緩衝帶。引擎繞著它們找解，就像 EDEN 自己的方法繞著「結構元素和大樹」最佳化。</li>
+      <li><b>看見取捨，也看見時間。</b>最好的幾個設計並排，第 1 年和第 10 年，都對照一個基準。</li>
+      <li><b>知道什麼時候該懷疑。</b>每個數字都標出它根據什麼、有多確定、還有什麼不確定，以及什麼時候該找 EDEN 的專家。</li>
+    </ol>
+    <div class="ev">
+      <div><p class="k">證據</p><p>Decision Trail：AI 提出一個決定，由使用者核准、略過或移除。測試者相信這份紀錄，因為決定權在他們手上。</p></div>
+      <div><p class="k">在 EDEN 我會</p><p>測試哪些提示會讓客戶把數字轉述給主管，哪些會讓他們打電話找專家。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="first-user" class="duty">
+  <div class="narrow">
+    <p class="k num">03 · 誰先拿到這份判斷</p>
+    <h2>看判斷發生在哪裡，就能找到第一個使用者。</h2>
+    <dl class="how">
+      <dt class="k">我的猜測</dt><dd>現有客戶那一方（開發商、地主或營運方）的非專家，會自己操作工具，而不是去問 EDEN 團隊。很可能是專案負責人，和他們的顧問一起工作。<span class="hyp">[假設]</span></dd>
+      <dt class="k">我會先找的客戶</dt><dd>長期持有基地、或為有 ESG 目標的租戶興建的開發商，而且基地本來就必須留地做綠化：他們最可能為超過最低標準的成果付錢。不適合：以法規最低標準為目標的投機性開發。<span class="hyp">[假設，大約 5/10]</span></dd>
+    </dl>
+    <h3>我會怎麼找出答案</h3>
+    <p>照你們職缺說明裡的 90 天計畫，加上一件事。和 Applied Technology 團隊一起進到一個進行中的客戶專案時，我會記下每一次專家說「這個我還不會相信」的時刻，以及原因。這些時刻就是產品必須承載的判斷，也會顯示哪個客戶角色最需要它。</p>
+    <ol class="steps">
+      <li>進到一個進行中的客戶專案，畫出從基地資料到驗證過的設計的整段流程。</li>
+      <li>標出每一個還需要 EDEN 團隊在場的步驟，以及背後的判斷。</li>
+      <li>對照這張圖，檢視目前的網頁 demo。</li>
+      <li>和至少一個客戶測試核心流程（那四個動作）。</li>
+    </ol>
+    <details>
+      <summary>客戶猜測從哪裡來</summary>
+      <p><strong>1 · 和一位建築師的對話</strong> <span class="hyp">[一次非正式電話，家人，不是使用者訪談]</span></p>
+  <p>依他在物流園區的經驗，那裡的綠地是功能性的，不是裝飾。要耐用、好維護，而且不能擋到貨車動線。他舉的例子：停車格之間留一條 2 m 植栽帶，種兩棵樹，樹冠同時替兩側遮蔭，有綠化、有遮蔭、有固碳，又不少一個車位。大樹間距要 4 到 5 m，樹冠要夠高，駕駛才看得到前方。</p>
+  <p>他也排出開發商重視的順序（用 AI 整理、依他的經驗確認）：法規與建造成本第一，其次是招租，再來是 ESG 與綠色融資，最後是維護。</p>
+  
+      <p><strong>2 · 用公開資料檢查開發商的優先順序</strong> <span class="hyp">[桌上研究]</span></p>
+  <ul>
+    <li><strong>法規訂出最低標準。</strong>加州 AB 98 規定，裝卸碼頭位在敏感受體 900 英尺內的新倉庫，必須設 50 到 100 英尺寬的景觀緩衝帶，包含至少 10 英尺高的牆或土堤，以及兩排常綠樹。（<a href="https://www.sandiego.gov/development-services/forms-publications/information-bulletins/498/ab-98-warehouse-design-and-build-standards" target="_blank" rel="noopener">聖地牙哥市，2026 年 2 月</a>）</li>
+    <li><strong>租戶在搶人。</strong>開發商把步道和景觀當成吸引租戶的條件，因為租戶需要招募並留住員工。（<a href="https://www.costar.com/article/914558637/why-new-warehouses-include-pickleball-courts-and-food-halls" target="_blank" rel="noopener">CoStar，2025 年 4 月</a>）</li>
+    <li><strong>綠建築前期比較貴。</strong>永續工法讓建築主體成本增加約 10%，所以投機性開發很少這樣蓋。2020 年美國只有 7% 的物流建築取得綠建築認證，亞洲是 25%。（<a href="https://www.wealthmanagement.com/industrial/why-us-lags-much-world-sustainable-warehouse-development" target="_blank" rel="noopener">Wealth Management，2021 年 12 月，引用 GRESB</a>）</li>
+    <li><strong>維護費由租戶付。</strong>在工業用三淨租約裡，景觀與灌溉是常見的公共維護費用。（<a href="https://www.linklogistics.com/news/basics/triple-net-leases-in-industrial-real-estate/" target="_blank" rel="noopener">Link Logistics</a>）</li>
+  </ul>
+  
+    </details>
+    <details>
+      <summary>誰做決定，取決於規模和權力</summary>
+      
+  <p>一個綠地方案在蓋出來之前會經過很多人。誰握有決定權，很可能隨案子大小和誰有影響力而改變：出錢的開發商、畫圖的顧問、可以否決的主管機關、之後要長期使用的租戶。<span class="hyp">[假設]</span> 所以一場訪談沒辦法確認 Dana，但可以讓我看到決定怎麼在這些人之間移動，以及 EDEN 適合放在哪裡。</p>
+  <figure>
+    <img src="/oxman-eden-7q4k/zh/stakeholder-map-zh.svg" alt="EDEN 可能合作對象的地圖：開發商或地主、建築師、景觀顧問、主管機關、營運方或租戶、EDEN 團隊，橫跨基地與需求、總體規劃與設計、送審、興建與營運四個階段，標出誰握有決定權、誰影響決定。標示為我的假設。" loading="lazy">
+    <figcaption>依公開資料做的假設。開發商、地主、營運方和 EDEN 團隊出自 OXMAN 的網頁；其餘是我的猜測，要在訪談中驗證。</figcaption>
+  </figure>
+
+  <details>
+    <summary>一場訪談能縮小什麼範圍</summary>
+    <table>
+      <thead><tr><th>我在聽什麼</th><th>如果聽到…</th><th>對團隊的意義</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><strong>持有方式與 ESG</strong></td><td>長期持有基地，或替有 ESG 目標的租戶興建</td><td>最適合：讓地發揮更多效益，對他們有回報。</td></tr>
+        <tr><td>投機興建後出售</td><td>不適合：法規最低標準就夠了。</td></tr>
+        <tr><td rowspan="2"><strong>規模</strong></td><td>既有園區裡的一棟建築</td><td>參與的人較少。確認 EDEN 的價值在這個規模看不看得出來。</td></tr>
+        <tr><td>有總體規劃的整個園區</td><td>顧問更多。找出負責協調他們的人。</td></tr>
+        <tr><td rowspan="2"><strong>誰核准、誰畫圖</strong></td><td>開發商核准，顧問畫植栽</td><td>兩種使用者：一個做決定，一個操作工具。EDEN 可能要為兩邊各做一個視角。</td></tr>
+        <tr><td>同一個人兩件事都做</td><td>單一的第一個使用者是可行的。</td></tr>
+        <tr><td rowspan="2"><strong>誰能否決</strong></td><td>審查條件訂出最低標準</td><td>生態應該用送審風險的語言來呈現。</td></tr>
+        <tr><td>大租戶訂了綠化目標</td><td>租戶的要求可能就是啟動點。</td></tr>
+        <tr><td rowspan="2"><strong>啟動點和現在的成本</strong></td><td>來回好幾週，或送審時重做</td><td>這是 EDEN 能省下的成本。</td></tr>
+        <tr><td>標準植栽方案就夠用了</td><td>在這個規模需求不強。</td></tr>
+        <tr><td><strong>看懂與信任</strong></td><td>能用一句話說明方案，並連同「多有把握」一起轉述某個數字</td><td>非專家的呈現方式和「為什麼」這一層有用。</td></tr>
+        <tr><td><strong>接觸得到</strong></td><td>「你去問我那個負責的同事」</td><td>下一場訪談。</td></tr>
+      </tbody>
+    </table>
+    <p><strong>團隊會拿到：</strong>每場訪談後一頁紀錄，寫決定怎麼移動、下一個該找誰談，以及原型要改什麼。</p>
+  </details>
+
+  
+    </details>
+    <details>
+      <summary>之後的共同設計工作坊</summary>
+      <p>一個可能的做法，還沒進行。把地圖上的角色請到同一個房間，可以看出誰在推動決定、每個角色相信哪些數字、哪裡還需要 EDEN 的人。大約在第 30 到 60 天，第一輪一對一訪談之後。</p>
+    </details>
+  </div>
+</section>
+
+<section id="checked" class="duty">
+  <div class="narrow">
+    <p class="k num">04 · 我查了什麼</p>
+    <h2>四個想法，每一個都寫成可以被推翻的樣子。</h2>
+    <p><b>我設計的那個時刻。</b>一位在美國長期持有倉庫的業主底下工作的專案負責人。建築和卡車動線已經定了。送市府和投資委員會之前，他要決定景觀要不要做得比法規多，並用一段話解釋多花的錢換到什麼。現在靠的是 PDF 圖、試算表和顧問報告，每改一次配置就要等重算。<span class="hyp">[推論與模擬]</span></p>
+    <p>我接觸不到開發商本人。所以我用了業主的公開報告和郡政府說明、一張把業主理由對照 EDEN 公開輸出的表、四份<b>模擬</b>訪談（用來找破綻，不當證明），以及一輪專門找反證的搜尋。</p>
+    <table class="duty-table">
+      <thead><tr><th>想法</th><th>結果</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td>美國長期持有業主談景觀，用成本和核准的語言，不是生態</td><td>站住</td><td>Rexford、EastGroup、Terreno、Goodman、Prologis、Link 的資料都先講省水、租戶營運成本、過審和 LEED。生物多樣性主要是英國和澳洲業主的說法。<span class="pub">[公開來源]</span></td></tr>
+        <tr><td>業主的理由和 EDEN 量的東西不是一對一</td><td>站住</td><td>11 個理由裡，EDEN 公開的輸出直接量到 2 個，換算後 5 個，4 個量不到：維護成本、核准、綠色融資、對鄰居的遮蔽。<span class="hyp">[EDEN 內部工具未查證]</span></td></tr>
+        <tr><td>非專家要先看到數字的依據，才敢轉述</td><td>改窄</td><td>其他領域的研究顯示，看到不確定性可能讓人更同意模型，卻不一定更正確。所以改成一句白話依據加一個把握等級，細節留給專家。<span class="hyp">[本產業只有模擬支持]</span></td></tr>
+        <tr><td>第一個使用者是開發商的專案負責人</td><td>改窄</td><td>公開資料裡，開發商是請顧問去做分析。做決定的人和操作的人可能不同。<span class="hyp">[第一個要驗證的事]</span></td></tr>
+      </tbody>
+    </table>
+    <h3>上面的原型因此改了什麼</h3>
+    <ol class="decisions">
+      <li><b>核准是檢查，不是目標。</b>第 1 步對審查會看的項目顯示通過或不通過：緩衝帶、卡車位到住家的距離、景觀覆蓋率、停車場樹、滯洪、消防道、退縮。停車只鎖法規最低。</li>
+      <li><b>你的理由，標明 EDEN 量不量得到。</b>第 2 步每個理由標「直接量」或「換算」。量不到的交給專家，不硬塞成分數。</li>
+      <li><b>錢要寫清楚誰付。</b>第 4 步註明維護費通常由租戶透過 CAM 支付。</li>
+      <li><b>一句依據，一個把握等級。</b>第 6 步先給這兩樣，細節摺起來。</li>
+      <li><b>摘要寫給兩種讀者。</b>第 7 步上半給要往上解釋的人，下半給接手的顧問。</li>
+    </ol>
+    <p class="note">放棄的：寫實渲染模式。設計審查要的是準確的圖，所以地圖只保留視高的鄰居視角，標明「示意」。</p>
+    <details>
+      <summary>模擬告訴不了我的事</summary>
+      <p>真實的倉庫案裡是誰定景觀範圍。專案負責人會自己操作，還是請顧問操作。業主願意比法規多付多少。真人會卡在哪個畫面。模擬的受訪者都來自我讀過的同一批資料，所以他們意見一致，證明不了什麼。</p>
+    </details>
+    <details>
+      <summary>反證的來源</summary>
+      <ul>
+        <li><a href="https://www.asla.org/news-insights/dirt/asla-survey-biodiversity-becoming-a-top-priority" target="_blank" rel="noopener">ASLA 2024 生物多樣性調查</a>：美國景觀從業者把客戶需求不足列為主要障礙。</li>
+        <li><a href="https://arxiv.org/pdf/2011.06167v1" target="_blank" rel="noopener">McGrath 等，When Does Uncertainty Matter?</a>：看到不確定性時，人更容易同意模型。</li>
+        <li><a href="https://www.nationalacademies.org/read/11699/chapter/4" target="_blank" rel="noopener">美國國家研究委員會，Completing the Forecast（2006）</a>：有些機構偏好單一數字。</li>
+        <li><a href="https://bohlerengineering.com/?p=20516" target="_blank" rel="noopener">Bohler，Developing Distribution Centers（2021）</a>：開發商請顧問做法規檢討和整地。</li>
+        <li><a href="https://testfit.io/typologies/industrial" target="_blank" rel="noopener">TestFit Industrial</a>：同類工具輸出產量和成本，不含用水、維護或核准。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="duties" class="duty">
+  <div class="narrow">
+    <p class="k num">05 · 對照職缺說明</p>
+    <h2>五項職責。</h2>
+    <table class="duty-table">
+      <thead><tr><th>職責</th><th>目前的證據</th><th>在 EDEN 我會</th></tr></thead>
+      <tbody>
+        <tr><td>定義產品和第一個使用者</td><td>Steeped：兩場共同設計和兩位專家，改變了我們設計的對象。</td><td>進到專案裡，畫出流程，記下每個判斷。</td></tr>
+        <tr><td>生成式引擎的介面</td><td>Decision Trail（AI 提議，人決定），以及上面的原型。</td><td>和客戶測試目標、鎖定、取捨和信任提示。</td></tr>
+        <tr><td>讓空間和科學數據看得懂</td><td>Steeped 用階段顯示剩下多少茶，從不顯示原始數字。上面的地圖是我第一個空間介面。</td><td>從決定出發，再挑最少的圖層來支撐它。</td></tr>
+        <tr><td>設計基礎</td><td>我的原型，包括這一頁，都是用 AI 寫程式工具做出來的。我還沒有為數據產品建過設計系統。</td><td>把信心程度（確定、可能、不確定）做成元件，並先和工程團隊說好交接方式。</td></tr>
+        <tr><td>做原型、和真實使用者測試</td><td>Steeped 和 2 位媽媽測試過；Decision Trail 和 5 個人。還沒有和開發商測試過。</td><td>早一點把粗糙的版本放到客戶面前，猜錯了就改。</td></tr>
+      </tbody>
+    </table>
+    <p class="label-box">我的概念，根據公開資訊。不是 OXMAN 的產品。所有數字都是範例。還沒有和真實使用者測試。</p>
+  </div>
+</section>
+
+<section id="question" class="duty">
+  <div class="narrow">
+    <h2>想問你們一個問題</h2>
+    <p class="lede">在你們上一個客戶專案裡，專家什麼時候說過「這個數字先別信」？我很想知道是什麼。</p>
+    <p><a href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">yingchung0321@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="narrow cards">
+<section id="decision-trail" class="proj">
+  <span class="tag">證據 · AI 提議，人決定</span>
+  <h2>Decision Trail</h2>
+  <p class="hook">當 AI 的計畫違背你已經做過的決定，你不該需要自己一個一個抓出來。</p>
+  <dl>
+    <dt>問題</dt>
+    <dd>一個時裝週快閃店專案進行了一個月，Claude 的計畫和幾週前做的決定互相矛盾，製作人只好在新的對話裡從頭解釋一次。測試中，5 個人裡有 4 個會請 AI 重述進度，但並不完全相信它的回答。</dd>
+    <dt>我設計了什麼</dt>
+    <dd>使用者用自己的話標記決定。當計畫會違背某個決定時，Claude 會把那個決定原文引用回來；「跳回」功能可以回到做決定的那一刻。AI 只提出建議，由使用者核准、略過或移除。</dd>
+    <dt>成果</dt>
+    <dd>5 位測試者共 8 場測試。5 人都給「跳回」功能 7 分（滿分 7）的易用度，其中 3 人認為它是最突出的功能。下一輪：5 位新的測試者。</dd>
+    <dt>角色</dt>
+    <dd>自發專案，獨立完成：研究、對話設計、程式原型。2026。</dd>
+  </dl>
+  <p class="bridge">一個被鎖定的決定就是一個限制條件。這和 EDEN 引擎的需求一樣：記住使用者固定了什麼，並說明每個答案從哪裡來。</p>
+  <a href="/oxman-eden-7q4k/decision-trail/" target="_blank" rel="noopener">看完整案例（英文）→</a>
+</section>
+
+<section id="steeped" class="proj">
+  <span class="tag">證據 · 找到第一個使用者，讓非專家感受到數據</span>
+  <h2>Steeped</h2>
+  <p class="hook">我們原本要為單親媽媽設計。遇到的人讓我們轉向產後幾個月的每一位新手媽媽。</p>
+  <dl>
+    <dt>問題</dt>
+    <dd>約 5 位女性中有 1 位會在產後三個月內經歷憂鬱發作。孤獨是核心，而多數支持方式都需要新手媽媽沒有的時間。</dd>
+    <dt>我們設計了什麼</dt>
+    <dd>一個智慧杯墊會秤她的茶。她坐下來時支持內容展開，茶喝完時漸漸收起，依剩下的茶量分成五個階段，從不用計時器。</dd>
+    <dt>成果</dt>
+    <dd>和兩位單親媽媽 co-design、訪談兩位周產期專家之後，題目從單親媽媽重新定義為主動的周產期支持。數位概念已和 2 位媽媽做過易用性測試；杯墊仍是原型。</dd>
+    <dt>角色</dt>
+    <dd>App 設計負責人，4 人團隊（研究和概念共同完成）。2025–2026。</dd>
+  </dl>
+  <p class="bridge">第一個使用者不是坐在桌前選出來的。在這裡，兩場 co-design 和兩位專家改變了我們設計的對象。</p>
+  <a href="/oxman-eden-7q4k/steeped/" target="_blank" rel="noopener">看完整案例（英文）→</a>
+</section>
+
+
+</div>
+</main>
+<footer>
+  <div class="narrow">
+    <p><strong>Ying Chung</strong> · 產品設計師 · 布魯克林</p>
+    <a href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">yingchung0321@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ying-chung-77897933b" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="/Ying_Chung_Resume.pdf" target="_blank" rel="noopener">履歷</a>
+    <a href="/">完整作品集</a>
+  </div>
+</footer>
+<script type="module" src="/oxman-eden-7q4k/assets/site3d.min.js?v=1"></script>
+</body>
+</html>
