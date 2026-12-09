@@ -283,3 +283,4 @@ details.tune[open]{padding:0}
 .map-readout .ro-s+.ro-s{margin-top:2px}
 @media (max-width:999px){.map-controls>.ctl>.k{margin-top:14px}}
 @media (max-width:640px){.map-readout .ro-v{font-size:40px}.map-readout .ro-u{display:block;margin:4px 0 0;font-size:13px}.map-readout .ro-s+.ro-s{display:none}.map-readout{background:rgba(239,238,234,.82);padding:6px 8px;border-radius:4px;backdrop-filter:blur(6px)}}
+.gl-lost .map-fallback{display:block!important;opacity:1!important;z-index:1}
