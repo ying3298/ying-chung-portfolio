@@ -406,3 +406,4 @@ details.c-more,details.c-more:first-of-type{border:0;margin:4px 0 0;padding:0}
 .sum-top>.k,.sum-bot>.k{margin:0 0 4px;color:var(--ink)}
 .sum-bot{padding:0 2px}
 @media (max-width:640px){.read-row{flex-direction:column;align-items:stretch;gap:8px}.read-row>.chips{min-width:0;max-width:calc(100% + 40px)}.hyp{white-space:normal}}
+@media (max-width:640px){.map-sun{grid-template-columns:minmax(0,1fr)}.map-sun .sun-cmp{padding-bottom:6px}}
