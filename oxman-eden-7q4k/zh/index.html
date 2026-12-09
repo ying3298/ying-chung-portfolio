@@ -33,15 +33,18 @@
       <div class="map-card" hidden role="dialog" aria-live="polite"></div>
     </div>
     <div class="map-controls">
-      <div class="ctl"><p class="k lbl-goals">1 · 你想要什麼</p><div class="map-goals"></div></div>
-      <div class="ctl"><p class="k lbl-locks">2 · 鎖住重要的</p><div class="chips map-locks" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-data">0 · 你的基地</p><div><ul class="map-data"></ul><p class="map-data-note"></p></div></div>
+      <div class="ctl"><p class="k lbl-locks">1 · 從你的需求自動鎖住</p><div class="chips map-locks" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-goals">2 · 這塊地能幫你做什麼？</p><div><div class="chips map-reasons" role="group"></div><p class="map-reasons-note"></p><p class="map-trans"></p><details class="tune"><summary></summary><div class="map-goals"></div></details></div></div>
       <div class="ctl"><p class="k lbl-search">3 · 搜尋</p><div class="search-row"><button type="button" class="map-search">搜尋設計</button><div class="chart-wrap"><canvas class="map-chart" aria-hidden="true"></canvas><p class="map-chart-k k"></p></div><p class="map-status" aria-live="polite"></p></div></div>
-      <div class="ctl"><p class="k lbl-plan">4 · 最好的幾個</p><div><div class="chips map-plans" role="group"></div><p class="map-out"></p></div></div>
+      <div class="ctl"><p class="k lbl-plan">4 · 和法規最低標準比</p><div><div class="chips map-plans" role="group"></div><p class="map-appr"></p><p class="map-out"></p></div></div>
+      <div class="ctl"><p class="k lbl-steer">5 · 調整</p><div><div class="chips map-steer" role="group"></div><p class="map-steer-note" aria-live="polite"></p></div></div>
       <div class="ctl"><p class="k lbl-layer">讀圖</p><div class="read-row"><div class="chips map-layers" role="group"></div><div class="chips map-year" role="group"></div></div></div>
-      <div class="ctl"><p class="k lbl-zone">5 · 問為什麼</p><div class="chips map-zones" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-zone">6 · 問為什麼</p><div class="chips map-zones" role="group"></div></div>
+      <div class="ctl"><p class="k lbl-sum">7 · 帶去給老闆看</p><div><button type="button" class="map-sum-btn"></button><div class="map-sum" hidden></div></div></div>
       <p class="map-hint"></p>
     </div>
-    <p class="map-note">一個範例基地（物流園區）上的範例數據。這是我的概念，不是 OXMAN 的產品，也不是 EDEN 的產出。搜尋只是示意：它排序的是我的 5 個範例方案。5 個目標和 4 個鎖定是我挑的，還沒和客戶確認 <span class="hyp">[待驗證]</span>。</p>
+    <p class="map-note">一個範例基地（物流園區）上的範例數據。這是我的概念，不是 OXMAN 的產品，也不是 EDEN 的產出。搜尋只是示意：它排序的是我的 5 個範例方案。流程從我認為最適合的開發商出發：他的基地資料和缺口、他的需求、他的生意理由、他用的單位。這些理由、翻譯成目標的方式和鎖定條件都是我挑的，還沒和客戶確認 <span class="hyp">[待驗證]</span>。</p>
   </div>
 </section>
 
@@ -71,7 +74,7 @@
     </dl>
     <h3>所以介面必須承載這份判斷。四個動作：</h3>
     <ol class="decisions">
-      <li><b>說出你想要什麼。</b>每個成果給一個權重，成本也算在內：降溫、碳、雨水、野生動物空間、開發成本。</li>
+      <li><b>說出這塊地要幫你做什麼。</b>用生意上的話說：吸引租戶、ESG 與綠色融資、審查更順、維護費低。介面顯示這些怎麼變成引擎的目標和權重（成本也算在內），而且可以調整。這層翻譯，就是今天專家在做的判斷。</li>
       <li><b>鎖住重要的。</b>建築、地塊、道路、停車、法定緩衝帶。引擎繞著它們找解，就像 EDEN 自己的方法繞著「結構元素和大樹」最佳化。</li>
       <li><b>看見取捨，也看見時間。</b>最好的幾個設計並排，第 1 年和第 10 年，都對照一個基準。</li>
       <li><b>知道什麼時候該懷疑。</b>每個數字都標出它根據什麼、有多確定、還有什麼不確定，以及什麼時候該找 EDEN 的專家。</li>

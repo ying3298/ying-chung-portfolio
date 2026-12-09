@@ -205,3 +205,41 @@ ul.quotes li{font-size:20px;font-weight:300;line-height:1.4;padding:16px 0;borde
 .ga-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 .ga-list li{display:grid;gap:2px;padding:8px 12px;border-left:2px solid var(--ink);background:rgba(255,255,255,.5)}
 .ga-list span{color:var(--ink2);font-size:13px}
+/* v6 developer flow */
+.map-data{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;font-size:14px}
+.map-data li{display:grid;grid-template-columns:16px 1fr;gap:0 6px;padding:3px 0}
+.map-data li i{font-style:normal;grid-row:span 2;color:var(--accent)}
+.map-data li.gap i{color:#b4532f}
+.map-data li span{font-size:12px;color:var(--ink2)}
+.map-data li.gap span{color:#9a4a2c}
+.map-data-note,.map-reasons-note,.map-steer-note{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.map-trans{margin:10px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.map-trans .tg{padding:2px 9px;border:1px solid var(--rule);border-radius:999px;background:rgba(255,255,255,.45)}
+.map-trans .tg em{font-style:normal;color:var(--ink2);font-size:12px}
+.tune{margin-top:10px}
+.tune summary{font-size:13px;color:var(--ink2);cursor:pointer;list-style:none}
+.tune summary::before{content:'+ '}
+.tune[open] summary::before{content:'− '}
+.tune .map-goals{margin-top:10px}
+.map-plans .pm-v{font-size:12.5px;line-height:1.45}
+.map-plans .pm-v b{font-weight:600;font-size:13px}
+.map-plans .pm-v small{color:var(--ink2)}
+.map-appr{font-size:14px;margin:10px 0 0;max-width:760px}
+.map-appr .eco-k{font-size:12px;color:var(--ink2)}
+.map-sum-btn{font:inherit;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:none;cursor:pointer}
+.map-sum-btn:hover{background:var(--ink);color:#fff}
+.map-sum{position:relative;margin-top:12px;background:#fbfaf7;border:1px solid var(--rule);padding:22px 24px;max-width:760px;font-size:14px}
+.map-sum h4{font-size:20px;font-weight:400;margin:6px 0 4px}
+.map-sum .sum-idea{color:var(--ink2);margin:0 0 12px}
+.map-sum dl{display:grid;grid-template-columns:160px 1fr;gap:6px 16px;margin:0}
+.map-sum dt{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.map-sum dd{margin:0}
+.map-sum .card-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer}
+@media (max-width:640px){.map-sum dl{grid-template-columns:1fr}.map-data{grid-template-columns:1fr}}
+.map-sum dt.doubt{color:#9a4a1c}
+.map-controls{align-items:start}
+.map-controls>.ctl>.k{padding-top:9px}
+details.tune,details.tune:first-of-type{border:0;margin:10px 0 0;padding:0}
+details.tune[open]{padding:0}
+.tune summary{display:inline-block;padding:0;font-weight:400}
+.tune summary::after{content:none}
