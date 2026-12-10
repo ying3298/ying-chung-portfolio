@@ -89,6 +89,7 @@ input[type=range]{accent-color:#1d2124!important}
       <div class="view" style="transform: {{viewTransform}}">
         <svg class="fill" viewBox="780 450 1420 1150" preserveAspectRatio="xMidYMid meet" overflow="visible" role="img" aria-label="{{mapLabel}}">
           <defs>
+            <pattern id="hgrain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.4" fill="#7e9a58" opacity=".5"/><circle cx="12" cy="8" r="1.1" fill="#c3cf9a" opacity=".6"/><circle cx="7" cy="14" r="1.3" fill="#8aa565" opacity=".5"/><circle cx="15" cy="16" r="1" fill="#b9c78f" opacity=".6"/></pattern>
             <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
             <filter id="drop" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#1d2124" flood-opacity="0.16"/></filter>
             <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -114,8 +115,10 @@ input[type=range]{accent-color:#1d2124!important}
               <rect x="{{ring3.x}}" y="{{ring3.y}}" width="{{ring3.w}}" height="{{ring3.h}}" rx="{{ring3.r}}" fill="#a3b576" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
               <rect x="{{ring2.x}}" y="{{ring2.y}}" width="{{ring2.w}}" height="{{ring2.h}}" rx="{{ring2.r}}" fill="#97ac6b" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
               <rect x="{{ring1.x}}" y="{{ring1.y}}" width="{{ring1.w}}" height="{{ring1.h}}" rx="{{ring1.r}}" fill="#8ba261" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
-              <path d="{{hillTrees}}" fill="#5f8546" filter="url(#drop)"/>
-              <path d="{{hillTreesH}}" fill="#94b46e" opacity=".85"/>
+              <rect x="{{ring4.x}}" y="{{ring4.y}}" width="{{ring4.w}}" height="{{ring4.h}}" rx="{{ring4.r}}" fill="url(#hgrain)" opacity=".55"/>
+              <path d="{{hillTrees}}" fill="#4f7340" filter="url(#drop)"/>
+              <path d="{{hillTreesM}}" fill="#6a9050"/>
+              <path d="{{hillTreesH}}" fill="#94b46e" opacity=".8"/>
             </g>
             <path d="{{bermPath}}" fill="{{bermFill}}" style="mix-blend-mode: multiply"/>
             <path d="{{bermRings}}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.6"/>
@@ -123,7 +126,7 @@ input[type=range]{accent-color:#1d2124!important}
             <rect x="1574" y="{{fingerTopY}}" width="42" height="147" fill="#9cb46a" style="opacity: {{fingerOp}}; transition: opacity .5s"/>
             <rect x="1620" y="{{fingerBotY}}" width="42" height="147" fill="#9cb46a" style="opacity: {{fingerOp}}; transition: opacity .5s"/>
             <path d="M1236 1006H2045" stroke="#f1e9d4" stroke-width="5" fill="none"/>
-            <path d="{{corrTrees}}" fill="#6f8f4e" stroke="#4d6a37" stroke-width="1.5"/>
+            <path d="{{corrTrees}}" fill="#4f7340" filter="url(#drop)"/><path d="{{corrTreesM}}" fill="#6a9050"/><path d="{{corrTreesH}}" fill="#94b46e" opacity=".8"/>
             <g filter="url(#drop)">
               <use href="#hall" style="transform: {{hallT0}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
               <use href="#hall" style="transform: {{hallT1}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
@@ -133,7 +136,7 @@ input[type=range]{accent-color:#1d2124!important}
             <g aria-hidden="true" style="opacity: {{ringOp}}; transition: opacity .5s">
               <rect x="{{lip.x}}" y="{{lip.y}}" width="{{lip.w}}" height="{{lip.h}}" rx="18" fill="none" stroke="#8ba261" stroke-width="22" stroke-opacity=".9"/>
               <rect x="{{lip.x}}" y="{{lip.y}}" width="{{lip.w}}" height="{{lip.h}}" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.6"/>
-              <foreignObject x="{{ring4.x}}" y="{{hillLy}}" width="700" height="56"><div style="display: inline-block; padding: 7px 16px; border-radius: 22px; background: #ffffff; color: #1d2124; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">Halls cut into a planted hill</div></foreignObject>
+              <foreignObject x="{{hillLx}}" y="{{hillLy}}" width="700" height="56"><div style="display: inline-block; padding: 7px 16px; border-radius: 22px; background: #ffffff; color: #1d2124; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">Halls cut into a planted hill</div></foreignObject>
             </g>
             <rect x="1047" y="772" width="185" height="471" fill="none" stroke="#2d4a2a" stroke-width="8" stroke-dasharray="{{screenDash}}"/>
             <path d="{{pipePath}}" fill="none" stroke="#c2621e" stroke-width="4" stroke-dasharray="10 8" style="opacity: {{ghOp}}"/>
@@ -332,21 +335,22 @@ class Component extends DCLogic {
     const P = stag ? [[1250, topY], [1616, topY], [1296, botY], [1662, botY]] : [[1250, topY], [1574, topY], [1250, botY], [1574, botY]];
     const hallT = P.map(p => 'translate(' + p[0].toFixed(1) + 'px, ' + p[1].toFixed(1) + 'px)');
     const x0 = 1250, x1 = stag ? 1986 : 1898, y0 = topY, y1 = botY + 147;
-    const ring = k => ({ x: x0 - 26 * k, y: y0 - 22 * k, w: x1 - x0 + 52 * k, h: y1 - y0 + 44 * k, r: 30 + 18 * k });
-    const hT = { b: '', h: '' };
+    const ring = k => ({ x: x0 - 4 * k, y: y0 - 22 * k, w: x1 - x0 + 30 * k, h: y1 - y0 + 44 * k, r: 30 + 18 * k });
+    const hT = { b: '', m: '', h: '' };
     { const rr = ring(2.4), per = 2 * (rr.w + rr.h); let sd = 11; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
       for (let d = 0; d < per; d += 46) { let px, py; if (d < rr.w) { px = rr.x + d; py = rr.y; } else if (d < rr.w + rr.h) { px = rr.x + rr.w; py = rr.y + d - rr.w; } else if (d < 2 * rr.w + rr.h) { px = rr.x + rr.w - (d - rr.w - rr.h); py = rr.y + rr.h; } else { px = rr.x; py = rr.y + rr.h - (d - 2 * rr.w - rr.h); }
-        if (py > C - 40 && py < C + 40 && px > rr.x + rr.w - 5) continue;
-        const tx = px + (rn() - .5) * 26, ty = py + (rn() - .5) * 26, r = 10 + rn() * 7;
-        hT.b += this.circ ? this.circ(tx, ty, r) : 'M' + (tx - r) + ' ' + ty + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
-        const hr = r * .4, hx = tx - r * .3, hy = ty - r * .35; hT.h += 'M' + (hx - hr).toFixed(1) + ' ' + hy.toFixed(1) + 'a' + hr.toFixed(1) + ' ' + hr.toFixed(1) + ' 0 1 0 ' + (2 * hr).toFixed(1) + ' 0a' + hr.toFixed(1) + ' ' + hr.toFixed(1) + ' 0 1 0 ' + (-2 * hr).toFixed(1) + ' 0'; } }
+        if ((py > C - 40 && py < C + 40 && px > rr.x + rr.w - 5) || px < rr.x + 5) continue;
+        const tx = px + (rn() - .5) * 26, ty = py + (rn() - .5) * 26, r = 11 + rn() * 7, c0 = (x, y, q) => 'M' + (x - q).toFixed(1) + ' ' + y.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0';
+        hT.b += c0(tx, ty, r * .78); for (let k = 0; k < 6; k++) { const a = k * 1.047 + rn(); hT.b += c0(tx + Math.cos(a) * r * .5, ty + Math.sin(a) * r * .5, r * .48); }
+        hT.m += c0(tx - r * .12, ty - r * .14, r * .62); hT.h += c0(tx - r * .3, ty - r * .34, r * .3); } }
     const bw = Math.min(124, 0.73 * (6 * m.berm + 10)), bx = 965 - bw / 2;
     const n = Math.round(m.berm / 2); let rings = '';
     for (let i = 1; i <= n; i++) { const d = i * bw / (2 * (n + 1)); rings += this.rr(bx + d, 575 + d, bw - 2 * d, 915 - 2 * d, (bw - 2 * d) / 2); }
-    let trees = '';
+    let trees = '', treesM = '', treesH = '';
     if (corrPx > 34) for (let i = 0; i < 12; i++) {
       const x = 1290 + i * 62, off = (i % 2 ? 1 : -1) * Math.min(corrPx * 0.28, 40) + (i % 3 - 1) * 4, r = 9 + (i % 3) * 2, y = C + off;
-      trees += 'M' + (x - r) + ' ' + y.toFixed(1) + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+      const q0 = (a, b, q) => 'M' + (a - q).toFixed(1) + ' ' + b.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0'; const R = r + 3;
+      trees += q0(x, y, R * .78); for (let k = 0; k < 6; k++) { const a = k * 1.047 + i * .7; trees += q0(x + Math.cos(a) * R * .5, y + Math.sin(a) * R * .5, R * .48); } treesM += q0(x - R * .12, y - R * .14, R * .62); treesH += q0(x - R * .3, y - R * .34, R * .3);
     }
     const ghA = Math.max(m.gh, 500), gry = Math.sqrt(ghA * 5.76 / (Math.PI * 2.3)), grx = gry * 2.3;
     const pipeX = stag ? 1720 : 1640, pipe = 'M' + pipeX + ' ' + (botY + 147).toFixed(1) + 'C' + pipeX + ' ' + (botY + 210).toFixed(1) + ' 1470 ' + (1372 - gry - 70).toFixed(1) + ' 1450 ' + (1372 - gry - 4).toFixed(1);
@@ -383,9 +387,9 @@ class Component extends DCLogic {
     return {
       mapLabel: 'Sample site plan, ' + s.dir + ', halls ' + (stag ? 'staggered' : 'in a row') + ', berm ' + m.berm + ' ft, corridor ' + m.corr + ' m' + (m.gh ? ', greenhouse ' + m.gh + ' square metres' : ''),
       hallT0: hallT[0], hallT1: hallT[1], hallT2: hallT[2], hallT3: hallT[3],
-      ring1: ring(1), ring2: ring(2), ring3: ring(3), ring4: ring(4.4), hillSh: (() => { const r = ring(3); return { x: r.x + 22, y: r.y + 30, w: r.w, h: r.h, r: r.r }; })(), lip: { x: x0 - 6, y: y0 - 6, w: x1 - x0 + 12, h: y1 - y0 + 12 }, hillLy: (y0 - 22 * 4.4 - 64).toFixed(1), hillTrees: hT.b, hillTreesH: hT.h, ringOp: hill ? 1 : 0,
+      ring1: ring(1), ring2: ring(2), ring3: ring(3), ring4: ring(4.4), hillSh: (() => { const r = ring(3); return { x: r.x + 30, y: r.y + 30, w: r.w, h: r.h, r: r.r }; })(), lip: { x: x0 - 6, y: y0 - 6, w: x1 - x0 + 12, h: y1 - y0 + 12 }, hillLy: (y0 - 22 * 4.4 - 64).toFixed(1), hillLx: x0, hillTrees: hT.b, hillTreesM: hT.m, hillTreesH: hT.h, ringOp: hill ? 1 : 0,
       bermPath: this.rr(bx, 575, bw, 915, bw / 2), bermRings: rings, bermFill: 'rgba(70,100,52,' + (0.05 + m.berm * 0.009).toFixed(3) + ')',
-      corrY: (C - corrPx / 2).toFixed(1), corrH: corrPx.toFixed(1), corrOp: m.corr > 0 ? 1 : 0, corrTrees: trees,
+      corrY: (C - corrPx / 2).toFixed(1), corrH: corrPx.toFixed(1), corrOp: m.corr > 0 ? 1 : 0, corrTrees: trees, corrTreesM: treesM, corrTreesH: treesH,
       corrHmin: Math.max(corrPx, 4).toFixed(1), corrStroke: c.link ? '#2b6cb0' : '#b4561a', corrDash: c.link ? 'none' : '12 8',
       fingerTopY: topY.toFixed(1), fingerBotY: botY.toFixed(1), fingerOp: stag ? 1 : 0,
       screenDash: solid.toFixed(1) + ' ' + gap.toFixed(1),
