@@ -328,7 +328,7 @@ body.dark .lk:hover{background:rgba(255,255,255,.1);}
 }
 @media (max-width:860px){
   :root{--gutter:24px;}
-  .body{grid-template-columns:1fr;}
+  .body{grid-template-columns:minmax(0,1fr);}
   .railcol{position:static;height:auto;padding-block:16px;}
   .rail ol{flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;}
   .rail ol::-webkit-scrollbar{display:none;}
@@ -2909,10 +2909,10 @@ document.addEventListener('DOMContentLoaded',function(){
 .eden-embed{margin:36px 0 0;border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:#efeeea}
 .eden-embed iframe{display:block;width:100%;height:min(980px,92vh);border:0}
 .eden-four{grid-template-columns:repeat(2,1fr)}
-.rt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.content{min-width:0}.dt-hero video{display:block;width:100%;height:auto;max-width:100%;border-radius:18px;box-shadow:0 0 0 1px rgba(60,40,20,.08)}.rt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .rt-card{margin:0}.rt-imgs{display:grid;gap:6px}.rt-imgs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .rt-card figcaption{margin-top:10px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px}.rt-card figcaption span{color:#5b6066}
-@media (max-width:900px){.rt-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.rt-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.eden-four{grid-template-columns:1fr}.eden-embed iframe{height:88vh}}
 </style>
 <footer class="tail nx-tail"><a class="nx" href="/oxman-eden-7q4k/decision-trail"><span class="nx-lb">Still curious?</span><span class="nx-card"><span class="nx-img"><img src="/assets/dt/dt-cover.jpg" alt="" loading="lazy"></span><span class="nx-tx"><span class="nx-t">Decision Trail <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span><span class="nx-h">AI proposes, the person decides</span></span></span></a><div class="nx-ask"><h2>Bring the problem. I’ll bring the tea.</h2><p>Open to product design roles.</p><a class="cta" href="mailto:yingchung0321@gmail.com?subject=EDEN%20%C2%B7%20Ying%20Chung">Pour a cup</a></div></footer>
