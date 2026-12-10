@@ -84,7 +84,10 @@ button.link{color:#1d2124!important;font-weight:500!important}
 input[type=range]{accent-color:#1d2124!important}
 
 
-/* ---- years + other measures ---- */
+/* ---- years + other measures ---- */ /* dock-air */
+.stat3{gap:12px!important}
+.dock3.q{gap:18px}
+.dock3.q .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:1101px){.view{bottom:196px!important}.zoom{bottom:250px!important}}
 .yrs{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:999px;font-size:13px}
 .yrs span{color:#4a5054;margin-right:4px}
@@ -271,11 +274,11 @@ input[type=range]{accent-color:#1d2124!important}
         <div class="lit glass" role="status" aria-live="polite"><span class="sw" style="background: {{litSw}}; border-color: {{litSwB}}"></span><span>{{litTxt}}</span></div>
       </div>
       <div class="glass stat3" style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #4a5054"><span>County checks</span><b style="color: #1d2124; font-variant-numeric: tabular-nums">{{checksTxt}}</b><span style="color: {{checksCol}}; font-weight: 600">{{dChecks}}</span></div>
+        <div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #4a5054"><span>County checks</span><b style="color: #1d2124; font-variant-numeric: tabular-nums">{{checksTxt}}</b><span style="color: {{checksCol}}; font-weight: 600">{{dChecks}}</span><span style="margin-left: auto; font-size: 12px; color: #5f6569">Sample numbers · not an OXMAN product</span></div>
         <div style="height: 1px; background: rgba(29,33,36,.1)"></div>
         <div class="dock3"><div><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div><div><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div><div><div class="k">Noise at nearest home</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div></div>
+        <div style="height: 1px; background: rgba(29,33,36,.08)"></div>
         <div class="dock3 q"><sc-for list="{{more}}" as="q" hint-placeholder-count="3"><div><div class="k">{{q.k}}</div><div class="v">{{q.v}}</div><div class="d">{{q.d}}</div></div></sc-for></div>
-        <div style="font-size: 12px; color: #5f6569">Sample site and numbers. Not an OXMAN product.</div>
       </div>
     </div>
     <main class="panel">
@@ -397,7 +400,7 @@ class Component extends DCLogic {
     const s = this.state, yr = s.yr || 10;
     return {
       yrs: [1, 5, 10, 15].map(y => ({ t: y + (y === 1 ? ' yr' : ' yrs'), on: yr === y, bg: yr === y ? 'rgba(29,33,36,.09)' : 'transparent', fw: yr === y ? 700 : 500, pick: () => this.setState({ yr: y }) })),
-      more: more.map(q => ({ k: q.k, v: q.v, d: q.d })),
+      more: more.map(q => { const m = q.d.match(/(\w+) confidence/); return { k: q.k, v: q.v, d: m ? m[1][0].toUpperCase() + m[1].slice(1) + ' confidence' : '' }; }),
       rMore: more.map(q => ({ k: q.k + ' at year ' + yr + ':', v: q.v, d: q.d }))
     };
   }
@@ -409,7 +412,7 @@ class Component extends DCLogic {
     return this.yrVals([
       { k: 'Water', v: 'Runoff ' + Math.round(runoff) + '% lower', d: 'vs code minimum · sample, medium confidence' },
       { k: 'Carbon in new trees', v: '≈ ' + Math.round(n * perTree) + ' t CO₂', d: Math.round(n) + ' new trees · sample, low confidence' },
-      { k: 'Canopy on the berm', v: 'about ' + Math.round(c.canopy * grow) + '% cover', d: 'sample, low confidence' }
+      { k: 'Land joined to the stream', v: (2 + (c.link ? s.corr * 0.06 + s.berm * 0.05 : 0) + (hill ? 1.5 : 0)).toFixed(1) + ' acres', d: (c.link ? 'stream buffer + corridor + berm' : 'corridor too narrow, buffer only') + ' · sample, low confidence' }
     ]);
   }
   tScale() { return { 1: 0.45, 5: 0.75, 10: 1, 15: 1.12 }[this.state.yr || 10]; }
