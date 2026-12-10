@@ -83,6 +83,19 @@ a{color:#1d2124}a:hover{color:#000}
 button.link{color:#1d2124!important;font-weight:500!important}
 input[type=range]{accent-color:#1d2124!important}
 
+
+/* ---- years + other measures ---- */
+@media (min-width:1101px){.view{bottom:196px!important}.zoom{bottom:250px!important}}
+.yrs{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:999px;font-size:13px}
+.yrs span{color:#4a5054;margin-right:4px}
+.yrs button{min-height:32px!important;padding:0 12px!important;border-radius:999px!important;border:0!important;background:transparent!important;color:#1d2124!important;font:500 13px/1 Inter,sans-serif!important;cursor:pointer}
+.yrs button[aria-pressed="true"]{background:rgba(29,33,36,.09)!important;font-weight:700!important}
+.dock3.q .k{font-size:12px}
+.dock3.q .v{font-size:16px;font-weight:600}
+.dock3.q .d{font-size:11px}
+.sheet .more{margin-top:12px;padding-top:12px;border-top:1px solid #e6e6e0;font-size:13px;line-height:1.55}
+.sheet .more b{font-weight:600}
+.sheet .more .b{font-size:12px;color:#5f6569}
 /* ---- report sheet ---- */
 .savebar{position:sticky;bottom:-24px;margin:0 -24px -24px!important;padding:14px 24px 18px;background:rgba(240,242,237,.97);border-top:1px solid rgba(29,33,36,.1);display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:2}
 .savebar span{font-size:13px;color:#4a5054;flex:1 1 160px;line-height:1.4}
@@ -254,12 +267,14 @@ input[type=range]{accent-color:#1d2124!important}
     <div class="mid">
       <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
         <div class="pill glass" role="group" aria-label="Shortlisted direction"><span>Refining</span><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.name}}</button></sc-for></div>
+        <div class="yrs glass" role="group" aria-label="Trees after planting"><span>Trees after</span><sc-for list="{{yrs}}" as="y" hint-placeholder-count="4"><button type="button" onClick="{{y.pick}}" aria-pressed="{{y.on}}" style="text-align: left; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: {{y.bg}}; color: #1d2124; font: {{y.fw}} 13px/1 Inter, sans-serif; cursor: pointer">{{y.t}}</button></sc-for></div>
         <div class="lit glass" role="status" aria-live="polite"><span class="sw" style="background: {{litSw}}; border-color: {{litSwB}}"></span><span>{{litTxt}}</span></div>
       </div>
       <div class="glass stat3" style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #4a5054"><span>County checks</span><b style="color: #1d2124; font-variant-numeric: tabular-nums">{{checksTxt}}</b><span style="color: {{checksCol}}; font-weight: 600">{{dChecks}}</span></div>
         <div style="height: 1px; background: rgba(29,33,36,.1)"></div>
         <div class="dock3"><div><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div><div><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div><div><div class="k">Noise at nearest home</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div></div>
+        <div class="dock3 q"><sc-for list="{{more}}" as="q" hint-placeholder-count="3"><div><div class="k">{{q.k}}</div><div class="v">{{q.v}}</div><div class="d">{{q.d}}</div></div></sc-for></div>
         <div style="font-size: 12px; color: #5f6569">Sample site and numbers. Not an OXMAN product.</div>
       </div>
     </div>
@@ -353,7 +368,7 @@ input[type=range]{accent-color:#1d2124!important}
         <p class="open"><b>Still open.</b> {{rOpen}}</p>
         <div class="row">
           <div><div class="mapbox"><svg viewBox="780 450 1420 1150" role="img" aria-label="{{rMapLabel}}"><use href="#mapcore"/></svg></div><div class="cap">{{rMapCap}}</div></div>
-          <div class="nums"><sc-for list="{{rNums}}" as="n" hint-placeholder-count="3"><div class="num"><div class="k">{{n.k}}</div><div class="v">{{n.v}}</div><div class="vs">{{n.vs}}</div><div class="b">{{n.b}}</div></div></sc-for></div>
+          <div class="nums"><div><sc-for list="{{rNums}}" as="n" hint-placeholder-count="3"><div class="num"><div class="k">{{n.k}}</div><div class="v">{{n.v}}</div><div class="vs">{{n.vs}}</div><div class="b">{{n.b}}</div></div></sc-for></div><div class="more"><sc-for list="{{rMore}}" as="q" hint-placeholder-count="3"><div><b>{{q.k}}</b> {{q.v}} <span class="b">· {{q.d}}</span></div></sc-for></div></div>
         </div>
         <div class="row">
           <div><h3>{{rSecH}}</h3><div class="mapbox" style="background: #fff"><svg viewBox="0 34 360 94" role="img" aria-label="{{rSecLabel}}"><use href="#seccore"/></svg></div><div class="cap">{{rSecTxt}}</div></div>
@@ -375,9 +390,30 @@ input[type=range]{accent-color:#1d2124!important}
 
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { berm: 10, poro: 30, gh: 0, corr: 30, arr: 'stag', dir: 'Staggered fingers', why: false, active: null, last: 'berm', snap: null, gen: null, tick: 0, ghost: null, vars: null, applied: -1, prev: null, sent: false }; }
+  constructor(p){ super(p); this.state = { yr: 10, berm: 10, poro: 30, gh: 0, corr: 30, arr: 'stag', dir: 'Staggered fingers', why: false, active: null, last: 'berm', snap: null, gen: null, tick: 0, ghost: null, vars: null, applied: -1, prev: null, sent: false }; }
   componentWillUnmount(){ clearTimeout(this._c); clearTimeout(this._t); clearInterval(this._g); }
-  renderVals() { return { ...this.baseVals(), ...this.mapVals(), ...this.reportVals() }; }
+  renderVals() { return { ...this.baseVals(), ...this.mapVals(), ...this.reportVals(), ...this.moreVals() }; }
+  yrVals(more) {
+    const s = this.state, yr = s.yr || 10;
+    return {
+      yrs: [1, 5, 10, 15].map(y => ({ t: y + (y === 1 ? ' yr' : ' yrs'), on: yr === y, bg: yr === y ? 'rgba(29,33,36,.09)' : 'transparent', fw: yr === y ? 700 : 500, pick: () => this.setState({ yr: y }) })),
+      more: more.map(q => ({ k: q.k, v: q.v, d: q.d })),
+      rMore: more.map(q => ({ k: q.k + ' at year ' + yr + ':', v: q.v, d: q.d }))
+    };
+  }
+  moreVals() {
+    const s = this.state, c = this.calc(s), hill = s.dir === 'Half-buried hill', yr = s.yr || 10;
+    const grow = { 1: 0.12, 5: 0.45, 10: 0.8, 15: 1 }[yr], perTree = { 1: 0.01, 5: 0.12, 10: 0.45, 15: 0.9 }[yr];
+    const n = s.berm * 8 + (s.corr >= 15 ? 12 + s.corr * 0.6 : 0) + (hill ? 70 : 0);
+    const runoff = Math.abs(c.runoff) + grow * 3;
+    return this.yrVals([
+      { k: 'Water', v: 'Runoff ' + Math.round(runoff) + '% lower', d: 'vs code minimum · sample, medium confidence' },
+      { k: 'Carbon in new trees', v: '≈ ' + Math.round(n * perTree) + ' t CO₂', d: Math.round(n) + ' new trees · sample, low confidence' },
+      { k: 'Canopy on the berm', v: 'about ' + Math.round(c.canopy * grow) + '% cover', d: 'sample, low confidence' }
+    ]);
+  }
+  tScale() { return { 1: 0.45, 5: 0.75, 10: 1, 15: 1.12 }[this.state.yr || 10]; }
+
   repCommon(txt) {
     const s = this.state;
     const now = new Date(), date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -497,7 +533,7 @@ class Component extends DCLogic {
     { const rr = ring(2.4), per = 2 * (rr.w + rr.h); let sd = 11; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
       for (let d = 0; d < per; d += 46) { let px, py; if (d < rr.w) { px = rr.x + d; py = rr.y; } else if (d < rr.w + rr.h) { px = rr.x + rr.w; py = rr.y + d - rr.w; } else if (d < 2 * rr.w + rr.h) { px = rr.x + rr.w - (d - rr.w - rr.h); py = rr.y + rr.h; } else { px = rr.x; py = rr.y + rr.h - (d - 2 * rr.w - rr.h); }
         if ((py > C - 40 && py < C + 40 && px > rr.x + rr.w - 5) || px < rr.x + 5) continue;
-        const tx = px + (rn() - .5) * 26, ty = py + (rn() - .5) * 26, r = 11 + rn() * 7, c0 = (x, y, q) => 'M' + (x - q).toFixed(1) + ' ' + y.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0';
+        const tx = px + (rn() - .5) * 26, ty = py + (rn() - .5) * 26, r = (11 + rn() * 7) * this.tScale(), c0 = (x, y, q) => 'M' + (x - q).toFixed(1) + ' ' + y.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0';
         hT.b += c0(tx, ty, r * .78); for (let k = 0; k < 6; k++) { const a = k * 1.047 + rn(); hT.b += c0(tx + Math.cos(a) * r * .5, ty + Math.sin(a) * r * .5, r * .48); }
         hT.m += c0(tx - r * .12, ty - r * .14, r * .62); hT.h += c0(tx - r * .3, ty - r * .34, r * .3); } }
     const bw = Math.min(124, 0.73 * (6 * m.berm + 10)), bx = 965 - bw / 2;
@@ -506,7 +542,7 @@ class Component extends DCLogic {
     let trees = '', treesM = '', treesH = '';
     if (corrPx > 34) for (let i = 0; i < 12; i++) {
       const x = 1290 + i * 62, off = (i % 2 ? 1 : -1) * Math.min(corrPx * 0.28, 40) + (i % 3 - 1) * 4, r = 9 + (i % 3) * 2, y = C + off;
-      const q0 = (a, b, q) => 'M' + (a - q).toFixed(1) + ' ' + b.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0'; const R = r + 3;
+      const q0 = (a, b, q) => 'M' + (a - q).toFixed(1) + ' ' + b.toFixed(1) + 'a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (2 * q).toFixed(1) + ' 0a' + q.toFixed(1) + ' ' + q.toFixed(1) + ' 0 1 0 ' + (-2 * q).toFixed(1) + ' 0'; const R = (r + 3) * this.tScale();
       trees += q0(x, y, R * .78); for (let k = 0; k < 6; k++) { const a = k * 1.047 + i * .7; trees += q0(x + Math.cos(a) * R * .5, y + Math.sin(a) * R * .5, R * .48); } treesM += q0(x - R * .12, y - R * .14, R * .62); treesH += q0(x - R * .3, y - R * .34, R * .3);
     }
     const ghA = Math.max(m.gh, 500), gry = Math.sqrt(ghA * 5.76 / (Math.PI * 2.3)), grx = gry * 2.3;
@@ -530,7 +566,7 @@ class Component extends DCLogic {
     const lineAt = 92 - 12 * (192 - 35.2) / 289.8;          // sightline height at the berm
     const blocked = 104 - bh < lineAt;
     const topB = 104 - bh;
-    let st3 = ''; [-1, 0, 1].forEach(i => { const tx = 192 + i * 5, ty = topB; st3 += 'M' + (tx - 3) + ' ' + ty.toFixed(1) + 'L' + tx + ' ' + (ty - 12).toFixed(1) + 'L' + (tx + 3) + ' ' + ty.toFixed(1) + 'Z'; });
+    let st3 = ''; [-1, 0, 1].forEach(i => { const tx = 192 + i * 5, ty = topB; st3 += 'M' + (tx - 3) + ' ' + ty.toFixed(1) + 'L' + tx + ' ' + (ty - 12 * this.tScale()).toFixed(1) + 'L' + (tx + 3) + ' ' + ty.toFixed(1) + 'Z'; });
     // ---- generation ----
     const picks = s.vars || [];
     const desc = v => { const p = []; if (v.berm !== s.berm) p.push('berm ' + v.berm + ' ft'); if (v.poro !== s.poro) p.push('screen ' + v.poro + '% open'); if (v.gh !== s.gh) p.push(v.gh ? 'greenhouse ' + v.gh.toLocaleString() + ' m²' : 'no greenhouse'); if (v.corr !== s.corr) p.push('corridor ' + v.corr + ' m'); return p.length ? 'Change: ' + p.join(', ') : 'Your current settings'; };

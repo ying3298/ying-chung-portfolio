@@ -83,6 +83,19 @@ a{color:#1d2124}a:hover{color:#000}
 button.link{color:#1d2124!important;font-weight:500!important}
 input[type=range]{accent-color:#1d2124!important}
 
+
+/* ---- years + other measures ---- */
+@media (min-width:1101px){.view{bottom:196px!important}.zoom{bottom:250px!important}}
+.yrs{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:999px;font-size:13px}
+.yrs span{color:#4a5054;margin-right:4px}
+.yrs button{min-height:32px!important;padding:0 12px!important;border-radius:999px!important;border:0!important;background:transparent!important;color:#1d2124!important;font:500 13px/1 Inter,sans-serif!important;cursor:pointer}
+.yrs button[aria-pressed="true"]{background:rgba(29,33,36,.09)!important;font-weight:700!important}
+.dock3.q .k{font-size:12px}
+.dock3.q .v{font-size:16px;font-weight:600}
+.dock3.q .d{font-size:11px}
+.sheet .more{margin-top:12px;padding-top:12px;border-top:1px solid #e6e6e0;font-size:13px;line-height:1.55}
+.sheet .more b{font-weight:600}
+.sheet .more .b{font-size:12px;color:#5f6569}
 /* ---- report sheet ---- */
 .savebar{position:sticky;bottom:-24px;margin:0 -24px -24px!important;padding:14px 24px 18px;background:rgba(240,242,237,.97);border-top:1px solid rgba(29,33,36,.1);display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:2}
 .savebar span{font-size:13px;color:#4a5054;flex:1 1 160px;line-height:1.4}
@@ -217,12 +230,14 @@ input[type=range]{accent-color:#1d2124!important}
     <div class="mid">
       <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
         <div class="pill glass" role="group" aria-label="Shortlisted direction"><span>Refining</span><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.name}}</button></sc-for></div>
+        <div class="yrs glass" role="group" aria-label="Trees after planting"><span>Trees after</span><sc-for list="{{yrs}}" as="y" hint-placeholder-count="4"><button type="button" onClick="{{y.pick}}" aria-pressed="{{y.on}}" style="text-align: left; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: {{y.bg}}; color: #1d2124; font: {{y.fw}} 13px/1 Inter, sans-serif; cursor: pointer">{{y.t}}</button></sc-for></div>
         <div class="lit glass" role="status" aria-live="polite"><span class="sw" style="background: {{litSw}}; border-color: {{litSwB}}"></span><span>{{litTxt}}</span></div>
       </div>
       <div class="glass stat3" style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #4a5054"><span>Rule checks</span><b style="color: #1d2124; font-variant-numeric: tabular-nums">{{checksTxt}}</b><span style="color: {{checksCol}}; font-weight: 600">{{dChecks}}</span></div>
         <div style="height: 1px; background: rgba(29,33,36,.1)"></div>
         <div class="dock3"><div><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div><div><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div><div><div class="k">Car park shade at noon</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div></div>
+        <div class="dock3 q"><sc-for list="{{more}}" as="q" hint-placeholder-count="3"><div><div class="k">{{q.k}}</div><div class="v">{{q.v}}</div><div class="d">{{q.d}}</div></div></sc-for></div>
         <div style="font-size: 12px; color: #5f6569">Sample site and numbers. Not an OXMAN product.</div>
       </div>
     </div>
@@ -311,7 +326,7 @@ input[type=range]{accent-color:#1d2124!important}
         <p class="open"><b>Still open.</b> {{rOpen}}</p>
         <div class="row">
           <div><div class="mapbox"><svg viewBox="780 450 1420 1150" role="img" aria-label="{{rMapLabel}}"><use href="#mapcore"/></svg></div><div class="cap">{{rMapCap}}</div></div>
-          <div class="nums"><sc-for list="{{rNums}}" as="n" hint-placeholder-count="3"><div class="num"><div class="k">{{n.k}}</div><div class="v">{{n.v}}</div><div class="vs">{{n.vs}}</div><div class="b">{{n.b}}</div></div></sc-for></div>
+          <div class="nums"><div><sc-for list="{{rNums}}" as="n" hint-placeholder-count="3"><div class="num"><div class="k">{{n.k}}</div><div class="v">{{n.v}}</div><div class="vs">{{n.vs}}</div><div class="b">{{n.b}}</div></div></sc-for></div><div class="more"><sc-for list="{{rMore}}" as="q" hint-placeholder-count="3"><div><b>{{q.k}}</b> {{q.v}} <span class="b">· {{q.d}}</span></div></sc-for></div></div>
         </div>
         <div class="row">
           <div><h3>{{rSecH}}</h3><div class="mapbox" style="background: #fff"><svg viewBox="0 34 360 94" role="img" aria-label="{{rSecLabel}}"><use href="#seccore"/></svg></div><div class="cap">{{rSecTxt}}</div></div>
@@ -333,9 +348,29 @@ input[type=range]{accent-color:#1d2124!important}
 
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { dir: 'a', buf: 50, shade: 2, hold: 100, mead: 0, wet: false, why: false, active: null, last: 'shade', snap: null, gen: null, tick: 0, vars: null, applied: -1, prev: null }; }
+  constructor(p){ super(p); this.state = { yr: 10, dir: 'a', buf: 50, shade: 2, hold: 100, mead: 0, wet: false, why: false, active: null, last: 'shade', snap: null, gen: null, tick: 0, vars: null, applied: -1, prev: null }; }
   componentWillUnmount(){ clearTimeout(this._c); clearTimeout(this._t); clearInterval(this._g); }
-  renderVals() { return { ...this.baseVals(), ...this.mapVals(), ...this.reportVals() }; }
+  renderVals() { return { ...this.baseVals(), ...this.mapVals(), ...this.reportVals(), ...this.moreVals() }; }
+  yrVals(more) {
+    const s = this.state, yr = s.yr || 10;
+    return {
+      yrs: [1, 5, 10, 15].map(y => ({ t: y + (y === 1 ? ' yr' : ' yrs'), on: yr === y, bg: yr === y ? 'rgba(29,33,36,.09)' : 'transparent', fw: yr === y ? 700 : 500, pick: () => this.setState({ yr: y }) })),
+      more: more.map(q => ({ k: q.k, v: q.v, d: q.d })),
+      rMore: more.map(q => ({ k: q.k + ' at year ' + yr + ':', v: q.v, d: q.d }))
+    };
+  }
+  moreVals() {
+    const s = this.state, c = this.calc(s), yr = s.yr || 10;
+    const grow = { 1: 0.12, 5: 0.45, 10: 0.8, 15: 1 }[yr], perTree = { 1: 0.01, 5: 0.12, 10: 0.45, 15: 0.9 }[yr];
+    const n = [0, 52, 78, 104][s.shade] + Math.round(s.buf * 0.6 * (s.mead >= 60 && s.buf < 100 ? 0.3 : 1));
+    return this.yrVals([
+      { k: 'Water', v: 'Holds ' + Math.round(c.held) + '% of storm', d: 'same every year · medium confidence' },
+      { k: 'Carbon in new trees', v: '≈ ' + Math.round(n * perTree) + ' t CO₂', d: n + ' new trees · sample, low confidence' },
+      { k: 'Tree canopy, whole site', v: 'about ' + Math.round((6 + n * 0.09) * grow) + '% cover', d: 'sample, low confidence' }
+    ]);
+  }
+  tScale() { return { 1: 0.45, 5: 0.75, 10: 1, 15: 1.12 }[this.state.yr || 10]; }
+
   repCommon(txt) {
     const s = this.state;
     const now = new Date(), date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -383,7 +418,7 @@ class Component extends DCLogic {
       rNums: [
         { k: 'Build cost over code minimum', v: '+' + m1(c.cost), vs: vs(c.cost - c0.cost, m1, 'more', 'less'), b: 'Sample formula · confidence medium' },
         { k: 'Yearly upkeep', v: k1(c.upkeep) + ' a year', vs: vs(c.upkeep - c0.upkeep, k1, 'more', 'less'), b: 'Often passed to the tenant in shared costs [to test]' },
-        { k: 'Car park shade at noon', v: c.shade + '%', vs: vs(c.shade - c0.shade, v => v + ' points', 'more', 'less'), b: 'Shade from 10-year canopy · sample [to test]' },
+        { k: 'Car park shade at noon', v: c.shade + '%', vs: vs(c.shade - c0.shade, v => v + ' points', 'more', 'less'), b: 'Shade from year-' + (s.yr || 10) + ' canopy · sample [to test]' },
         { k: 'Car spaces', v: String(c.spaces), vs: (c.spaces >= 540 ? 'Above' : 'Below') + ' the 540 code minimum (sample)', b: 'Counted from the layout · confidence high' }
       ],
       rSecH: 'Home to warehouse', rSecLabel: this.baseVals().secLabel, rSecTxt: this.baseVals().secTxt + '. Heights exaggerated ×3.',
@@ -427,11 +462,12 @@ class Component extends DCLogic {
     const held = s.hold * (s.wet ? 0.85 : 1);
     const bufOk = s.mead < 60 || s.buf >= 100;
     const spaces = Math.round(620 - (s.buf - 50) * 0.9 - SP[s.shade]);
-    return { cost, upkeep, shade: SH[s.shade], held, bufOk, waterOk: held >= 100, checks: 2 + (bufOk ? 1 : 0) + (held >= 100 ? 1 : 0), spaces,
+    return { cost, upkeep, shade: Math.round(SH[s.shade] * ({ 1: 0.2, 5: 0.55, 10: 1, 15: 1.15 }[s.yr || 10])), held, bufOk, waterOk: held >= 100, checks: 2 + (bufOk ? 1 : 0) + (held >= 100 ? 1 : 0), spaces,
       leed: (s.mead >= 50 ? 1 : 0) + (s.wet ? 1 : 0) + (held >= 100 ? 1 : 0) + (s.shade >= 2 ? 1 : 0) };
   }
   circ(x, y, r) { const f = n => n.toFixed(1); return 'M' + f(x - r) + ' ' + f(y) + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0'; }
   tree(x, y, r, out) {
+    r *= this.tScale();
     out.b += this.circ(x, y, r * 0.78);
     for (let i = 0; i < 6; i++) { const a = i * 1.047 + (x * 0.13 % 1); out.b += this.circ(x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.5, r * 0.48); }
     out.m += this.circ(x - r * 0.12, y - r * 0.14, r * 0.62);
@@ -468,7 +504,7 @@ class Component extends DCLogic {
     let st = berm ? 'M' + sx0 + ' 104Q' + f(sx0 + sbw / 2) + ' 92 ' + f(sx0 + sbw) + ' 104Z' : '';
     const dense = mf < 0.6 || s.buf >= 100, sn = dense ? Math.max(1, Math.round(sbw / 12)) : Math.max(0, Math.round(sbw / 30));
     const tops = [];
-    for (let i = 0; i < sn; i++) { const x = sx0 + (i + 0.5) * sbw / sn, base = berm ? 96 : 104, r = 9; st += 'M' + f(x - 1) + ' ' + base + 'h2v-' + (base - 76) + 'h-2z' + this.circ(x, 76 - r + 6, r); tops.push([x, 76 - r]); }
+    for (let i = 0; i < sn; i++) { const x = sx0 + (i + 0.5) * sbw / sn, base = berm ? 96 : 104, k = this.tScale(), r = 9 * k, top = base - (base - 76) * k; st += 'M' + f(x - 1) + ' ' + base + 'h2v-' + f(base - top) + 'h-2z' + this.circ(x, top - r + 6 * k, r); tops.push([x, top - r]); }
     const lineY = x => 92 - (x - 35.2) * (34 / 214.8);
     const hit = dense ? tops.find(([x, y]) => y < lineY(x)) : null;
     const secLine = hit ? 'M35.2 92L' + f(hit[0]) + ' ' + f(lineY(hit[0])) : 'M35.2 92L250 58';
@@ -510,7 +546,7 @@ class Component extends DCLogic {
       set_buf: set('buf'), set_shade: set('shade'), set_hold: set('hold'), set_mead: set('mead'), rel: () => {},
       costTxt: '+$' + c.cost.toFixed(1) + 'M', upkeepTxt: '$' + Math.round(c.upkeep) + 'k/yr', noiseTxt: c.shade + '%', checksTxt: c.checks + ' of 4', checksCol: c.checks < 4 ? '#7a3a12' : '#4a5054',
       dCost: sn ? dw(c.cost - sn.cost, v => '$' + v.toFixed(1) + 'M', 'more than before', 'less than before') : '', dUpkeep: sn ? dw(c.upkeep - sn.upkeep, v => '$' + Math.round(v) + 'k', 'more a year', 'less a year') : '',
-      dNoise: sn ? dw(c.shade - sn.shade, v => v + ' pts', 'more shade', 'less shade') : 'Shade from 10-year canopy [to test]', dChecks: sn ? (c.checks === sn.checks ? '' : (c.checks > sn.checks ? 'Now passes ' : 'Now fails ') + (c.waterOk !== sn.waterOk ? 'stormwater' : 'buffer')) : (c.checks < 4 ? 'Fails ' + (!c.waterOk ? 'stormwater' : 'planted buffer') : ''),
+      dNoise: sn ? dw(c.shade - sn.shade, v => v + ' pts', 'more shade', 'less shade') : 'Shade from year-' + (s.yr || 10) + ' canopy [to test]', dChecks: sn ? (c.checks === sn.checks ? '' : (c.checks > sn.checks ? 'Now passes ' : 'Now fails ') + (c.waterOk !== sn.waterOk ? 'stormwater' : 'buffer')) : (c.checks < 4 ? 'Fails ' + (!c.waterOk ? 'stormwater' : 'planted buffer') : ''),
       hlX: h[0].toFixed ? h[0].toFixed(1) : h[0], hlY: h[1], hlW: typeof h[2] === 'number' ? h[2].toFixed(1) : h[2], hlH: h[3], hlLy: h[1] - 62, hlTxt: h[4], hlOp: s.active ? 1 : 0,
       mapLabel: 'Plan of ' + DIRS[s.dir].name + ' with your settings',
       litTxt: running ? 'Trying ' + Math.min(total, Math.round(s.tick * total / 30)) + ' of ' + total : s.active ? 'Showing: ' + { buf: 'buffer toward homes', shade: 'car park trees', hold: 'stormwater basin', mead: 'meadow areas' }[s.active] : 'Drag a slider to see what it changes',
