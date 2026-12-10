@@ -104,7 +104,7 @@ input[type=range]{accent-color:#1d2124!important}
       <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site. AB 98-style sample rules, not one county's code.</div>
     </nav>
     <div class="mid">
-      <div class="pill glass"><span>From the brief</span><b>49 acres · 1 warehouse · 850k sq ft</b><a href="Start-logistics.dc.html" style="padding: 8px 12px; font-weight: 600">Edit</a></div>
+      <div class="pill glass"><span>From the brief</span><b>49 acres · 1 warehouse · 850k sq ft</b><a href="Start-logistics.dc.html" style="padding: 8px 12px; font-weight: 600">Edit brief</a></div>
       <div class="dock"><div class="glass"><div class="k">Homes buffer</div><div class="v">50 ft</div></div><div class="glass"><div class="k">Stream buffer</div><div class="v">100 ft</div></div><div class="glass"><div class="k">Truck court</div><div class="v">185 ft</div></div></div>
     </div>
     <main class="panel">
@@ -151,12 +151,12 @@ input[type=range]{accent-color:#1d2124!important}
         </sc-for>
       </div>
       <div style="display: {{findShow}}; flex-wrap: wrap; gap: 12px; align-items: center">
-        <button type="button" onClick="{{run}}" class="pq" aria-disabled="{{running}}" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #1d2124; color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer">{{findLabel}}</button>
-        <span style="font-size: 13px; color: #5f6569">{{confirmed}} of 4 confirmed. Nothing runs until then.</span>
+        <button type="button" onClick="{{run}}" class="pq" aria-disabled="{{findOff}}" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #1d2124; color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer">{{findLabel}}</button>
+        <span style="font-size: 13px; color: #5f6569">{{confirmed}} of 4 confirmed. Find directions turns on when all 4 are.</span>
       </div>
     
       <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-        <div style="font-weight: 600">Locked by rules and the tenant spec</div>
+        <div style="font-weight: 600">Locked · rules and tenant spec</div>
         <div style="font-size: 14px; color: #3a3f43; display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>Docks face away from the homes</div>
           <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>50 ft planted buffer toward the homes</div>
@@ -184,7 +184,7 @@ class Component extends DCLogic {
     const t = this.state.t, END = 60;
     const STEPS = [
       ['Reading your brief and parcel', 'Site brief.pdf, Parcel boundary.kml, county rainfall data', 6],
-      ['Applying the locks', 'Docks away from homes, 50 ft buffer, 185 ft truck court, fire lane. EDEN tool: roads and lots', 12],
+      ['Keeping to the rules', 'Docks away from homes, 50 ft buffer, 185 ft truck court, fire lane. EDEN tool: roads and lots', 12],
       ['Turning your goals into measures', 'Running costs → yearly upkeep. Shade → car park shade at noon. Stormwater → share held on site', 20],
       ['Trying layouts', 'Car park tree rows, basin size and place, buffer width, meadow vs lawn. EDEN tools: earthworks, vegetation', 44],
       ['Scoring each one', 'Cost over code minimum, upkeep, shade, water held, 4 checks. EDEN tool: cost and ecology optimization', 52],
@@ -239,10 +239,11 @@ class Component extends DCLogic {
     const rows = base.map((r, i) => ({ ...r, op: rd >= R0 + i * 3 ? 1 : 0, dy: rd >= R0 + i * 3 ? '0px' : '8px', ok: !!ok[r.id], btnLabel: ok[r.id] ? 'Confirmed' : 'Confirm', btnBg: ok[r.id] ? '#1d2124' : '#ffffff', btnFg: ok[r.id] ? '#ffffff' : '#1d2124', toggle: () => this.setState({ ok: { ...ok, [r.id]: !ok[r.id] } }) }));
     const confirmed = rows.filter(r => r.ok).length;
     return { rows, confirmed, ...this.procVals(),
+      run: () => { const t = this.state.t; if (confirmed === 4 && !(t >= 0 && t < 60)) this.startRun(); }, findOff: confirmed < 4 || (this.state.t >= 0 && this.state.t < 60),
       edit: () => { if (this.state.rd >= 0 && !this.state.dirty) this.setState({ dirty: true }); },
       send: () => this.startRead(),
       sendShow: (rd < 0 || dirty) ? 'flex' : 'none', sendLabel: dirty ? 'Read again' : 'Send',
-      sendHint: dirty ? 'Your words changed. The list below is from before.' : 'EDEN reads it and lists what it found. Nothing runs yet.',
+      sendHint: dirty ? 'Your words changed. The list below is from before.' : 'EDEN lists the goals and limits it finds. You confirm them before anything runs.',
       readShow: reading ? 'flex' : 'none', readSteps, readPct: Math.round(Math.max(0, rd) / R0 * 100) + '%', readCount: found + ' found',
       rowsShow: shown ? 'flex' : 'none', rowsOp: dirty ? 0.5 : 1, rowsNote: rd >= 34 ? 'Confirm each one, or fix your words above.' : '',
       findShow: shown && rd >= 34 && !dirty ? 'flex' : 'none' };

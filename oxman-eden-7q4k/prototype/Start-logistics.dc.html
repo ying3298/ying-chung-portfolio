@@ -125,7 +125,7 @@ input[type=range]{accent-color:#1d2124!important}
         <sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid #eeeee9; opacity: {{r.op}}; transition: opacity .3s"><span style="font-size: 13px; color: #5f6569">{{r.k}}</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 15px; color: {{r.fg}}">{{r.v}}</span><span style="font-size: 12px; color: #5f6569">{{r.src}}</span></div></div></sc-for>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-        <a class="pq" href="Main-logistics.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #1d2124; color: #fff; text-decoration: none; font-weight: 600">Continue</a>
+        <a class="pq" href="Main-logistics.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #1d2124; color: #fff; text-decoration: none; font-weight: 600">Continue to goals</a>
         <button type="button" class="rerun" onClick="{{rerun}}">{{rerunTxt}}</button>
         <span style="font-size: 13px; color: #5f6569">Missing files can be added later.</span>
       </div>
@@ -152,16 +152,16 @@ class Component extends DCLogic {
       { k: 'Neighbors', v: 'Homes on the west line', src: 'County GIS', at: 17 },
       { k: 'Water', v: 'Stream on the east edge', src: 'County GIS', at: 20 },
       { k: 'Trucks', v: 'In and out from the south road only', src: 'Brief, p. 2', at: 23 },
-      { k: 'Budget', v: 'Not stated', src: 'Brief', at: 26 }
+      { k: 'Budget', v: 'Not in the brief', src: 'Brief', at: 26 }
     ];
     const STEPS = [[0, 'Reading the site brief\u2026'], [6, 'Reading the parcel boundary\u2026'], [10, 'Matching the boundary to county records\u2026'], [16, 'Filling gaps from public county data\u2026'], [26, 'Checking what is still missing\u2026']];
     const MISSING = [
-      { k: 'Traffic study', v: 'Assuming 300 truck trips a day from the brief.' },
-      { k: 'Drainage report', v: 'Using county rainfall data. Lower confidence on basin size.' },
-      { k: 'Tenant spec', v: 'Assuming one tenant, 185 ft truck court, no cold storage.' }
+      { k: 'Traffic study', v: 'Add it to confirm truck traffic. Assuming 300 truck trips a day from the brief.' },
+      { k: 'Drainage report', v: 'Add it to firm up basin size. Using county rainfall data for now.' },
+      { k: 'Tenant spec', v: 'Add it to confirm the layout. Assuming one tenant, 185 ft truck court, no cold storage.' }
     ];
     const END = 30;
-    const files = FILES.map(f => { const p = Math.max(0, Math.min(1, (t - f.at) / 6)); const done = p >= 1; return { name: f.name, meta: f.meta, status: done ? 'Read' : (p > 0 ? 'Reading' : 'Waiting'), fg: done ? '#2f4a28' : '#3a3f43', bg: done ? '#e4eddf' : '#eef0ec', pct: done ? '0%' : Math.round(p * 100) + '%' }; })
+    const files = FILES.map(f => { const p = Math.max(0, Math.min(1, (t - f.at) / 6)); const done = p >= 1; return { name: f.name, meta: f.meta, status: done ? 'Read ✓' : (p > 0 ? 'Reading' : 'Waiting'), fg: done ? '#2f4a28' : '#3a3f43', bg: done ? '#e4eddf' : '#eef0ec', pct: done ? '0%' : Math.round(p * 100) + '%' }; })
       .concat(s.extra.map(n => ({ name: n, meta: '\u00b7 your file, not opened', status: 'Not used in this sample', fg: '#7a3a12', bg: '#fbf3ec', pct: '0%' })));
     const rows = ROWS.map(r => { const shown = t >= r.at; return { k: r.k, v: shown ? r.v : 'Reading\u2026', src: shown ? r.src : '', op: shown ? 1 : 0.45, fg: shown ? (r.v === 'Not stated' ? '#7a3a12' : '#1d2124') : '#6b7175' }; });
     const step = STEPS.filter(x => t >= x[0]).pop();

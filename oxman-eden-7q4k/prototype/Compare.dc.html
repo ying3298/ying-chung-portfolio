@@ -103,7 +103,7 @@ input[type=range]{accent-color:#1d2124!important}
       <a href="Compare.dc.html" aria-current="page"><span class="dot" aria-hidden="true">3</span>Directions</a>
       <a href="Refine.dc.html"><span class="dot" aria-hidden="true">4</span>Refine</a>
       <div class="tray" aria-label="Shortlist" style="display: {{trayShow}}"><div class="tray-h">Shortlist</div><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><div class="tray-item"><button type="button" class="go" onClick="{{t.focus}}">★ {{t.name}}</button><button type="button" class="x" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}">×</button></div></sc-for><div class="tray-empty" style="display: {{trayEmpty}}">Shortlisted directions appear here.</div></div>
-      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site, Loudoun-type. Draft ZOAM 2026 rules, not adopted.</div>
+      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site. Rules based on Loudoun County's 2026 draft, not adopted.</div>
     </nav>
     <div class="mid">
       <div class="pill glass"><span>{{nTried}}</span><b>{{focusName}}</b><button type="button" onClick="{{toggleCompare}}" aria-pressed="{{compare}}" aria-disabled="{{cmpDisabled}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1d2124; background: {{cmpBg}}; color: {{cmpFg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{cmpLabel}}</button></div>
@@ -145,10 +145,10 @@ input[type=range]{accent-color:#1d2124!important}
       <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #4a5054; padding-bottom: 12px; border-bottom: 1px solid #ececE6">
           <span>County checks <b style="font-weight: 600; color: #1d2124">{{fChecks}}</b></span>
-          <span>Confidence <b style="font-weight: 600; color: #1d2124">{{fConf}}</b></span>
+          <span>Confidence in these numbers <b style="font-weight: 600; color: #1d2124">{{fConf}}</b></span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-          <div><div style="font-size: 13px; color: #4a5054">Over code minimum</div><div style="font-size: 22px; font-weight: 700">{{fCost}}</div></div>
+          <div><div style="font-size: 13px; color: #4a5054">Cost over code minimum</div><div style="font-size: 22px; font-weight: 700">{{fCost}}</div></div>
           <div><div style="font-size: 13px; color: #4a5054">Yearly upkeep</div><div style="font-size: 22px; font-weight: 700">{{fUpkeep}}</div></div>
         </div>
       </div>
@@ -171,14 +171,14 @@ input[type=range]{accent-color:#1d2124!important}
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
         <button type="button" onClick="{{fStar}}" aria-pressed="{{fListed}}" style="min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid #1d2124; background: #fff; color: #1d2124; font: 600 15px Inter, sans-serif; cursor: pointer">{{fStarLabel}}</button>
-        <a class="pq" href="{{refineHref}}" aria-disabled="{{refineDisabled}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: {{refineBg}}; color: #fff; text-decoration: none; font-weight: 600">Refine this</a>
+        <a class="pq" href="{{refineHref}}" aria-disabled="{{refineDisabled}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: {{refineBg}}; color: #fff; text-decoration: none; font-weight: 600">Refine this direction</a>
       </div>
       <div style="font-size: 13px; color: #4a5054; padding: 14px 2px 0; border-top: 1px solid #e2e2dc">
         <div style="padding: 0 0 4px">County rules, draft ZOAM 2026</div>
         <sc-for list="{{fCheckList}}" as="k" hint-placeholder-count="4">
           <div style="display: flex; gap: 8px; padding: 3px 0"><span aria-hidden="true" style="flex: none; width: 14px">{{k.mark}}</span><span>{{k.name}}<span style="display: {{k.sr}}"> (fails)</span></span></div>
         </sc-for>
-        <div style="padding-top: 10px">Sample numbers, not an OXMAN product.</div>
+        <div style="padding-top: 10px">Sample site and numbers. Not an OXMAN product.</div>
       </div>
     </main>
   </div>
@@ -213,7 +213,7 @@ class Component extends DCLogic {
       ['Equipment screened on all sides', 'Screen around the yard'],
       ['100 ft stream buffer', 'Nothing built inside it']
     ];
-    const FAILNOTE = { b: [1, 'Berm is 4 ft. The screen may count, ask the county'], c: [2, 'Greenhouse vents leave one side of the yard open'] };
+    const FAILNOTE = { b: [1, 'Berm is 4 ft. Ask the county whether the screen counts.'], c: [2, 'Greenhouse vents leave one side of the yard open'] };
     const s = this.state, f = P[s.focus], ids = ['a','b','c','d'];
     const n = ids.filter(i => s.list[i]).length;
     const star = id => () => this.setState({ list: { ...s.list, [id]: !s.list[id] }, compare: s.compare && (ids.filter(i => i === id ? !s.list[i] : s.list[i]).length >= 2) });

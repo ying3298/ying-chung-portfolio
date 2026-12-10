@@ -86,7 +86,7 @@ input[type=range]{accent-color:#1d2124!important}
         <path d="M500 -260 C482 -120 500 -40 482 0 C470 90 500 180 480 270 C470 330 500 420 490 520 C484 580 500 620 496 660" fill="none" stroke="#2f5d74" stroke-width="12" stroke-linecap="round"/><path d="M500 -260 C482 -120 500 -40 482 0 C470 90 500 180 480 270 C470 330 500 420 490 520 C484 580 500 620 496 660" fill="none" stroke="#5f8fa6" stroke-width="6" stroke-linecap="round"/>
         <rect x="-160" y="346" width="1000" height="24" fill="#d9d8d1"/><path d="M-160 358 H840" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 10"/>
         </g></defs><rect x="-400" y="-500" width="1600" height="1500" fill="#9fb876"/><g filter="url(#blr)"><use href="#base"/></g><g mask="url(#sm)"><use href="#base"/></g><polygon points="68,24 452,24 446,330 72,330" fill="url(#fld)"/>
-        <polygon points="68,24 452,24 446,330 72,330" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><g><rect x="76" y="346" width="115" height="17" rx="8.5" fill="#fff"/><text x="83" y="358" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Homes · 200 ft rule</text></g><g><rect x="315" y="30" width="131" height="17" rx="8.5" fill="#fff"/><text x="322" y="42" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Stream · 100 ft buffer</text></g>
+        <polygon points="68,24 452,24 446,330 72,330" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><g><rect x="76" y="346" width="115" height="17" rx="8.5" fill="#fff"/><text x="83" y="358" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">200 ft setback from homes</text></g><g><rect x="315" y="30" width="131" height="17" rx="8.5" fill="#fff"/><text x="322" y="42" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Stream · 100 ft buffer</text></g>
         <g style="display: {{runShow}}" class="scan" aria-hidden="true"><g fill="none" stroke="#3f5a37" stroke-width="1.2" opacity=".9"><rect x="{{c1x}}" y="{{c1y}}" width="{{c1w}}" height="{{c1h}}"/><rect x="{{c2x}}" y="{{c2y}}" width="{{c2w}}" height="{{c2h}}"/><rect x="{{c3x}}" y="{{c3y}}" width="{{c3w}}" height="{{c3h}}" stroke-dasharray="3 3"/><rect x="{{c4x}}" y="{{c4y}}" width="{{c4w}}" height="{{c4h}}" stroke-dasharray="3 3"/></g><rect x="{{scanX}}" y="24" width="2" height="306" fill="#3f5a37" opacity=".8"/><rect x="{{scanTrail}}" y="24" width="40" height="306" fill="url(#scanG)"/></g><defs><linearGradient id="scanG" x1="0" x2="1"><stop offset="0" stop-color="#3f5a37" stop-opacity="0"/><stop offset="1" stop-color="#3f5a37" stop-opacity=".18"/></linearGradient></defs></svg>
       </div>
     </div>
@@ -101,11 +101,11 @@ input[type=range]{accent-color:#1d2124!important}
       <a href="Main.dc.html" aria-current="page"><span class="dot" aria-hidden="true">2</span>Goals</a>
       <a href="Compare.dc.html"><span class="dot" aria-hidden="true">3</span>Directions</a>
       <a href="Refine.dc.html"><span class="dot" aria-hidden="true">4</span>Refine</a>
-      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site, Loudoun-type. Draft ZOAM 2026 rules, not adopted.</div>
+      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site. Rules based on Loudoun County's 2026 draft, not adopted.</div>
     </nav>
     <div class="mid">
-      <div class="pill glass"><span>From the brief</span><b>49 acres · 2 halls · 96 MW</b><a href="Start.dc.html" style="padding: 8px 12px; font-weight: 600">Edit</a></div>
-      <div class="dock"><div class="glass"><div class="k">Homes setback</div><div class="v">200 ft</div></div><div class="glass"><div class="k">Stream buffer</div><div class="v">100 ft</div></div><div class="glass"><div class="k">Equipment</div><div class="v">Screened</div></div></div>
+      <div class="pill glass"><span>From the brief</span><b>49 acres · 2 halls · 96 MW</b><a href="Start.dc.html" style="padding: 8px 12px; font-weight: 600">Edit brief</a></div>
+      <div class="dock"><div class="glass"><div class="k">Setback from homes</div><div class="v">200 ft</div></div><div class="glass"><div class="k">Stream buffer</div><div class="v">100 ft</div></div><div class="glass"><div class="k">Equipment</div><div class="v">Screened</div></div></div>
     </div>
     <main class="panel">
       <div class="card proc" role="status" aria-live="polite" style="display: {{procShow}}; padding: 18px; background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; flex-direction: column; gap: 14px">
@@ -151,12 +151,12 @@ input[type=range]{accent-color:#1d2124!important}
         </sc-for>
       </div>
       <div style="display: {{findShow}}; flex-wrap: wrap; gap: 12px; align-items: center">
-        <button type="button" onClick="{{run}}" class="pq" aria-disabled="{{running}}" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #1d2124; color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer">{{findLabel}}</button>
-        <span style="font-size: 13px; color: #5f6569">{{confirmed}} of 4 confirmed. Nothing runs until then.</span>
+        <button type="button" onClick="{{run}}" class="pq" aria-disabled="{{findOff}}" style="min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #1d2124; color: #fff; font: 600 16px Inter, sans-serif; cursor: pointer">{{findLabel}}</button>
+        <span style="font-size: 13px; color: #5f6569">{{confirmed}} of 4 confirmed. Find directions turns on when all 4 are.</span>
       </div>
     
       <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-        <div style="font-weight: 600">Locked by county rules</div>
+        <div style="font-weight: 600">Locked · county rules and engineering</div>
         <div style="font-size: 14px; color: #3a3f43; display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>Buildings 200 ft from the homes line</div>
           <div style="display: flex; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>100 ft stream buffer with a trail</div>
@@ -184,10 +184,10 @@ class Component extends DCLogic {
     const t = this.state.t, END = 60;
     const STEPS = [
       ['Reading your brief and parcel', 'Site brief.pdf, Parcel boundary.kml, county contours (2 ft)', 6],
-      ['Applying the locks', '200 ft from homes, 100 ft stream buffer, equipment screened', 12],
+      ['Keeping to the rules', '200 ft from homes, 100 ft stream buffer, equipment screened. EDEN tool: roads and lots', 12],
       ['Turning your goals into measures', 'County review → 4 checks. Neighbors → noise at nearest home. Upkeep → yearly cost', 20],
-      ['Trying layouts', 'Hall positions, berm, screen, corridor, pond', 44],
-      ['Scoring each one', 'Cost over code minimum, upkeep, noise, county checks', 52],
+      ['Trying layouts', 'Hall positions, berm, screen, corridor, pond. EDEN tools: earthworks, vegetation', 44],
+      ['Scoring each one', 'Cost over code minimum, upkeep, noise, county checks. EDEN tool: cost and ecology optimization', 52],
       ['Picking 4 that differ most', '"Gives back to the stream" can\'t be measured. Sent to a specialist', 60]
     ];
     let prev = 0;
@@ -226,7 +226,7 @@ class Component extends DCLogic {
     const base = [
       { id: 'a', kind: 'Goal', text: 'Pass county design review', from: 'From "get through county review"', tagBg: '#e4eddf', tagFg: '#2f4a28' },
       { id: 'b', kind: 'Goal', text: 'Lower noise and views toward the homes', from: 'From "without a fight with the neighbors"', tagBg: '#e4eddf', tagFg: '#2f4a28' },
-      { id: 'c', kind: 'Limit', text: 'Yearly upkeep within budget', from: 'From "keep yearly upkeep low" · budget not set', tagBg: '#e6ecf3', tagFg: '#26415e' },
+      { id: 'c', kind: 'Limit', text: 'Yearly upkeep within budget', from: 'From "keep yearly upkeep low" · budget not in the brief', tagBg: '#e6ecf3', tagFg: '#26415e' },
       { id: 'd', kind: 'Not measured', text: '"Gives something back to the stream"', from: 'Runoff and habitat links are measured. A specialist reviews the rest.', tagBg: '#f6e7dc', tagFg: '#7a3a12' }
     ];
     const ok = this.state.ok, rd = this.state.rd, dirty = this.state.dirty, R0 = 22;
@@ -239,10 +239,11 @@ class Component extends DCLogic {
     const rows = base.map((r, i) => ({ ...r, op: rd >= R0 + i * 3 ? 1 : 0, dy: rd >= R0 + i * 3 ? '0px' : '8px', ok: !!ok[r.id], btnLabel: ok[r.id] ? 'Confirmed' : 'Confirm', btnBg: ok[r.id] ? '#1d2124' : '#ffffff', btnFg: ok[r.id] ? '#ffffff' : '#1d2124', toggle: () => this.setState({ ok: { ...ok, [r.id]: !ok[r.id] } }) }));
     const confirmed = rows.filter(r => r.ok).length;
     return { rows, confirmed, ...this.procVals(),
+      run: () => { const t = this.state.t; if (confirmed === 4 && !(t >= 0 && t < 60)) this.startRun(); }, findOff: confirmed < 4 || (this.state.t >= 0 && this.state.t < 60),
       edit: () => { if (this.state.rd >= 0 && !this.state.dirty) this.setState({ dirty: true }); },
       send: () => this.startRead(),
       sendShow: (rd < 0 || dirty) ? 'flex' : 'none', sendLabel: dirty ? 'Read again' : 'Send',
-      sendHint: dirty ? 'Your words changed. The list below is from before.' : 'EDEN reads it and lists what it found. Nothing runs yet.',
+      sendHint: dirty ? 'Your words changed. The list below is from before.' : 'EDEN lists the goals and limits it finds. You confirm them before anything runs.',
       readShow: reading ? 'flex' : 'none', readSteps, readPct: Math.round(Math.max(0, rd) / R0 * 100) + '%', readCount: found + ' found',
       rowsShow: shown ? 'flex' : 'none', rowsOp: dirty ? 0.5 : 1, rowsNote: rd >= 34 ? 'Confirm each one, or fix your words above.' : '',
       findShow: shown && rd >= 34 && !dirty ? 'flex' : 'none' };

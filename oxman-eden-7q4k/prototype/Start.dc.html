@@ -87,7 +87,7 @@ input[type=range]{accent-color:#1d2124!important}
         <path d="M500 -260 C482 -120 500 -40 482 0 C470 90 500 180 480 270 C470 330 500 420 490 520 C484 580 500 620 496 660" fill="none" stroke="#2f5d74" stroke-width="12" stroke-linecap="round"/><path d="M500 -260 C482 -120 500 -40 482 0 C470 90 500 180 480 270 C470 330 500 420 490 520 C484 580 500 620 496 660" fill="none" stroke="#5f8fa6" stroke-width="6" stroke-linecap="round"/>
         <rect x="-160" y="346" width="1000" height="24" fill="#d9d8d1"/><path d="M-160 358 H840" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 10"/>
         </g></defs><rect x="-400" y="-500" width="1600" height="1500" fill="#9fb876"/><g filter="url(#blr)"><use href="#base"/></g><g mask="url(#sm)"><use href="#base"/></g><polygon points="68,24 452,24 446,330 72,330" fill="url(#fld)"/>
-        <polygon points="68,24 452,24 446,330 72,330" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" style="opacity: {{parcelOp}}; transition: opacity .4s"/><g><rect x="76" y="346" width="115" height="17" rx="8.5" fill="#fff"/><text x="83" y="358" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Homes · 200 ft rule</text></g><g><rect x="315" y="30" width="131" height="17" rx="8.5" fill="#fff"/><text x="322" y="42" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Stream · 100 ft buffer</text></g>
+        <polygon points="68,24 452,24 446,330 72,330" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" style="opacity: {{parcelOp}}; transition: opacity .4s"/><g><rect x="76" y="346" width="115" height="17" rx="8.5" fill="#fff"/><text x="83" y="358" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">200 ft setback from homes</text></g><g><rect x="315" y="30" width="131" height="17" rx="8.5" fill="#fff"/><text x="322" y="42" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1d2124">Stream · 100 ft buffer</text></g>
         </svg>
       </div>
     </div>
@@ -102,7 +102,7 @@ input[type=range]{accent-color:#1d2124!important}
       <a href="Main.dc.html"><span class="dot" aria-hidden="true">2</span>Goals</a>
       <a href="Compare.dc.html"><span class="dot" aria-hidden="true">3</span>Directions</a>
       <a href="Refine.dc.html"><span class="dot" aria-hidden="true">4</span>Refine</a>
-      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site, Loudoun-type. Draft ZOAM 2026 rules, not adopted.</div>
+      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site. Rules based on Loudoun County's 2026 draft, not adopted.</div>
     </nav>
     <div class="mid">
       <div class="pill glass"><span>Sample project · Loudoun-type campus</span><b>Not designed yet</b><span>49 acres</span></div>
@@ -125,7 +125,7 @@ input[type=range]{accent-color:#1d2124!important}
         <sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid #eeeee9; opacity: {{r.op}}; transition: opacity .3s"><span style="font-size: 13px; color: #5f6569">{{r.k}}</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 15px; color: {{r.fg}}">{{r.v}}</span><span style="font-size: 12px; color: #5f6569">{{r.src}}</span></div></div></sc-for>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-        <a class="pq" href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #1d2124; color: #fff; text-decoration: none; font-weight: 600">Continue</a>
+        <a class="pq" href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #1d2124; color: #fff; text-decoration: none; font-weight: 600">Continue to goals</a>
         <button type="button" class="rerun" onClick="{{rerun}}">{{rerunTxt}}</button>
         <span style="font-size: 13px; color: #5f6569">Missing files can be added later.</span>
       </div>
@@ -152,16 +152,16 @@ class Component extends DCLogic {
       { k: 'Neighbors', v: 'Homes on the west line', src: 'County GIS', at: 17 },
       { k: 'Water', v: 'Stream on the east edge', src: 'County GIS', at: 20 },
       { k: 'Access', v: 'One road, on the south', src: 'Brief, p. 2', at: 23 },
-      { k: 'Budget', v: 'Not stated', src: 'Brief', at: 26 }
+      { k: 'Budget', v: 'Not in the brief', src: 'Brief', at: 26 }
     ];
     const STEPS = [[0, 'Reading the site brief\u2026'], [6, 'Reading the parcel boundary\u2026'], [10, 'Matching the boundary to county records\u2026'], [16, 'Filling gaps from public county data\u2026'], [26, 'Checking what is still missing\u2026']];
     const MISSING = [
-      { k: 'Topographic survey', v: 'Using 2 ft county contours. Lower confidence on earthwork.' },
-      { k: 'Soil report', v: 'Earthwork cost not checked yet.' },
-      { k: 'Power capacity letter', v: 'Assuming the 96 MW in the brief.' }
+      { k: 'Topographic survey', v: 'Add it to firm up earthwork cost. Using 2 ft county contours for now.' },
+      { k: 'Soil report', v: 'Add it to check earthwork cost.' },
+      { k: 'Power capacity letter', v: 'Add it to confirm power. Assuming 96 MW from the brief.' }
     ];
     const END = 30;
-    const files = FILES.map(f => { const p = Math.max(0, Math.min(1, (t - f.at) / 6)); const done = p >= 1; return { name: f.name, meta: f.meta, status: done ? 'Read' : (p > 0 ? 'Reading' : 'Waiting'), fg: done ? '#2f4a28' : '#3a3f43', bg: done ? '#e4eddf' : '#eef0ec', pct: done ? '0%' : Math.round(p * 100) + '%' }; })
+    const files = FILES.map(f => { const p = Math.max(0, Math.min(1, (t - f.at) / 6)); const done = p >= 1; return { name: f.name, meta: f.meta, status: done ? 'Read ✓' : (p > 0 ? 'Reading' : 'Waiting'), fg: done ? '#2f4a28' : '#3a3f43', bg: done ? '#e4eddf' : '#eef0ec', pct: done ? '0%' : Math.round(p * 100) + '%' }; })
       .concat(s.extra.map(n => ({ name: n, meta: '\u00b7 your file, not opened', status: 'Not used in this sample', fg: '#7a3a12', bg: '#fbf3ec', pct: '0%' })));
     const rows = ROWS.map(r => { const shown = t >= r.at; return { k: r.k, v: shown ? r.v : 'Reading\u2026', src: shown ? r.src : '', op: shown ? 1 : 0.45, fg: shown ? (r.v === 'Not stated' ? '#7a3a12' : '#1d2124') : '#6b7175' }; });
     const step = STEPS.filter(x => t >= x[0]).pop();
