@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<title>EDEN · Refine the free layer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#3f5a37}a:hover{color:#2b4026}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #8fae82;outline-offset:2px}
+.app{position:relative;height:100vh;min-height:640px;display:grid;grid-template-columns:200px minmax(0,1fr) minmax(300px,460px);gap:16px;padding:16px;box-sizing:border-box;background:#eceee9;color:#1d2124;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.map{position:absolute;inset:0;z-index:0;overflow:hidden;background:#f6f5f1;cursor:grab;touch-action:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 492px),rgba(0,0,0,.55) calc(100% - 440px),rgba(0,0,0,.2) calc(100% - 390px),rgba(0,0,0,.05) calc(100% - 340px),transparent calc(100% - 300px));mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 492px),rgba(0,0,0,.55) calc(100% - 440px),rgba(0,0,0,.2) calc(100% - 390px),rgba(0,0,0,.05) calc(100% - 340px),transparent calc(100% - 300px))}
+.map:active{cursor:grabbing}
+.view{position:absolute;left:232px;right:492px;top:84px;bottom:136px;transform-origin:50% 50%}
+.view .fill{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.backdrop{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(18px) saturate(.9);opacity:.55}
+.zoom{position:absolute;z-index:2;right:492px;bottom:150px;display:flex;flex-direction:column;padding:4px;border-radius:14px}
+.zoom button{width:40px;height:40px;border:0;background:none;border-radius:10px;font:600 18px Inter,sans-serif;color:#1d2124;cursor:pointer}
+.zoom button:hover{background:rgba(29,33,36,.07)}
+.zoom .fit{font-size:12px}
+@media (max-width:1100px){.view{left:16px;right:16px;top:150px;bottom:40px}.zoom{right:24px;bottom:auto;top:430px}.map{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}}
+.glass{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(29,33,36,.10);border-radius:18px}
+.rail{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;padding:18px 12px;align-self:stretch}
+.rail a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:#40464a;text-decoration:none;min-height:44px;box-sizing:border-box;font-size:15px}
+.rail a[aria-current]{background:#1d2124;color:#fff;font-weight:600}
+.rail .dot{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px;display:grid;place-items:center;flex:none}
+.rail .done .dot{background:#3f5a37;border-color:#3f5a37;color:#fff}
+.mid{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;pointer-events:none}
+.mid>*{pointer-events:auto}
+.pill{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border-radius:999px;font-size:14px}
+.pill span{padding:8px 12px}
+.pill b{background:#1d2124;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.dock{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dock>div{padding:14px 16px}
+.dock .k{font-size:13px;color:#4a5054}
+.dock .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.panel{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0;padding:20px;background:rgba(240,242,237,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:20px;border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(29,33,36,.08)}
+.panel .card{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.75)!important;border-radius:16px!important;box-shadow:0 6px 22px rgba(29,33,36,.07)}
+@media (max-width:1100px){.app{grid-template-columns:minmax(0,1fr);height:auto}.panel{overflow:visible}.map{bottom:auto;height:560px}.rail{flex-direction:row;flex-wrap:wrap}.mid{min-height:480px}}
+.tray{margin-top:14px;padding:12px 4px 0;border-top:1px solid rgba(29,33,36,.12);display:flex;flex-direction:column;gap:4px}
+.tray-h{font-size:12px;font-weight:600;color:#4a5054;text-transform:uppercase;letter-spacing:.06em;padding:0 8px 4px}
+.tray-item{display:flex;align-items:center;gap:6px;border-radius:10px}
+.tray-item button.go{flex:1;min-width:0;text-align:left;background:none;border:0;font:500 14px Inter,sans-serif;color:#1d2124;padding:8px;border-radius:10px;cursor:pointer;min-height:36px}
+.tray-item.on button.go{background:rgba(29,33,36,.07);font-weight:700}
+.tray-item button.x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:#4a5054;font-size:16px;cursor:pointer}
+.tray-empty{font-size:13px;color:#4a5054;padding:0 8px;line-height:1.45}
+.lit{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px!important;font-size:13px;font-weight:500;color:#1d2124}
+.lit .sw{width:12px;height:12px;border-radius:50%;border:2px solid #6b7175;flex:none;box-sizing:border-box}
+.dock .d{font-size:12px;color:#4a5054;margin-top:2px;min-height:16px;line-height:1.35}
+.hint{font-size:12px;color:#4a5054}
+button.primary{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#1d2124;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+button.primary[aria-disabled="true"]{opacity:.6;cursor:progress}
+button.ghost{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #cfd2cc;background:#fff;color:#1d2124;font:600 13px Inter,sans-serif;cursor:pointer}
+button.ghost[aria-pressed="true"]{background:#1d2124;color:#fff;border-color:#1d2124}
+button.link{align-self:flex-start;background:none;border:0;padding:4px 0;color:#3f5a37;font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:28px;text-align:left}
+.var{border:1px solid #e2e2dc;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.var.on{border-color:#3f5a37;box-shadow:inset 0 0 0 1px #3f5a37}
+.panel>*{flex-shrink:0}
+/* ---- quiet system: neutral controls, one primary per screen, more air ---- */
+a{color:#1d2124}a:hover{color:#000}
+.panel{gap:22px!important;padding:24px!important;line-height:1.5}
+.panel h1{font-size:28px!important;font-weight:600!important;letter-spacing:-.015em;line-height:1.2!important}
+.panel .card{padding:20px!important}
+.panel p{line-height:1.55}
+.rail a[aria-current]{background:rgba(29,33,36,.07)!important;color:#1d2124!important;font-weight:600}
+.rail .done .dot{background:transparent!important;border-color:#8a9086!important;color:#3f4a3a!important}
+.pill b{background:rgba(29,33,36,.07)!important;color:#1d2124!important;font-weight:600!important}
+:is(.panel,.mid,.dock) button:not(.link):not(.pq):not([style*="text-align: left"]){min-height:36px!important;padding:0 14px!important;border-radius:8px!important;border:1px solid rgba(29,33,36,.18)!important;background:#fff!important;color:#1d2124!important;font:500 13px/1 Inter,sans-serif!important;box-shadow:none!important}
+:is(.panel,.mid,.dock) button:not(.link):not(.pq):not([style*="text-align: left"]):hover{background:#f4f5f2!important}
+:is(.panel,.mid,.dock) button[aria-pressed="true"]:not(.link):not(.pq):not([style*="text-align: left"]){background:#eceee9!important;border-color:rgba(29,33,36,.34)!important;font-weight:600!important}
+.pq{min-height:40px!important;padding:0 18px!important;border-radius:8px!important;border:0!important;background:#1d2124!important;color:#fff!important;font:500 14px/1 Inter,sans-serif!important;text-decoration:none!important;display:inline-flex!important;align-items:center}
+.pq[aria-disabled="true"],:is(.panel,.mid,.dock) button[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+button.link{color:#1d2124!important;font-weight:500!important}
+input[type=range]{accent-color:#1d2124!important}
+</style>
+</helmet>
+<div class="app">
+    <div class="map" onWheel="{{onWheel}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onUp}}">
+      <div class="view" style="transform: {{viewTransform}}">
+        <svg class="fill" viewBox="780 450 1420 1150" preserveAspectRatio="xMidYMid meet" overflow="visible" role="img" aria-label="{{mapLabel}}">
+          <defs>
+            <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="drop" x="-10%" y="-10%" width="125%" height="135%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#1d2124" flood-opacity="0.16"/></filter>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+            <pattern id="glass" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#d5ebe7"/><path d="M0 0H18M0 0V18" stroke="#ffffff" stroke-width="1.4"/></pattern>
+            <clipPath id="west"><rect x="700" y="450" width="440" height="1150"/></clipPath>
+            <g id="hall">
+              <rect width="324" height="147" rx="3" fill="#eef0e6" stroke="#5f6b4f" stroke-width="1.6"/>
+              <rect x="12" y="12" width="300" height="123" fill="#fbfbf8" stroke="#d6d8d0" stroke-width="1"/>
+              <rect x="24" y="20" width="276" height="12" fill="#dfe3ec"/>
+              <rect x="24" y="115" width="276" height="12" fill="#dfe3ec"/>
+              <path d="M30 44h32v58h-32zM69 44h32v58h-32zM108 44h32v58h-32zM147 44h32v58h-32zM186 44h32v58h-32zM225 44h32v58h-32zM264 44h32v58h-32z" fill="#f2f2ef" stroke="#c4c6c0" stroke-width="1.2"/>
+              <path d="M35 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M74 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M113 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M152 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M191 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M230 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M269 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M35 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M74 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M113 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M152 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M191 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M230 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M269 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0" fill="none" stroke="#b9bcb5" stroke-width="1.2"/>
+            </g>
+          </defs>
+          <image href="plan-dc.jpg" x="0" y="0" width="3000" height="2400"/>
+          <g aria-hidden="true">
+            <rect x="1238" y="690" width="772" height="604" rx="30" fill="#b3be88" filter="url(#soft)"/>
+            <rect x="1140" y="676" width="120" height="90" fill="#b5bf8a" filter="url(#soft)"/>
+            <ellipse cx="1457" cy="1365" rx="188" ry="92" fill="#b2bd87" filter="url(#soft)"/>
+            <g style="opacity: {{ringOp}}; transition: opacity .5s">
+              <rect x="{{ring3.x}}" y="{{ring3.y}}" width="{{ring3.w}}" height="{{ring3.h}}" rx="{{ring3.r}}" fill="#a9b97c" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <rect x="{{ring2.x}}" y="{{ring2.y}}" width="{{ring2.w}}" height="{{ring2.h}}" rx="{{ring2.r}}" fill="#9fb273" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <rect x="{{ring1.x}}" y="{{ring1.y}}" width="{{ring1.w}}" height="{{ring1.h}}" rx="{{ring1.r}}" fill="#94aa68" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+            </g>
+            <path d="{{bermPath}}" fill="{{bermFill}}" style="mix-blend-mode: multiply"/>
+            <path d="{{bermRings}}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.6"/>
+            <rect x="1240" y="{{corrY}}" width="805" height="{{corrH}}" rx="6" fill="#9cb46a" style="opacity: {{corrOp}}"/>
+            <rect x="1574" y="{{fingerTopY}}" width="42" height="147" fill="#9cb46a" style="opacity: {{fingerOp}}; transition: opacity .5s"/>
+            <rect x="1620" y="{{fingerBotY}}" width="42" height="147" fill="#9cb46a" style="opacity: {{fingerOp}}; transition: opacity .5s"/>
+            <path d="M1236 1006H2045" stroke="#f1e9d4" stroke-width="5" fill="none"/>
+            <path d="{{corrTrees}}" fill="#6f8f4e" stroke="#4d6a37" stroke-width="1.5"/>
+            <g filter="url(#drop)">
+              <use href="#hall" style="transform: {{hallT0}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
+              <use href="#hall" style="transform: {{hallT1}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
+              <use href="#hall" style="transform: {{hallT2}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
+              <use href="#hall" style="transform: {{hallT3}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
+            </g>
+            <rect x="1047" y="772" width="185" height="471" fill="none" stroke="#2d4a2a" stroke-width="8" stroke-dasharray="{{screenDash}}"/>
+            <path d="{{pipePath}}" fill="none" stroke="#c2621e" stroke-width="4" stroke-dasharray="10 8" style="opacity: {{ghOp}}"/>
+            <g style="opacity: {{ghOp}}; transition: opacity .3s">
+              <ellipse cx="1450" cy="1372" rx="{{gh3.rx}}" ry="{{gh3.ry}}" fill="#c3cf9f" stroke="#ffffff" stroke-width="3"/>
+              <ellipse cx="1450" cy="1372" rx="{{gh2.rx}}" ry="{{gh2.ry}}" fill="#d3ddb6" stroke="#ffffff" stroke-width="2.5"/>
+              <ellipse cx="1450" cy="1372" rx="{{gh1.rx}}" ry="{{gh1.ry}}" fill="url(#glass)" stroke="#ffffff" stroke-width="3"/>
+            </g>
+          </g>
+          <g aria-hidden="true" pointer-events="none">
+            <g style="opacity: {{hlBerm}}; transition: opacity .35s">
+              <rect x="790" y="560" width="104" height="940" fill="#2b6cb0" style="opacity: {{westOp}}"/>
+              <g clip-path="url(#west)" fill="none" stroke="#2b6cb0" stroke-width="4">
+                <circle cx="1140" cy="1007" r="120" stroke-opacity="0.7"/>
+                <circle cx="1140" cy="1007" r="200" stroke-opacity="0.5"/>
+                <circle cx="1140" cy="1007" r="280" stroke-opacity="{{ring3Op}}"/>
+                <circle cx="1140" cy="1007" r="360" stroke-opacity="{{ring4Op}}"/>
+              </g>
+              <path d="{{bermPath}}" fill="none" stroke="#2b6cb0" stroke-width="5"/>
+              <foreignObject x="800" y="466" width="980" height="56"><div style="display: inline-block; padding: 7px 18px; border-radius: 22px; background: #ffffff; border: 2.5px solid #2b6cb0; color: #1d2124; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">{{lbBerm.t}}</div></foreignObject>
+            </g>
+            <g style="opacity: {{hlCorr}}; transition: opacity .35s">
+              <rect x="1240" y="{{corrY}}" width="805" height="{{corrHmin}}" rx="6" fill="#2b6cb0" fill-opacity="0.16" stroke="{{corrStroke}}" stroke-width="5" stroke-dasharray="{{corrDash}}"/>
+              <path d="M2045 1006H2104M2090 994l14 12l-14 12" fill="none" stroke="{{corrStroke}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <foreignObject x="1290" y="{{lbCorr.y}}" width="980" height="56"><div style="display: inline-block; padding: 7px 18px; border-radius: 22px; background: {{lbCorr.bg}}; border: 2.5px solid {{corrStroke}}; color: {{lbCorr.fg}}; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">{{lbCorr.t}}</div></foreignObject>
+            </g>
+            <g style="opacity: {{hlPoro}}; transition: opacity .35s">
+              <rect x="1047" y="772" width="185" height="471" fill="#c2621e" fill-opacity="0.13" stroke="#b4561a" stroke-width="4"/>
+              <path d="M975 860h80M1043 848l14 12l-14 12M975 1007h80M1043 995l14 12l-14 12M975 1154h80M1043 1142l14 12l-14 12" fill="none" stroke="#b4561a" stroke-width="{{airW}}" stroke-linecap="round" stroke-linejoin="round"/>
+              <foreignObject x="1047" y="708" width="980" height="56"><div style="display: inline-block; padding: 7px 18px; border-radius: 22px; background: #f6e7dc; border: 2.5px solid #b4561a; color: #7a3a12; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">{{lbPoro.t}}</div></foreignObject>
+            </g>
+            <g style="opacity: {{hlGh}}; transition: opacity .35s">
+              <path d="{{pipePath}}" fill="none" stroke="#2b6cb0" stroke-width="16" stroke-opacity="0.28" stroke-linecap="round"/>
+              <ellipse cx="1450" cy="1372" rx="{{gh3.rx}}" ry="{{gh3.ry}}" fill="none" stroke="#2b6cb0" stroke-width="5" style="opacity: {{ghOp}}"/>
+              <foreignObject x="1180" y="1452" width="980" height="56"><div style="display: inline-block; padding: 7px 18px; border-radius: 22px; background: #ffffff; border: 2.5px solid #2b6cb0; color: #1d2124; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">{{lbGh.t}}</div></foreignObject>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="zoom glass" role="group" aria-label="Map zoom">
+      <button type="button" onClick="{{zoomIn}}" aria-label="Zoom in">+</button>
+      <button type="button" onClick="{{zoomOut}}" aria-label="Zoom out">−</button>
+      <button type="button" class="fit" onClick="{{zoomFit}}" aria-label="Fit the whole site in view">Fit</button>
+    </div>
+    
+    <nav class="rail glass" aria-label="Steps">
+      <div style="font-weight: 700; font-size: 18px; padding: 4px 12px 14px">EDEN <span style="font-weight: 400; color: #4a5054; font-size: 13px">sample</span></div>
+      <a href="Start.dc.html" class="done"><span class="dot" aria-hidden="true">✓</span>Brief</a>
+      <a href="Main.dc.html" class="done"><span class="dot" aria-hidden="true">✓</span>Goals</a>
+      <a href="Compare.dc.html" class="done"><span class="dot" aria-hidden="true">✓</span>Directions</a>
+      <a href="Refine.dc.html" aria-current="page"><span class="dot" aria-hidden="true">4</span>Refine</a>
+      <div class="tray" aria-label="Shortlist"><div class="tray-h">Shortlist</div><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><div class="tray-item {{t.cls}}"><button type="button" class="go" onClick="{{t.pick}}" aria-pressed="{{t.on}}">★ {{t.name}}</button></div></sc-for><a href="Compare.dc.html" style="font-size: 13px; padding: 4px 8px">Edit shortlist</a></div>
+      <div style="margin-top: auto; font-size: 12px; color: #4a5054; line-height: 1.5; padding: 0 12px">Sample site, Loudoun-type. Draft ZOAM 2026 rules, not adopted.</div>
+    </nav>
+    <div class="mid">
+      <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+        <div class="pill glass" role="group" aria-label="Shortlisted direction"><span>Refining</span><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.name}}</button></sc-for></div>
+        <div class="lit glass" role="status" aria-live="polite"><span class="sw" style="background: {{litSw}}; border-color: {{litSwB}}"></span><span>{{litTxt}}</span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><div class="dock">
+        <div class="glass"><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div>
+        <div class="glass"><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div>
+        <div class="glass"><div class="k">Noise at nearest home</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div>
+        <div class="glass"><div class="k">County checks</div><div class="v">{{checksTxt}}</div><div class="d">{{dChecks}}</div></div>
+      </div><div class="glass" style="align-self: flex-start; padding: 6px 12px; font-size: 12px; border-radius: 999px">Sample formulas for a sample site, not real estimates.</div></div>
+    </div>
+    <main class="panel">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><h1 style="margin: 0; font-size: 30px">Refine the free layer</h1><a href="Compare.dc.html" style="font-weight: 600; font-size: 14px">All directions</a></div>
+      <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">Locked <span style="font-weight: 400; color: #5f6569; font-size: 13px">rules and engineering</span></div>
+        <div style="font-size: 14px; color: #3a3f43; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>200 ft setback from homes</div><div style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>100 ft stream buffer</div><div style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>Hall footprints (size and count)</div><div style="display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="#1d2124" stroke-width="1.4"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1d2124" stroke-width="1.4"/></svg>Power and cooling chain</div></div>
+      </div>
+      <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">Partly open <span style="font-weight: 400; color: #5f6569; font-size: 13px">check with your engineer</span></div>
+        <div role="group" aria-label="Hall arrangement" style="display: flex; gap: 6px; flex-wrap: wrap">
+          <button type="button" onClick="{{arrStag}}" aria-pressed="{{isStag}}" style="flex: 1 1 90px; min-height: 40px; border-radius: 8px; border: 1px solid #cfd2cc; background: {{stagBg}}; color: {{stagFg}}; font: 600 13px Inter, sans-serif; cursor: pointer">Staggered</button>
+          <button type="button" onClick="{{arrRow}}" aria-pressed="{{isRow}}" style="flex: 1 1 90px; min-height: 40px; border-radius: 8px; border: 1px solid #cfd2cc; background: {{rowBg}}; color: {{rowFg}}; font: 600 13px Inter, sans-serif; cursor: pointer">In a row</button>
+        </div>
+        <div style="font-size: 13px; color: #4a5054; line-height: 1.45">{{arrNote}}</div>
+      </div>
+      <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-weight: 600">Free <span style="font-weight: 400; color: #5f6569; font-size: 13px">yours to tune</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><label for="s-berm" style="font-weight: 600">Berm height</label><span style="font-variant-numeric: tabular-nums">{{bermTxt}}</span></div>
+            <input id="s-berm" type="range" min="6" max="20" step="1" value="{{berm}}" onInput="{{set_berm}}" style="width: 100%; accent-color: #3f5a37; min-height: 28px">
+          </div><div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><label for="s-poro" style="font-weight: 600">Screen openness</label><span style="font-variant-numeric: tabular-nums">{{poroTxt}}</span></div>
+            <input id="s-poro" type="range" min="10" max="60" step="5" value="{{poro}}" onInput="{{set_poro}}" style="width: 100%; accent-color: #3f5a37; min-height: 28px">
+          </div><div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><label for="s-gh" style="font-weight: 600">Greenhouse size</label><span style="font-variant-numeric: tabular-nums">{{ghTxt}}</span></div>
+            <input id="s-gh" type="range" min="0" max="6000" step="500" value="{{gh}}" onInput="{{set_gh}}" style="width: 100%; accent-color: #3f5a37; min-height: 28px">
+          </div><div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><label for="s-corr" style="font-weight: 600">Green corridor width</label><span style="font-variant-numeric: tabular-nums">{{corrTxt}}</span></div>
+            <input id="s-corr" type="range" min="0" max="60" step="5" value="{{corr}}" onInput="{{set_corr}}" style="width: 100%; accent-color: #3f5a37; min-height: 28px">
+          </div>
+      </div>
+      <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Section <span style="font-weight: 400; color: #5f6569; font-size: 13px">home to generators · heights ×3</span></div>
+        <svg viewBox="0 34 360 94" style="width: 100%; height: auto; display: block" role="img" aria-label="{{secLabel}}">
+          <rect x="0" y="104" width="360" height="24" fill="#e7eadf"/>
+          <path d="M10 104V60l12.5-12L35 60v44z" fill="#ffffff" stroke="#1d2124" stroke-width="1.3"/>
+          <polygon points="{{secBerm}}" fill="#9fb273" stroke="#3f5a37" stroke-width="1.3"/>
+          <path d="{{secTrees}}" fill="#3f5a37" opacity="0.55"/>
+          <path d="M272.8 104V56" stroke="#2d4a2a" stroke-width="4" stroke-dasharray="{{secScreen}}"/>
+          <rect x="316" y="70" width="18" height="34" fill="#f2f2ef" stroke="#1d2124" stroke-width="1.3"/>
+          <path d="{{secLine1}}" stroke="#2b6cb0" stroke-width="2.5" fill="none"/>
+          <path d="{{secLine2}}" stroke="#6b7175" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <circle cx="35.2" cy="92" r="3.5" fill="#2b6cb0"/>
+          <circle cx="325" cy="80" r="3.5" fill="#c2621e"/>
+          <text x="10" y="120" font-family="Inter, sans-serif" font-size="10" fill="#3a3f43">Home</text>
+          <text x="172" y="120" font-family="Inter, sans-serif" font-size="10" fill="#3a3f43">Berm</text>
+          <text x="256" y="120" font-family="Inter, sans-serif" font-size="10" fill="#3a3f43">Screen</text>
+          <text x="306" y="120" font-family="Inter, sans-serif" font-size="10" fill="#3a3f43">Generator</text>
+        </svg>
+        <div style="font-size: 13px; color: #1d2124; font-weight: 600">{{secTxt}}</div>
+              </div>
+      <div class="card" style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><div style="font-weight: 600">Variations</div><button type="button" onClick="{{gen}}" aria-disabled="{{genBusy}}">{{genBtn}}</button></div>
+        <sc-if value="{{genRun}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; color: #3a3f43">{{genTxt}}</div><div style="height: 6px; border-radius: 3px; background: #e2e5dd; overflow: hidden"><div style="height: 6px; background: #3f5a37; width: {{genPct}}"></div></div></div></sc-if>
+        <sc-if value="{{genIdle}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #4a5054; line-height: 1.45">Small changes to your settings. Locks stay fixed.</div></sc-if>
+        <sc-if value="{{genDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #4a5054">{{genCount}}</div></sc-if>
+        <sc-for list="{{vars}}" as="v" hint-placeholder-count="0">
+          <div class="var {{v.cls}}">
+            <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><div style="font-weight: 600; font-size: 14px">{{v.title}}</div><button type="button" class="ghost" onClick="{{v.apply}}" aria-pressed="{{v.on}}">{{v.btn}}</button></div>
+            <div style="font-size: 13px; color: #3a3f43">{{v.change}}</div>
+            <div style="font-size: 13px; font-variant-numeric: tabular-nums; color: #1d2124">{{v.nums}}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="link" onClick="{{undo}}">Undo</button></sc-if>
+      </div>
+      <button type="button" class="link" onClick="{{askWhy}}" aria-expanded="{{why}}">{{askTxt}}</button>
+      <div style="font-size: 13px; color: #3a3f43; background: #edf2ea; border-radius: 8px; padding: 10px 12px; line-height: 1.5; display: {{whyShow}}">{{whyTxt}}</div>
+      <details style="background: #fff; border: 1px solid #e2e2dc; border-radius: 12px; padding: 14px 16px; font-size: 14px">
+        <summary style="font-weight: 600; cursor: pointer; min-height: 28px">For specialists</summary>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px; color: #3a3f43; line-height: 1.45">
+          <div><b style="color: #1d2124">Runoff</b> · {{runoffTxt}} · confidence medium</div>
+          <div><b style="color: #1d2124">Canopy on the berm at 15 years</b> · {{canopyTxt}} · confidence low</div>
+          <div><b style="color: #1d2124">Airflow at the equipment yard</b> · EDEN can't measure this</div>
+          <button type="button" class="ghost" onClick="{{send}}" aria-pressed="{{sent}}" style="align-self: flex-start">{{sendBtn}}</button>
+          <div style="font-size: 12px; color: #4a5054">{{sendNote}}</div>
+        </div>
+      </details>
+    </main>
+  </div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { berm: 10, poro: 30, gh: 0, corr: 30, arr: 'stag', dir: 'Staggered fingers', why: false, active: null, last: 'berm', snap: null, gen: null, tick: 0, ghost: null, vars: null, applied: -1, prev: null, sent: false }; }
+  componentWillUnmount(){ clearTimeout(this._t); clearInterval(this._g); }
+  renderVals() { return { ...this.baseVals(), ...this.mapVals() }; }
+  mapVals() {
+    const z = this.state.z ?? 1, px = this.state.px ?? 0, py = this.state.py ?? 0;
+    const setZ = (nz) => this.setState({ z: Math.min(6, Math.max(0.5, nz)) });
+    return {
+      viewTransform: 'translate(' + px + 'px, ' + py + 'px) scale(' + z + ')',
+      zoomIn: () => setZ(z * 1.3), zoomOut: () => setZ(z / 1.3),
+      zoomFit: () => this.setState({ z: 1, px: 0, py: 0 }),
+      onWheel: (e) => setZ(z * Math.exp(-e.deltaY * 0.0015)),
+      onDown: (e) => { this._drag = { x: e.clientX, y: e.clientY, px, py }; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); },
+      onMove: (e) => { const d = this._drag; if (d) this.setState({ px: d.px + e.clientX - d.x, py: d.py + e.clientY - d.y }); },
+      onUp: () => { this._drag = null; }
+    };
+  }
+  // Sample formulas for a sample site. Defaults match the four-directions screen.
+  calc(s) {
+    const hill = s.dir === 'Half-buried hill', defArr = hill ? 'row' : 'stag';
+    const cost = (hill ? 4.1 : 2.8) + (s.berm - 10) * 0.12 + s.gh * 0.0009 + (s.corr - 30) * 0.03 + (s.arr === defArr ? 0 : (s.arr === 'row' ? -0.6 : 0.6));
+    const upkeep = (hill ? 38 : 44) + (s.poro - 30) * 0.3 + s.gh * 0.006 + (s.corr - 30) * 0.4;
+    const noise = (hill ? 47 : 50) - (s.berm - 6) * 0.6 + (s.poro - 10) * 0.08;
+    const screened = s.poro <= 50;
+    return { cost, upkeep, noise, screened, checks: 3 + (screened ? 1 : 0), link: s.corr >= 15, heat: s.gh * 0.00025,
+      runoff: -(6 + s.corr * 0.15 + (hill ? 4 : 0) + s.gh * 0.0005), canopy: Math.min(80, 35 + (s.berm - 6) * 2.5) };
+  }
+  rr(x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2); const f = (n) => n.toFixed(1);
+    return 'M' + f(x + r) + ' ' + f(y) + 'H' + f(x + w - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + w) + ' ' + f(y + r) + 'V' + f(y + h - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + w - r) + ' ' + f(y + h) + 'H' + f(x + r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x) + ' ' + f(y + h - r) + 'V' + f(y + r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(x + r) + ' ' + f(y) + 'Z';
+  }
+  label(t, fs) { return { t, w: Math.round(t.length * fs * 0.54 + 40) }; }
+  baseVals() {
+    const s = this.state, self = this;
+    const running = s.gen === 'run';
+    const m = running && s.ghost ? { ...s, ...s.ghost } : s;      // what the map draws
+    const c = this.calc(s), cm = this.calc(m);
+    const hill = s.dir === 'Half-buried hill', stag = m.arr === 'stag';
+    const N = { berm: 'berm height', poro: 'screen openness', gh: 'greenhouse size', corr: 'corridor width' };
+    const set = k => e => {
+      const v = Number(e.target.value), st = this.state;
+      clearTimeout(this._t); this._t = setTimeout(() => this.setState({ active: null, snap: null }), 1800);
+      this.setState({ [k]: v, active: k, last: k, snap: (st.snap && st.active === k) ? st.snap : this.calc(st), applied: -1 });
+    };
+    // ---- map geometry (image px; ~2.4 px per metre, ~0.73 px per foot) ----
+    const C = 1006, corrPx = m.corr * 2.4, g = Math.max(26, corrPx + 14);
+    const topY = C - g / 2 - 147, botY = C + g / 2;
+    const P = stag ? [[1250, topY], [1616, topY], [1296, botY], [1662, botY]] : [[1250, topY], [1574, topY], [1250, botY], [1574, botY]];
+    const hallT = P.map(p => 'translate(' + p[0].toFixed(1) + 'px, ' + p[1].toFixed(1) + 'px)');
+    const x0 = 1250, x1 = stag ? 1986 : 1898, y0 = topY, y1 = botY + 147;
+    const ring = k => ({ x: x0 - 26 * k, y: y0 - 22 * k, w: x1 - x0 + 52 * k, h: y1 - y0 + 44 * k, r: 30 + 18 * k });
+    const bw = Math.min(124, 0.73 * (6 * m.berm + 10)), bx = 965 - bw / 2;
+    const n = Math.round(m.berm / 2); let rings = '';
+    for (let i = 1; i <= n; i++) { const d = i * bw / (2 * (n + 1)); rings += this.rr(bx + d, 575 + d, bw - 2 * d, 915 - 2 * d, (bw - 2 * d) / 2); }
+    let trees = '';
+    if (corrPx > 34) for (let i = 0; i < 12; i++) {
+      const x = 1290 + i * 62, off = (i % 2 ? 1 : -1) * Math.min(corrPx * 0.28, 40) + (i % 3 - 1) * 4, r = 9 + (i % 3) * 2, y = C + off;
+      trees += 'M' + (x - r) + ' ' + y.toFixed(1) + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+    }
+    const ghA = Math.max(m.gh, 500), gry = Math.sqrt(ghA * 5.76 / (Math.PI * 2.3)), grx = gry * 2.3;
+    const pipeX = stag ? 1720 : 1640, pipe = 'M' + pipeX + ' ' + (botY + 147).toFixed(1) + 'C' + pipeX + ' ' + (botY + 210).toFixed(1) + ' 1470 ' + (1372 - gry - 70).toFixed(1) + ' 1450 ' + (1372 - gry - 4).toFixed(1);
+    const solid = 14 * (1 - m.poro / 100), gap = 14 * m.poro / 100;
+    // ---- highlights ----
+    const hl = k => (!running && s.active === k) ? 1 : 0;
+    const nz = Math.round(c.noise);
+    const lbBerm = this.label('Nearest home \u2248 ' + nz + ' dBA', 22); lbBerm.y = 472; lbBerm.ty = 499;
+    const cY = C - Math.max(corrPx / 2, 14) - 52;
+    const lbCorr = this.label(c.link ? 'Habitat link: ' + s.corr + ' m (sample minimum 15 m)' : (s.corr ? 'Too narrow for a habitat link (under 15 m, sample)' : 'No corridor: cut off from the stream'), 22);
+    lbCorr.y = cY; lbCorr.ty = cY + 27; lbCorr.bg = c.link ? '#ffffff' : '#f6e7dc'; lbCorr.fg = c.link ? '#1d2124' : '#7a3a12';
+    const lbPoro = this.label('Airflow: not measured → specialist', 22);
+    const lbGh = this.label(s.gh ? 'Uses ≈ ' + c.heat.toFixed(1) + ' MW of waste heat (sample)' : 'No greenhouse: heat is vented', 22);
+    // ---- dock deltas ----
+    const sn = s.snap, sign = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+    const dl = (v, f, unit) => Math.abs(v) < 0.05 ? 'No change' : sign(v, f) + unit;
+    // ---- section (0-480 ft across, 2.4 px per ft up) ----
+    const bh = s.berm * 2.4, bwS = (6 * s.berm + 10) * 0.72;
+    const lineAt = 92 - 12 * (192 - 35.2) / 289.8;          // sightline height at the berm
+    const blocked = 104 - bh < lineAt;
+    const topB = 104 - bh;
+    let st3 = ''; [-1, 0, 1].forEach(i => { const tx = 192 + i * 5, ty = topB; st3 += 'M' + (tx - 3) + ' ' + ty.toFixed(1) + 'L' + tx + ' ' + (ty - 12).toFixed(1) + 'L' + (tx + 3) + ' ' + ty.toFixed(1) + 'Z'; });
+    // ---- generation ----
+    const picks = s.vars || [];
+    const desc = v => { const p = []; if (v.berm !== s.berm) p.push('berm ' + v.berm + ' ft'); if (v.poro !== s.poro) p.push('screen ' + v.poro + '% open'); if (v.gh !== s.gh) p.push(v.gh ? 'greenhouse ' + v.gh.toLocaleString() + ' m²' : 'no greenhouse'); if (v.corr !== s.corr) p.push('corridor ' + v.corr + ' m'); return p.length ? 'Change: ' + p.join(', ') : 'Your current settings'; };
+    const total = this._cands ? this._cands.length : 0;
+    const why = {
+      berm: 'Nearest home: ' + nz + ' dBA. A taller berm blocks more of the sightline to the generators, and costs more. Simple barrier model, medium confidence.',
+      poro: 'More open lets more sound out and more air in. Sound is measured; airflow goes to a specialist. Over 50% open fails screening (sample rule).',
+      gh: 'A bigger greenhouse costs more to build and run, and reuses more waste heat. Sample formula, low confidence.',
+      corr: 'Wider costs land and upkeep but links habitat to the stream. Under 15 m it doesn\u2019t count (sample). Hall sizes stay locked.'
+    };
+    return {
+      mapLabel: 'Sample site plan, ' + s.dir + ', halls ' + (stag ? 'staggered' : 'in a row') + ', berm ' + m.berm + ' ft, corridor ' + m.corr + ' m' + (m.gh ? ', greenhouse ' + m.gh + ' square metres' : ''),
+      hallT0: hallT[0], hallT1: hallT[1], hallT2: hallT[2], hallT3: hallT[3],
+      ring1: ring(1), ring2: ring(2), ring3: ring(3), ringOp: hill ? 1 : 0,
+      bermPath: this.rr(bx, 575, bw, 915, bw / 2), bermRings: rings, bermFill: 'rgba(70,100,52,' + (0.05 + m.berm * 0.009).toFixed(3) + ')',
+      corrY: (C - corrPx / 2).toFixed(1), corrH: corrPx.toFixed(1), corrOp: m.corr > 0 ? 1 : 0, corrTrees: trees,
+      corrHmin: Math.max(corrPx, 4).toFixed(1), corrStroke: c.link ? '#2b6cb0' : '#b4561a', corrDash: c.link ? 'none' : '12 8',
+      fingerTopY: topY.toFixed(1), fingerBotY: botY.toFixed(1), fingerOp: stag ? 1 : 0,
+      screenDash: solid.toFixed(1) + ' ' + gap.toFixed(1),
+      ghOp: m.gh > 0 ? 1 : 0, pipePath: pipe,
+      gh1: { rx: grx.toFixed(1), ry: gry.toFixed(1) }, gh2: { rx: (grx + 16).toFixed(1), ry: (gry + 9).toFixed(1) }, gh3: { rx: (grx + 32).toFixed(1), ry: (gry + 18).toFixed(1) },
+      hlBerm: hl('berm'), hlCorr: hl('corr'), hlPoro: hl('poro'), hlGh: hl('gh'),
+      westOp: (0.06 + Math.max(0, Math.min(1, (c.noise - 40) / 15)) * 0.28).toFixed(3),
+      ring3Op: (0.1 + Math.max(0, (c.noise - 40) / 15) * 0.3).toFixed(2), ring4Op: (Math.max(0, (c.noise - 44) / 15) * 0.3).toFixed(2),
+      lbBerm, lbCorr, lbPoro, lbGh, airW: (2 + s.poro / 8).toFixed(1),
+      litTxt: running ? 'Trying ' + Math.min(total, Math.round(s.tick * total / 36)) + ' of ' + total : s.active ? 'Showing: ' + { berm: 'noise toward homes', poro: 'equipment yard, not measured', gh: 'waste heat reuse', corr: 'habitat link to the stream' }[s.active] : 'Drag a slider to see what it affects',
+      litSw: s.active === 'poro' ? '#f6e7dc' : (s.active || running) ? '#2b6cb0' : 'transparent', litSwB: s.active === 'poro' ? '#b4561a' : (s.active || running) ? '#2b6cb0' : '#6b7175',
+      berm: s.berm, poro: s.poro, gh: s.gh, corr: s.corr,
+      bermTxt: s.berm + ' ft', poroTxt: s.poro + '% open', ghTxt: s.gh ? s.gh.toLocaleString() + ' m²' : 'None', corrTxt: s.corr ? s.corr + ' m' : 'None',
+      set_berm: set('berm'), set_poro: set('poro'), set_gh: set('gh'), set_corr: set('corr'),
+      costTxt: '+$' + c.cost.toFixed(1) + 'M', upkeepTxt: '$' + Math.round(c.upkeep) + 'k/yr', noiseTxt: nz + ' dBA', checksTxt: c.checks + ' of 4',
+      dCost: sn ? dl(c.cost - sn.cost, v => '$' + v.toFixed(1) + 'M', '') : '',
+      dUpkeep: sn ? dl(c.upkeep - sn.upkeep, v => '$' + Math.round(v) + 'k', '') : '',
+      dNoise: sn ? dl(Math.round(c.noise) - Math.round(sn.noise), v => '' + v, ' dBA') : (nz <= 50 ? 'Goal: 50 or less [to test]' : 'Over the 50 dBA goal [to test]'),
+      dChecks: c.screened ? '' : 'Screen over 50% open',
+      isStag: s.arr === 'stag', isRow: s.arr === 'row',
+      stagBg: s.arr === 'stag' ? '#1d2124' : '#ffffff', stagFg: s.arr === 'stag' ? '#ffffff' : '#1d2124', rowBg: s.arr === 'row' ? '#1d2124' : '#ffffff', rowFg: s.arr === 'row' ? '#ffffff' : '#1d2124',
+      arrStag: () => this.setState({ arr: 'stag', vars: null, gen: null }), arrRow: () => this.setState({ arr: 'row', vars: null, gen: null }),
+      arrNote: stag ? 'Green gaps between halls.' + (hill ? ' +$0.6M (sample).' : '') : 'Cheaper to build.' + (hill ? '' : ' \u2212$0.6M (sample).'),
+      secBerm: (192 - bwS / 2).toFixed(1) + ',104 ' + (192 - 3.6).toFixed(1) + ',' + topB.toFixed(1) + ' ' + (192 + 3.6).toFixed(1) + ',' + topB.toFixed(1) + ' ' + (192 + bwS / 2).toFixed(1) + ',104',
+      secTrees: st3, secScreen: (6 * (1 - s.poro / 100)).toFixed(1) + ' ' + (6 * s.poro / 100).toFixed(1),
+      secLine1: blocked ? 'M35.2 92L192 ' + lineAt.toFixed(1) : 'M35.2 92L325 80', secLine2: blocked ? 'M192 ' + lineAt.toFixed(1) + 'L325 80' : '',
+      secTxt: blocked ? 'Sightline blocked by the ' + s.berm + ' ft berm' : 'Sightline clears the ' + s.berm + ' ft berm',
+      secLabel: 'Section from a person at the nearest home to the generators. ' + (blocked ? 'The berm blocks the line of sight.' : 'The line of sight passes over the berm.'),
+      gen: () => this.generate(), genBusy: running, genBtn: running ? 'Trying…' : (s.gen === 'done' ? 'Generate again' : 'Generate'),
+      genRun: running, genIdle: !s.gen, genDone: s.gen === 'done',
+      genTxt: 'Trying ' + Math.min(total, Math.round(s.tick * total / 36)) + ' of ' + total, genPct: Math.round(s.tick / 36 * 100) + '%',
+      genCount: total + ' tried. Sample formulas.',
+      vars: running ? [] : picks.map((v, i) => { const mm = this.calc({ ...s, ...v.set }); const on = s.applied === i; return { title: v.title, cls: on ? 'on' : '', on, btn: on ? 'Applied' : 'Apply', change: on ? 'Now on the map' : desc(v.set), nums: '+$' + mm.cost.toFixed(1) + 'M · $' + Math.round(mm.upkeep) + 'k/yr · ' + Math.round(mm.noise) + ' dBA · ' + mm.checks + ' of 4', apply: () => { if (on) return; this.setState({ ...v.set, prev: s.prev || { berm: s.berm, poro: s.poro, gh: s.gh, corr: s.corr }, applied: i, active: null, snap: null }); } }; }),
+      canUndo: !!s.prev, undo: () => this.setState({ ...s.prev, prev: null, applied: -1 }),
+      why: s.why, askWhy: () => this.setState({ why: !s.why }), askTxt: s.why ? 'Hide explanation' : 'Why did ' + N[s.last] + ' change the numbers?', whyShow: s.why ? 'block' : 'none', whyTxt: why[s.last],
+      runoffTxt: 'peak runoff ' + c.runoff.toFixed(0) + '% vs the code-minimum plan (sample formula)', canopyTxt: 'about ' + Math.round(c.canopy) + '% cover (sample formula)',
+      sent: s.sent, send: () => this.setState({ sent: true }), sendBtn: s.sent ? 'Queued for a specialist' : 'Send to a specialist',
+      sendNote: s.sent ? 'Sample: nothing was sent.' : 'Flagged instead of guessed.',
+      tray: ['Staggered fingers', 'Half-buried hill'].map(nm => { const on = s.dir === nm; return { name: nm, on, cls: on ? 'on' : '', bg: on ? '#1d2124' : 'transparent', fg: on ? '#ffffff' : '#1d2124', pick: () => this.setState({ dir: nm, arr: nm === 'Half-buried hill' ? 'row' : 'stag', vars: null, gen: null, prev: null, applied: -1 }) }; })
+    };
+  }
+  generate() {
+    const s = this.state; if (s.gen === 'run') return;
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v)), seen = {}, cands = [];
+    [-2, 0, 2, 4].forEach(b => [-10, 0, 10].forEach(p => [-1500, 0, 1500].forEach(g => [-10, 0, 10].forEach(c => {
+      const v = { berm: cl(s.berm + b, 6, 20), poro: cl(s.poro + p, 10, 60), gh: cl(s.gh + g, 0, 6000), corr: cl(s.corr + c, 0, 60) };
+      const k = v.berm + '/' + v.poro + '/' + v.gh + '/' + v.corr;
+      if (seen[k] || (v.berm === s.berm && v.poro === s.poro && v.gh === s.gh && v.corr === s.corr)) return;
+      seen[k] = 1; cands.push({ set: v, m: this.calc({ ...s, ...v }) });
+    }))));
+    const cur = this.calc(s), ok = x => x.m.checks === 4 && x.m.noise <= 50.4;
+    const by = (arr, f) => arr.filter(x => !picks.some(p => p.key === JSON.stringify(x.set))).sort((a, b) => f(a) - f(b))[0];
+    const picks = [];
+    const add = (x, title) => { if (x && !picks.some(p => p.key === JSON.stringify(x.set))) picks.push({ key: JSON.stringify(x.set), set: x.set, title }); };
+    add(by(cands.filter(ok), x => x.m.cost), 'Lowest cost, all checks met');
+    add(by(cands.filter(x => x.m.cost <= cur.cost + 0.5 && x.m.checks === 4), x => x.m.noise), 'Quietest, up to +$0.5M');
+    add(by(cands.filter(x => ok(x) && x.m.link), x => x.m.upkeep), 'Lowest upkeep, habitat link kept');
+    this._cands = cands; let i = 0;
+    clearInterval(this._g); clearTimeout(this._t);
+    this.setState({ gen: 'run', tick: 0, vars: picks, ghost: null, active: null, snap: null, applied: -1 });
+    this._g = setInterval(() => {
+      i++;
+      if (i >= 36) { clearInterval(this._g); this.setState({ gen: 'done', tick: 36, ghost: null }); return; }
+      this.setState({ tick: i, ghost: cands[Math.floor(i * cands.length / 36)].set });
+    }, 55);
+  }
+}
+</script>
+</body>
+</html>
