@@ -109,9 +109,13 @@ input[type=range]{accent-color:#1d2124!important}
             <rect x="1140" y="676" width="120" height="90" fill="#b5bf8a" filter="url(#soft)"/>
             <ellipse cx="1457" cy="1365" rx="188" ry="92" fill="#b2bd87" filter="url(#soft)"/>
             <g style="opacity: {{ringOp}}; transition: opacity .5s">
-              <rect x="{{ring3.x}}" y="{{ring3.y}}" width="{{ring3.w}}" height="{{ring3.h}}" rx="{{ring3.r}}" fill="#a9b97c" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
-              <rect x="{{ring2.x}}" y="{{ring2.y}}" width="{{ring2.w}}" height="{{ring2.h}}" rx="{{ring2.r}}" fill="#9fb273" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
-              <rect x="{{ring1.x}}" y="{{ring1.y}}" width="{{ring1.w}}" height="{{ring1.h}}" rx="{{ring1.r}}" fill="#94aa68" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <rect x="{{ring4.x}}" y="{{ring4.y}}" width="{{ring4.w}}" height="{{ring4.h}}" rx="{{ring4.r}}" fill="#adbc80" filter="url(#soft)"/>
+              <rect x="{{hillSh.x}}" y="{{hillSh.y}}" width="{{hillSh.w}}" height="{{hillSh.h}}" rx="{{hillSh.r}}" fill="#2f4a28" opacity=".22" filter="url(#soft)"/>
+              <rect x="{{ring3.x}}" y="{{ring3.y}}" width="{{ring3.w}}" height="{{ring3.h}}" rx="{{ring3.r}}" fill="#a3b576" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <rect x="{{ring2.x}}" y="{{ring2.y}}" width="{{ring2.w}}" height="{{ring2.h}}" rx="{{ring2.r}}" fill="#97ac6b" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <rect x="{{ring1.x}}" y="{{ring1.y}}" width="{{ring1.w}}" height="{{ring1.h}}" rx="{{ring1.r}}" fill="#8ba261" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+              <path d="{{hillTrees}}" fill="#5f8546" filter="url(#drop)"/>
+              <path d="{{hillTreesH}}" fill="#94b46e" opacity=".85"/>
             </g>
             <path d="{{bermPath}}" fill="{{bermFill}}" style="mix-blend-mode: multiply"/>
             <path d="{{bermRings}}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.6"/>
@@ -125,6 +129,11 @@ input[type=range]{accent-color:#1d2124!important}
               <use href="#hall" style="transform: {{hallT1}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
               <use href="#hall" style="transform: {{hallT2}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
               <use href="#hall" style="transform: {{hallT3}}; transition: transform .6s cubic-bezier(.2,.8,.2,1)"/>
+            </g>
+            <g aria-hidden="true" style="opacity: {{ringOp}}; transition: opacity .5s">
+              <rect x="{{lip.x}}" y="{{lip.y}}" width="{{lip.w}}" height="{{lip.h}}" rx="18" fill="none" stroke="#8ba261" stroke-width="22" stroke-opacity=".9"/>
+              <rect x="{{lip.x}}" y="{{lip.y}}" width="{{lip.w}}" height="{{lip.h}}" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.6"/>
+              <foreignObject x="{{ring4.x}}" y="{{hillLy}}" width="700" height="56"><div style="display: inline-block; padding: 7px 16px; border-radius: 22px; background: #ffffff; color: #1d2124; font: 600 22px/1.2 Inter, sans-serif; white-space: nowrap">Halls cut into a planted hill</div></foreignObject>
             </g>
             <rect x="1047" y="772" width="185" height="471" fill="none" stroke="#2d4a2a" stroke-width="8" stroke-dasharray="{{screenDash}}"/>
             <path d="{{pipePath}}" fill="none" stroke="#c2621e" stroke-width="4" stroke-dasharray="10 8" style="opacity: {{ghOp}}"/>
@@ -324,6 +333,13 @@ class Component extends DCLogic {
     const hallT = P.map(p => 'translate(' + p[0].toFixed(1) + 'px, ' + p[1].toFixed(1) + 'px)');
     const x0 = 1250, x1 = stag ? 1986 : 1898, y0 = topY, y1 = botY + 147;
     const ring = k => ({ x: x0 - 26 * k, y: y0 - 22 * k, w: x1 - x0 + 52 * k, h: y1 - y0 + 44 * k, r: 30 + 18 * k });
+    const hT = { b: '', h: '' };
+    { const rr = ring(2.4), per = 2 * (rr.w + rr.h); let sd = 11; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+      for (let d = 0; d < per; d += 46) { let px, py; if (d < rr.w) { px = rr.x + d; py = rr.y; } else if (d < rr.w + rr.h) { px = rr.x + rr.w; py = rr.y + d - rr.w; } else if (d < 2 * rr.w + rr.h) { px = rr.x + rr.w - (d - rr.w - rr.h); py = rr.y + rr.h; } else { px = rr.x; py = rr.y + rr.h - (d - 2 * rr.w - rr.h); }
+        if (py > C - 40 && py < C + 40 && px > rr.x + rr.w - 5) continue;
+        const tx = px + (rn() - .5) * 26, ty = py + (rn() - .5) * 26, r = 10 + rn() * 7;
+        hT.b += this.circ ? this.circ(tx, ty, r) : 'M' + (tx - r) + ' ' + ty + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+        const hr = r * .4, hx = tx - r * .3, hy = ty - r * .35; hT.h += 'M' + (hx - hr).toFixed(1) + ' ' + hy.toFixed(1) + 'a' + hr.toFixed(1) + ' ' + hr.toFixed(1) + ' 0 1 0 ' + (2 * hr).toFixed(1) + ' 0a' + hr.toFixed(1) + ' ' + hr.toFixed(1) + ' 0 1 0 ' + (-2 * hr).toFixed(1) + ' 0'; } }
     const bw = Math.min(124, 0.73 * (6 * m.berm + 10)), bx = 965 - bw / 2;
     const n = Math.round(m.berm / 2); let rings = '';
     for (let i = 1; i <= n; i++) { const d = i * bw / (2 * (n + 1)); rings += this.rr(bx + d, 575 + d, bw - 2 * d, 915 - 2 * d, (bw - 2 * d) / 2); }
@@ -367,7 +383,7 @@ class Component extends DCLogic {
     return {
       mapLabel: 'Sample site plan, ' + s.dir + ', halls ' + (stag ? 'staggered' : 'in a row') + ', berm ' + m.berm + ' ft, corridor ' + m.corr + ' m' + (m.gh ? ', greenhouse ' + m.gh + ' square metres' : ''),
       hallT0: hallT[0], hallT1: hallT[1], hallT2: hallT[2], hallT3: hallT[3],
-      ring1: ring(1), ring2: ring(2), ring3: ring(3), ringOp: hill ? 1 : 0,
+      ring1: ring(1), ring2: ring(2), ring3: ring(3), ring4: ring(4.4), hillSh: (() => { const r = ring(3); return { x: r.x + 22, y: r.y + 30, w: r.w, h: r.h, r: r.r }; })(), lip: { x: x0 - 6, y: y0 - 6, w: x1 - x0 + 12, h: y1 - y0 + 12 }, hillLy: (y0 - 22 * 4.4 - 64).toFixed(1), hillTrees: hT.b, hillTreesH: hT.h, ringOp: hill ? 1 : 0,
       bermPath: this.rr(bx, 575, bw, 915, bw / 2), bermRings: rings, bermFill: 'rgba(70,100,52,' + (0.05 + m.berm * 0.009).toFixed(3) + ')',
       corrY: (C - corrPx / 2).toFixed(1), corrH: corrPx.toFixed(1), corrOp: m.corr > 0 ? 1 : 0, corrTrees: trees,
       corrHmin: Math.max(corrPx, 4).toFixed(1), corrStroke: c.link ? '#2b6cb0' : '#b4561a', corrDash: c.link ? 'none' : '12 8',
