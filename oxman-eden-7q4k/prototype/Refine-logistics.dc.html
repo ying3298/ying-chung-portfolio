@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .view{position:absolute;left:232px;right:492px;top:84px;bottom:136px;transform-origin:50% 50%}
 .view .fill{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .backdrop{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(18px) saturate(.9);opacity:.55}
-.zoom{position:absolute;z-index:2;right:492px;bottom:150px;display:flex;flex-direction:column;padding:4px;border-radius:14px}
+.zoom{position:absolute;z-index:2;right:492px;bottom:196px;display:flex;flex-direction:column;padding:4px;border-radius:14px}
 .zoom button{width:40px;height:40px;border:0;background:none;border-radius:10px;font:600 18px Inter,sans-serif;color:#1d2124;cursor:pointer}
 .zoom button:hover{background:rgba(29,33,36,.07)}
 .zoom .fit{font-size:12px}
@@ -36,6 +36,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{
 .pill{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border-radius:999px;font-size:14px}
 .pill span{padding:8px 12px}
 .pill b{background:#1d2124;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.dock3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dock3 .k{font-size:13px;color:#4a5054;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock3 .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.dock3 .d{font-size:12px;color:#4a5054;min-height:16px;line-height:1.35}
 .dock{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .dock>div{padding:14px 16px}
 .dock .k{font-size:13px;color:#4a5054}
@@ -156,12 +160,12 @@ input[type=range]{accent-color:#1d2124!important}
         <div class="pill glass" role="group" aria-label="Shortlisted direction"><span>Refining</span><sc-for list="{{tray}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.name}}</button></sc-for></div>
         <div class="lit glass" role="status" aria-live="polite"><span class="sw" style="background: {{litSw}}; border-color: {{litSwB}}"></span><span>{{litTxt}}</span></div>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><div class="dock">
-        <div class="glass"><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div>
-        <div class="glass"><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div>
-        <div class="glass"><div class="k">Car park shade at noon</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div>
-        <div class="glass"><div class="k">Checks</div><div class="v">{{checksTxt}}</div><div class="d">{{dChecks}}</div></div>
-      </div><div class="glass" style="align-self: flex-start; padding: 6px 12px; font-size: 12px; border-radius: 999px">Sample formulas for a sample site, not real estimates.</div></div>
+      <div class="glass stat3" style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #4a5054"><span>Checks</span><b style="color: #1d2124; font-variant-numeric: tabular-nums">{{checksTxt}}</b><span style="color: {{checksCol}}; font-weight: 600">{{dChecks}}</span></div>
+        <div style="height: 1px; background: rgba(29,33,36,.1)"></div>
+        <div class="dock3"><div><div class="k">Over code minimum</div><div class="v">{{costTxt}}</div><div class="d">{{dCost}}</div></div><div><div class="k">Yearly upkeep</div><div class="v">{{upkeepTxt}}</div><div class="d">{{dUpkeep}}</div></div><div><div class="k">Car park shade at noon</div><div class="v">{{noiseTxt}}</div><div class="d">{{dNoise}}</div></div></div>
+        <div style="font-size: 12px; color: #5f6569">Sample formulas for a sample site, not real estimates.</div>
+      </div>
     </div>
     <main class="panel">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px"><h1 style="margin: 0; font-size: 28px">Refine the free layer</h1><a href="Compare-logistics.dc.html" style="font-weight: 600; font-size: 14px">All directions</a></div>
@@ -328,6 +332,7 @@ class Component extends DCLogic {
       this.setState({ [k]: v, active: k, last: k, snap: (st.snap && st.active === k) ? st.snap : this.calc(st), applied: -1 });
     };
     const sn = s.snap, sign = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+    const dw = (v, f, up, down) => Math.abs(v) < 0.05 ? 'Same as before' : f(Math.abs(v)) + ' ' + (v > 0 ? up : down);
     const dl = (v, f) => Math.abs(v) < 0.05 ? 'No change' : sign(v, f) + ' from before';
     const h = s.active ? g.hl[s.active] : g.hl[s.last];
     const total = 84, running = s.gen === 'run';
@@ -344,9 +349,9 @@ class Component extends DCLogic {
       buf: s.buf, shade: s.shade, hold: s.hold, mead: s.mead,
       bufTxt: s.buf + ' ft', shadeTxt: ['None', '1 per 12 spaces', '1 per 8 spaces', '1 per 6 spaces'][s.shade], holdTxt: s.hold + '% of storm', meadTxt: s.mead + '%',
       set_buf: set('buf'), set_shade: set('shade'), set_hold: set('hold'), set_mead: set('mead'), rel: () => {},
-      costTxt: '+$' + c.cost.toFixed(1) + 'M', upkeepTxt: '$' + Math.round(c.upkeep) + 'k/yr', noiseTxt: c.shade + '%', checksTxt: c.checks + ' of 4',
-      dCost: sn ? dl(c.cost - sn.cost, v => '$' + v.toFixed(1) + 'M') : '', dUpkeep: sn ? dl(c.upkeep - sn.upkeep, v => '$' + Math.round(v) + 'k') : '',
-      dNoise: sn ? dl(c.shade - sn.shade, v => v + ' pts') : '', dChecks: sn ? (c.checks === sn.checks ? 'No change' : (c.checks > sn.checks ? 'Now passes ' : 'Now fails ') + (c.waterOk !== sn.waterOk ? 'stormwater' : 'buffer')) : (c.checks < 4 ? 'Fails ' + (!c.waterOk ? 'stormwater' : 'planted buffer') : ''),
+      costTxt: '+$' + c.cost.toFixed(1) + 'M', upkeepTxt: '$' + Math.round(c.upkeep) + 'k/yr', noiseTxt: c.shade + '%', checksTxt: c.checks + ' of 4', checksCol: c.checks < 4 ? '#7a3a12' : '#4a5054',
+      dCost: sn ? dw(c.cost - sn.cost, v => '$' + v.toFixed(1) + 'M', 'more than before', 'less than before') : '', dUpkeep: sn ? dw(c.upkeep - sn.upkeep, v => '$' + Math.round(v) + 'k', 'more a year', 'less a year') : '',
+      dNoise: sn ? dw(c.shade - sn.shade, v => v + ' pts', 'more shade', 'less shade') : 'Shade from 10-year canopy [to test]', dChecks: sn ? (c.checks === sn.checks ? '' : (c.checks > sn.checks ? 'Now passes ' : 'Now fails ') + (c.waterOk !== sn.waterOk ? 'stormwater' : 'buffer')) : (c.checks < 4 ? 'Fails ' + (!c.waterOk ? 'stormwater' : 'planted buffer') : ''),
       hlX: h[0].toFixed ? h[0].toFixed(1) : h[0], hlY: h[1], hlW: typeof h[2] === 'number' ? h[2].toFixed(1) : h[2], hlH: h[3], hlLy: h[1] - 62, hlTxt: h[4], hlOp: s.active ? 1 : 0,
       mapLabel: 'Plan of ' + DIRS[s.dir].name + ' with your settings',
       litTxt: running ? 'Trying ' + Math.min(total, Math.round(s.tick * total / 30)) + ' of ' + total : s.active ? 'Showing: ' + { buf: 'buffer toward homes', shade: 'car park trees', hold: 'stormwater basin', mead: 'meadow areas' }[s.active] : 'Drag a slider to see what it changes',
