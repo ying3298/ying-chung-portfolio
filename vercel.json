@@ -41,6 +41,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/portfolio-h2x6/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/portfolio-h2x6",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
