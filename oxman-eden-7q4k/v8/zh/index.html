@@ -3364,11 +3364,13 @@ function update(){
 /* ── router: #mimo opens the case study, anything else is home ── */
 const HOME_IDS=['home','projects','about','capabilities','flow','contact'];
 function route(){
-  const h=(location.hash||'#claude').slice(1);
+  let h=(location.hash||'#claude').slice(1);
   const toCase = h==='mimo';
   const XV={steeped:'Steeped',miscast:'MisCast',me:'About',claude:'Decision Trail'};
+  let anchor=null;
+  if(!XV[h]&&!toCase&&!HOME_IDS.includes(h)){ try{ if(document.querySelector('#view-claude #'+CSS.escape(h))){ anchor=h; h='claude'; } }catch(e){} }
   document.querySelectorAll('.xview').forEach(v=>{v.hidden = v.id!=='view-'+h;});
-  if(XV[h]){ viewCase.hidden=true; viewHome.hidden=true; document.title=XV[h]+' — Ying Chung'; window.scrollTo(0,0); document.body.classList.remove('dark'); if(h==='me'&&window.abReplay) window.abReplay(); return; }
+  if(XV[h]){ viewCase.hidden=true; viewHome.hidden=true; document.title=XV[h]+' — Ying Chung'; if(anchor){ requestAnimationFrame(()=>{ const el=document.getElementById(anchor); if(el) window.scrollTo(0,el.getBoundingClientRect().top+scrollY-24); }); } else window.scrollTo(0,0); document.body.classList.remove('dark'); if(h==='me'&&window.abReplay) window.abReplay(); return; }
   viewCase.hidden=!toCase; viewHome.hidden=toCase;
   document.title = toCase ? 'MiMo — Ying Chung' : 'Ying Chung';
   if(toCase){ window.scrollTo(0,0); update(); return; }
