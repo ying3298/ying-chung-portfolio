@@ -103,6 +103,20 @@
 .v9-ask{margin-top:22px;padding:18px 20px;border-left:3px solid #1f5f52;background:#f4f6f2;border-radius:0 12px 12px 0;font-size:17px;line-height:1.5}
 .v9-ask small{display:block;font-size:12px;color:#5b6066;margin-bottom:4px}
 @media (max-width:700px){.v9-who{grid-template-columns:minmax(0,1fr)}.v9-hs .hq{font-size:17px}.v9-rel td:first-child{width:34%}}
+
+.v9-plan{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.v9-plan li{border:1px solid #e3e5e2;border-radius:14px;padding:16px 16px 14px;background:#fff}
+.v9-plan .pk{font-size:13px;font-weight:600;color:#1f5f52;margin-bottom:6px}
+.v9-plan p{margin:0;font-size:15px!important;line-height:1.45!important}
+.v9-aeiou{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.v9-aeiou li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #e3e5e2;font-size:15px;line-height:1.45}
+.v9-aeiou b{font-weight:600}
+.v9-note{margin-top:14px;font-size:14px!important;color:#3d4247}
+.v9-proto{margin-top:32px;padding:18px 20px;border:1px dashed #c9cdc6;border-radius:14px}
+.v9-proto .k{font-size:13px;color:#7a5410;font-weight:600}
+.v9-proto p{margin:6px 0 0;font-size:16px!important;line-height:1.5!important}
+@media (max-width:900px){.v9-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.v9-plan{grid-template-columns:minmax(0,1fr)}.v9-aeiou li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head><body>
 <title>EDEN · Who is EDEN’s first user? · Ying Chung</title>
@@ -2996,8 +3010,16 @@ set(0);step();})();</script>
     </section>
 
     <section class="sec" data-xsec="Next">
-    <h2>Next: talk to everyone who plans the green.</h2>
-    <p>I can’t say who EDEN’s first user is yet, and guessing harder won’t settle it. Real people using the prototype will. Green on a site plan passes through several hands, so I wouldn’t test with developers alone.</p>
+    <h2>Next: how I’d spend the first 90 days.</h2>
+    <p>I can’t say who EDEN’s first user is yet, and guessing harder won’t settle it. So the plan starts by listening, not by building. The timing is rough.</p>
+    <ol class="v9-plan">
+      <li><div class="pk">Weeks 1–4 · Look and listen</div><p>Short conversations and site-plan walkthroughs with anyone who plans the green on a site, using the AEIOU frame: Activities, Environments, Interactions, Objects, Users.</p></li>
+      <li><div class="pk">Weeks 4–5 · Pick who to go deep with</div><p>Pull out 1–3 findings that matter most. They decide who gets an in-depth interview, instead of my guess deciding it.</p></li>
+      <li><div class="pk">Weeks 5–8 · In-depth interviews, then the problem</div><p>Interview those people, synthesize what they say, and write the design problem as a How Might We.</p></li>
+      <li><div class="pk">Weeks 9–12 · Prototype, then test</div><p>Build a prototype from that question and what I learned, and test it with the same people.</p></li>
+    </ol>
+    <details class="v8-more"><summary><b>More detail: </b>who I’d talk to first, and a draft AEIOU guide</summary><h3 style="margin-top:8px">Who I’d guess I need to talk to, before any interview</h3>
+    <p>Green on a site plan passes through several hands. These are guesses; step 2 replaces them.</p>
     <ul class="v9-who">
       <li><b>Developer’s project lead</b><span>What they had to defend about planting, and to whom.</span></li>
       <li><b>Landscape architect</b><span>How a planting plan gets drawn, priced and cut.</span></li>
@@ -3006,8 +3028,18 @@ set(0);step();})();</script>
       <li><b>Property or facility manager</b><span>What upkeep costs after handover, and who pays.</span></li>
       <li><b>Sustainability lead at the owner</b><span>Which numbers they can put in a report.</span></li>
     </ul>
-    <div class="v9-ask"><small>The question I’d ask each of them</small>Tell me about the last site plan where you planned the green. Who raised it, who decided, what went back and forth, and where did it stall?</div>
-    <div class="v8-ans"><div class="k">What I want to learn</div><p>Whether this is a tool for one person, or for a team where each person adds their part.</p><div class="k2">What I hope for</div><p class="p2">A chance to meet potential users, with EDEN.</p></div>
+    <h3 style="margin-top:32px">A draft AEIOU conversation guide</h3><p><b>Draft.</b> I’ll replace it with the guides I actually use. About 30 minutes, ideally with their last site plan open between us.</p>
+    <div class="v9-ask"><small>Opening</small>Walk me through the last site plan where you had to plan the green. Start from the day it landed on your desk.</div>
+    <ul class="v9-aeiou">
+      <li><b>A · Activities</b><span>What did you do, step by step? Which step took longest, and which did you redo?</span></li>
+      <li><b>E · Environments</b><span>Where did that work happen: which software, which meetings, which site visits? What was on your screen?</span></li>
+      <li><b>I · Interactions</b><span>Who did you hand it to, and who handed it back? Where did it wait, and who had the final say?</span></li>
+      <li><b>O · Objects</b><span>Which files, drawings, spreadsheets or code checks did you rely on? Show me one you made yourself.</span></li>
+      <li><b>U · Users</b><span>Who else touched the green on this plan? What did each of them care about most?</span></li>
+    </ul>
+    <p class="v9-note">Closing: “If you could change one moment in that process, which would it be?” What I watch for while they talk: workarounds, the files they open without being asked, and the names that come up more than once.</p></details>
+    <div class="v9-proto"><div class="k">About the prototype on this page</div><p>It’s a demonstration, built for one guessed user, the developer. Done properly, I wouldn’t build it this early. At most I’d bring it into the step 1 conversations as something to react to. The product EDEN ships will look far from it.</p></div>
+    <div class="v8-ans"><div class="k">What I want to learn first</div><p>Whether this is a tool for one person, or for a team where each person adds their part.</p><div class="k2">What I hope for</div><p class="p2">A chance to meet potential users, with EDEN.</p></div>
     <details class="v8-more"><summary><b>More detail: </b>what I took away</summary><h3>What I take away</h3><p>This project gave me a reason to interview my dad and my brother, both architects, as professionals instead of family. When I asked my dad what good planting looks like on these sites, he answered the way a developer would:</p><div class="lg-dad"><span class="av" aria-hidden="true">📐</span><div><q class="">Planting here has to work and be cheap to keep. A 2 m tree strip between parking rows shades both sides and doesn’t lose a single space.</q><small>My dad, an architect · paraphrased from our call</small></div></div><p style="margin-top:18px">EDEN looks far ahead. The work was grounded in real data, real rules and real limits, but with that vision behind it, it also felt like speculative design. I enjoyed it a lot.</p></details>
     </section>
 

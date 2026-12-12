@@ -103,6 +103,20 @@
 .v9-ask{margin-top:22px;padding:18px 20px;border-left:3px solid #1f5f52;background:#f4f6f2;border-radius:0 12px 12px 0;font-size:17px;line-height:1.5}
 .v9-ask small{display:block;font-size:12px;color:#5b6066;margin-bottom:4px}
 @media (max-width:700px){.v9-who{grid-template-columns:minmax(0,1fr)}.v9-hs .hq{font-size:17px}.v9-rel td:first-child{width:34%}}
+
+.v9-plan{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.v9-plan li{border:1px solid #e3e5e2;border-radius:14px;padding:16px 16px 14px;background:#fff}
+.v9-plan .pk{font-size:13px;font-weight:600;color:#1f5f52;margin-bottom:6px}
+.v9-plan p{margin:0;font-size:15px!important;line-height:1.45!important}
+.v9-aeiou{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.v9-aeiou li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #e3e5e2;font-size:15px;line-height:1.45}
+.v9-aeiou b{font-weight:600}
+.v9-note{margin-top:14px;font-size:14px!important;color:#3d4247}
+.v9-proto{margin-top:32px;padding:18px 20px;border:1px dashed #c9cdc6;border-radius:14px}
+.v9-proto .k{font-size:13px;color:#7a5410;font-weight:600}
+.v9-proto p{margin:6px 0 0;font-size:16px!important;line-height:1.5!important}
+@media (max-width:900px){.v9-plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.v9-plan{grid-template-columns:minmax(0,1fr)}.v9-aeiou li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head><body>
 <title>EDEN · 誰是 EDEN 的第一個使用者？ · Ying Chung</title>
@@ -2996,8 +3010,16 @@ set(0);step();})();</script>
     </section>
 
     <section class="sec" data-xsec="Next">
-    <h2>下一步：和所有規劃綠地的人談。</h2>
-    <p>我現在還說不出誰是 EDEN 的第一個使用者，再怎麼用力猜也不會有答案。要讓真人用過原型才知道。基地配置裡的綠地會經過好幾雙手，所以我不會只找開發商測試。</p>
+    <h2>下一步：我會怎麼用前 90 天。</h2>
+    <p>我現在還說不出誰是 EDEN 的第一個使用者，再怎麼用力猜也不會有答案。所以這個計畫從聆聽開始，而不是從做東西開始。時間只是粗估。</p>
+    <ol class="v9-plan">
+      <li><div class="pk">第 1–4 週 · 觀察與聆聽</div><p>和所有在基地上規劃綠地的人做簡短對話、一起走一遍他們的基地配置圖，用 AEIOU 框架記錄：活動、環境、互動、物件、使用者。</p></li>
+      <li><div class="pk">第 4–5 週 · 決定要深談誰</div><p>整理出最重要的 1–3 個發現，由它們決定誰值得深度訪談，而不是由我的猜測決定。</p></li>
+      <li><div class="pk">第 5–8 週 · 深度訪談，然後定義問題</div><p>訪談這些人，整理他們說的話，把設計問題寫成一個 How Might We。</p></li>
+      <li><div class="pk">第 9–12 週 · 做原型，然後測試</div><p>用這個問題和學到的東西做原型，再拿回去給同一群人測試。</p></li>
+    </ol>
+    <details class="v8-more"><summary><b>更多細節：</b>我猜要先談的人，和 AEIOU 對話指南草稿</summary><h3 style="margin-top:8px">還沒訪談前，我猜需要談的人</h3>
+    <p>基地配置裡的綠地會經過好幾雙手。以下都是猜測，第 2 步會取代它們。</p>
     <ul class="v9-who">
       <li><b>開發商的專案負責人</b><span>種植的哪些地方要他辯護，向誰辯護。</span></li>
       <li><b>景觀建築師</b><span>植栽計畫怎麼畫出來、怎麼估價、怎麼被刪。</span></li>
@@ -3006,8 +3028,18 @@ set(0);step();})();</script>
       <li><b>物業或設施管理者</b><span>交屋之後維護要花多少，誰付錢。</span></li>
       <li><b>業主的永續負責人</b><span>哪些數字可以放進報告。</span></li>
     </ul>
-    <div class="v9-ask"><small>我會問每個人的問題</small>跟我說說你最近一次在基地配置裡規劃綠地的經驗。誰先提起的、誰決定的、來回傳了什麼、卡在哪裡？</div>
-    <div class="v8-ans"><div class="k">我想知道的</div><p>這是給一個人用的工具，還是給一個團隊、每個人各自加上自己那一塊的工具。</p><div class="k2">我希望的</div><p class="p2">有機會和 EDEN 一起認識潛在使用者。</p></div>
+    <h3 style="margin-top:32px">AEIOU 對話指南草稿</h3><p><b>草稿。</b>之後會換成我實際使用的訪談指南。約 30 分鐘，最好把他們最近一份基地配置圖打開放在中間。</p>
+    <div class="v9-ask"><small>開場</small>帶我走一遍你最近一次要規劃綠地的基地配置。從案子落到你桌上那天開始說。</div>
+    <ul class="v9-aeiou">
+      <li><b>A · 活動</b><span>你一步一步做了什麼？哪一步最花時間，哪一步重做過？</span></li>
+      <li><b>E · 環境</b><span>這些工作在哪裡發生：用什麼軟體、哪些會議、哪些現場勘查？你螢幕上開著什麼？</span></li>
+      <li><b>I · 互動</b><span>你交給了誰、誰又交回給你？卡在哪裡等，最後誰說了算？</span></li>
+      <li><b>O · 物件</b><span>你靠哪些檔案、圖面、試算表或法規檢核？給我看一份你自己做的。</span></li>
+      <li><b>U · 使用者</b><span>這份配置的綠地還經過誰的手？他們各自最在意什麼？</span></li>
+    </ul>
+    <p class="v9-note">結尾：「如果能改變那個過程裡的一個時刻，你會改哪一個？」他們說話時我會留意：變通的做法、沒被要求就主動打開的檔案，以及重複出現的名字。</p></details>
+    <div class="v9-proto"><div class="k">關於這頁的原型</div><p>它是一個示範，只為一個猜測中的使用者（開發商）而做。照正確的順序，我不會這麼早做原型。頂多在第 1 步的對話裡拿出來，讓對方有東西可以反應。EDEN 最後推出的產品，會和它差很遠。</p></div>
+    <div class="v8-ans"><div class="k">我最想先知道的</div><p>這是給一個人用的工具，還是給一個團隊、每個人各自加上自己那一塊的工具。</p><div class="k2">我希望的</div><p class="p2">有機會和 EDEN 一起認識潛在使用者。</p></div>
     <details class="v8-more"><summary><b>更多細節：</b>我的收穫</summary><h3>我的收穫</h3><p>這個專案讓我有理由以專業者的身分訪問我爸爸和哥哥，他們兩個都是建築師。我問爸爸這種基地上好的植栽長什麼樣子，他的回答就像一個開發商：</p><div class="lg-dad"><span class="av" aria-hidden="true">📐</span><div><q class="zhq">這裡的植栽要有用，而且要好維護。停車格之間留一條 2 m 的樹帶，兩邊都有遮蔭，一個車位都不會少。</q><small>我爸爸，建築師 · 依通話內容轉述</small></div></div><p style="margin-top:18px">EDEN 看得很遠。這份工作很踏實，查的是真的資料、真的法規、真的限制，但有那份願景在背後，它也像一次推測設計。我做得很開心。</p></details>
     </section>
 
