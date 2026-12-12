@@ -1759,7 +1759,7 @@ const P={
      {vid:"img/dt2-drift.mp4",poster:"img/dt2-drift.jpg",alt:"Claude flags a plan step that breaks an earlier decision",size:"m",tag:"Drift"},
      {vid:"img/dt2-overview.mp4",poster:"img/dt2-overview.jpg",alt:"Claude checks its plans",size:"m",tag:"Check"},
      {chip:"<i>Approve</i> · Ignore · Dismiss"}]},
- ot:{n:"05",name:"Object Timer",kind:"Objects · 2022",
+ ot:{n:"05",name:"Object Timer",kind:"Objects · 2022",ext:"https://yingchung0321.myportfolio.com/talking-flower-pot",
    line:"Two objects that keep time the way it feels. A flower pot prints what the plant would say. A lamp rises and sets with your book.",
    media:[{vid:"img/ot-fp.mp4",poster:"img/ot-fp.jpg",alt:"Talking Flower Pot reel: watering, the printer printing a note, the exhibition"},
      {vid:"img/ot-rl.mp4",poster:"img/ot-rl.jpg",alt:"Reading Light Horizon reel: the light arc glowing and sweeping across a book"},
@@ -2786,6 +2786,8 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function mediaHTML(src,poster,alt){return /\.mp4$|^data:video/.test(src)?`<video src="${src}" ${poster?`poster="${poster}"`:''} muted loop playsinline ${RMQ?'':'autoplay'} aria-label="${esc(alt||'')}"></video>`:`<img src="${src}" alt="${esc(alt||'')}" loading="lazy">`}
 const ROUTE={about:'me',mimo:'mimo',steeped:'steeped',trail:'claude'};
 function openCS(k){
+  // a project that lives on another page (Object Timer → its case study) opens there, in a new tab
+  if(P[k]&&P[k].ext){const a=document.createElement('a');a.href=P[k].ext;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
   const p=P[k];if(!p||p.wip)return;const c=CS[k];csFrom=document.activeElement;
   pinned=null;close();
   // projects with a write-up open your original case-study page, exactly as designed
