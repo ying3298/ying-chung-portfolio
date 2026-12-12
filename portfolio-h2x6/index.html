@@ -3245,7 +3245,7 @@ function playOne(s){
   master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(.55,ac.currentTime);
   audioEl.crossOrigin='anonymous';audioEl.loop=Q&&Q.list.length<2;
   audioEl.src='/api/preview?u='+encodeURIComponent(s.preview);
-  window.songTitle=s.title;
+  window.songTitle=s.title;window.songObj=s;
   const who=s.isPick?'':(s.froms&&s.froms.length?' \u00b7 left by someone in '+s.froms[s.froms.length-1]:'');
   if(Q)Q.loading=true;
   audioEl.play().then(()=>{if(Q){Q.loading=false;Q.fails=0}mode='file';setPlaying(true,(s.isPick?'Ying\u2019s pick \u00b7 ':'')+s.title+(s.artist?' \u00b7 '+s.artist:'')+who);ripple(s,1.4)}).catch(()=>{if(Q){Q.loading=false;Q.fails++}nextInQueue()});
@@ -3307,17 +3307,20 @@ MM.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)retu
   syncM();if(m==='pick'||m==='silence')setTimeout(()=>foldSoon(1500),60)});
 addEventListener('pointerdown',()=>menuOpen(false));
 const rgb=c=>'rgb('+c.map(v=>Math.round(v*255)).join(',')+')';
+/* album cover for the small circle: stored songs carry iTunes/Spotify art; a song without it is looked up once by title + artist */
+const COVER={};const coverOf=s=>{if(!s||!s.title)return'';if(s.art)return s.art;const k=key(s);if(k in COVER)return COVER[k];COVER[k]='';
+  if(!PREVIEW)fetch('/api/search?q='+encodeURIComponent(s.title+' '+(s.artist||''))).then(r=>r.json()).then(j=>{const R=(j.results||[]).filter(x=>x.art),t=s.title.toLowerCase(),h=R.find(x=>x.title.toLowerCase()===t&&(!s.artist||(x.artist||'').toLowerCase()===s.artist.toLowerCase()))||R.find(x=>x.title.toLowerCase()===t);if(h){COVER[k]=h.art;s.art=h.art}}).catch(()=>{});return''};
 function syncM(){
   const micOn=playing&&mode==='mic',other=playing&&mode!=='mic',pickOn=other&&!silent&&!Q&&mode==='file';
   const cur=Q&&Q.list[Q.i];
-  let t1='Fotografia #1',t2='Ying’s pick',art='var(--ink)';
-  if(micOn){t1=glowing?'Add this song?':'Your song';t2=glowing?'Tap to add it':'Listening';art='#8B81C3'}
-  else if(glowing){t1='Add that song?';t2='Tap to add it';art='#8B81C3'}
-  else if(other&&silent){t1='Silence';t2='The page moves on its own';art='transparent'}
-  else if(cur){t1=cur.title;t2=cur.froms&&cur.froms.length?'From '+cur.froms[cur.froms.length-1]:'From a visitor';try{art=rgb(colOf(cur))}catch(_){}}
-  else if(other){const own=window.songTitle&&!(PICK.song&&window.songTitle===PICK.song.title);if(own){t1=window.songTitle;t2='Playing'}}
+  let t1='Fotografia #1',t2='Ying’s pick',art='var(--ink)';let cov=PICK.song?coverOf(PICK.song):'';
+  if(micOn){t1=glowing?'Add this song?':'Your song';t2=glowing?'Tap to add it':'Listening';art='#8B81C3';cov=''}
+  else if(glowing){t1='Add that song?';t2='Tap to add it';art='#8B81C3';cov=''}
+  else if(other&&silent){t1='Silence';t2='The page moves on its own';art='transparent';cov=''}
+  else if(cur){t1=cur.title;t2=cur.froms&&cur.froms.length?'From '+cur.froms[cur.froms.length-1]:'From a visitor';try{art=rgb(colOf(cur))}catch(_){}cov=coverOf(cur)}
+  else if(other){const own=window.songTitle&&!(PICK.song&&window.songTitle===PICK.song.title);if(own){t1=window.songTitle;t2='Playing';const so=window.songObj;cov=so&&so.title===window.songTitle?coverOf(so):''}}
   const tx=MN.querySelector('.tx');if(tx.firstChild.textContent!==t1)tx.firstChild.textContent=t1;if(tx.lastChild.textContent!==t2)tx.lastChild.textContent=t2;
-  const ar=MN.querySelector('.art');ar.style.background=art;ar.style.boxShadow=art==='transparent'?'inset 0 0 0 1px var(--soft)':'none';
+  const ar=MN.querySelector('.art'),sig=art+'|'+cov;if(ar.dataset.sig!==sig){ar.dataset.sig=sig;ar.style.background=cov?art+' url("'+cov.replace(/"/g,'%22')+'") center/cover no-repeat':art;ar.style.boxShadow=cov?'0 0 0 1px rgba(21,24,28,.12)':art==='transparent'?'inset 0 0 0 1px var(--soft)':'none'}
   const pp=MN.querySelector('[data-m=play]'),on=other;if(pp.dataset.on!==String(on)){pp.dataset.on=on;pp.innerHTML=on?IC.pause:IC.play;pp.setAttribute('aria-label',on?(silent?'Stop':'Pause'):'Play')}
   MN.querySelector('.cap').classList.toggle('glow',glowing);MN.querySelector('[data-m=leave]').classList.toggle('glow',glowing);
   const mic=MN.querySelector('[data-m=mic]');mic.setAttribute('aria-pressed',micOn);mic.setAttribute('aria-label',micOn?'Stop listening':'Your song, uses your mic');mic.querySelector('.lb').textContent=micOn?'On':'Yours';
