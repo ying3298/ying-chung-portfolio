@@ -3343,7 +3343,7 @@ const HOME_IDS=['home','projects','about','capabilities','flow','contact'];
 function route(){
   let h=(location.hash||'#claude').slice(1);
   const toCase = h==='mimo';
-  const XV={steeped:'Steeped',miscast:'MisCast',me:'About',claude:'Decision Trail'};
+  const XV={steeped:'Steeped',miscast:'MisCast',me:'About',claude:'EDEN · Who is EDEN’s first user?'};
   let anchor=null;
   if(!XV[h]&&!toCase&&!HOME_IDS.includes(h)){ try{ if(document.querySelector('#view-claude #'+CSS.escape(h))){ anchor=h; h='claude'; } }catch(e){} }
   document.querySelectorAll('.xview').forEach(v=>{v.hidden = v.id!=='view-'+h;});
