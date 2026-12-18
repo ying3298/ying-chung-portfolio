@@ -2326,6 +2326,8 @@ function stopAll(){if(demoTimer){clearInterval(demoTimer);demoTimer=null}if(echo
 let micStream=null,micSrc=null,micGain=null;
 // phones: tiny mics pointed away from the room, so listen much harder
 const MIC_PHONE=matchMedia('(pointer:coarse)').matches;const MIC_GAIN=MIC_PHONE?7:2.2;
+// a quiet room is never louder than this: a song that was already playing when the mic opened (or plays steadily for minutes) must not be learned as the room's noise, or the page stops moving
+const MIC_CAP=MIC_PHONE?.008:.012;
 function stopMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}if(micSrc){try{micSrc.disconnect()}catch(e){}micSrc=null}}
 async function startMic(){
   audioRoute('mic');ensureCtx();stopAll();ac.resume();
@@ -2612,8 +2614,8 @@ function listen(now){
   let rms=0;if(analyser.getFloatTimeDomainData){if(!ftb)ftb=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(ftb);for(let i=0;i<ftb.length;i++)rms+=ftb[i]*ftb[i];rms=Math.sqrt(rms/ftb.length)}else{for(let i=0;i<tbuf.length;i++){const v=(tbuf[i]-128)/128;rms+=v*v}rms=Math.sqrt(rms/tbuf.length)}
   if(mode==='mic'){   // the mic only moves the page when it actually hears something: a quiet room stays still
     // quiet-room level: starts low, follows the room down fast and up only very slowly (so a song already playing still counts as sound)
-    if(!micT0){micT0=now;micCal=[]}if(now-micT0<1300){micCal.push(rms);const a=micCal.slice().sort((x,y)=>x-y);micFloor=Math.max(.0008,a[Math.floor(a.length*.5)]);setMicWait(true);return}
-    if(rms<micFloor)micFloor=Math.max(.0008,micFloor*.9+rms*.1);else micFloor+=(rms-micFloor)*.0004;
+    if(!micT0){micT0=now;micCal=[]}if(now-micT0<1300){micCal.push(rms);const a=micCal.slice().sort((x,y)=>x-y);micFloor=Math.min(MIC_CAP,Math.max(.0008,a[Math.floor(a.length*.5)]));setMicWait(true);return}
+    if(rms<micFloor)micFloor=Math.max(.0008,micFloor*.9+rms*.1);else micFloor=Math.min(MIC_CAP,micFloor+(rms-micFloor)*.0004);
     const heard=rms>(MIC_PHONE?Math.max(.0022,micFloor*1.5):Math.max(.006,micFloor*2.2));
     if(heard){micHeardT=now}
     const quiet=now-micHeardT>(MIC_PHONE?1400:450);setMicWait(quiet);
