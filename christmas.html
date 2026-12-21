@@ -1539,7 +1539,7 @@ body.cue-bubble:not(.mic-note,.mic-wait) #bar #navcue{box-shadow:none;background
       <span class="quip">merry.</span>
       <span class="folio mono"><span>Ying Chung</span><span class="page">01 / 06</span></span>
     </button>
-    <button type="button" class="still" hidden><img alt=""><span></span></button>
+    <button type="button" class="still" hidden><b></b><img alt=""><span></span></button>
     <figcaption class="mono">Christmas edition <i>✳</i> 2026</figcaption>
   </figure>
 
@@ -1548,8 +1548,8 @@ body.cue-bubble:not(.mic-note,.mic-wait) #bar #navcue{box-shadow:none;background
     <p><span class="sg sec" data-seg="s1a">Selected work</span><br><span class="ph" role="button" tabindex="0" data-k="mimo">MiMo<sup>01</sup></span><span class="sg" data-seg="s1b"> · sharing across time zones</span><br>
        <span class="sg" data-seg="s2a"></span><span class="ph" role="button" tabindex="0" data-k="steeped">Steeped<sup>02</sup></span><span class="sg" data-seg="s2b"> · self-care for new moms</span><br>
        <span class="sg" data-seg="s3a"></span><span class="ph" role="button" tabindex="0" data-k="trail">Decision Trail<sup>03</sup></span><span class="sg" data-seg="s3b"> · conversation design for Claude</span></p>
-    <p class="pg"><span class="sg pgl" data-seg="s4a">Below are pieces from play, before the scientist steps in.</span><br>
-       <span class="ph" role="button" tabindex="0" data-k="miscast">MisCast<sup>04</sup></span> · <span class="ph" role="button" tabindex="0" data-k="ot">Object Timer<sup>05</sup></span> · <span class="ph" role="button" tabindex="0" data-k="fifty">Fifty Something<sup>06</sup></span> · <span class="ph" role="button" tabindex="0" data-k="ltd">Let Time Dream<sup>07</sup></span></p>
+    <p class="pg"><span class="sg pgl" data-seg="s4a">Pieces from play, before the scientist steps in.</span><br>
+       <span class="pair"><span class="ph" role="button" tabindex="0" data-k="miscast">MisCast<sup>04</sup></span> · <span class="ph" role="button" tabindex="0" data-k="ot">Object Timer<sup>05</sup></span></span><span class="between"> · </span><span class="pair"><span class="ph" role="button" tabindex="0" data-k="fifty">Fifty Something<sup>06</sup></span> · <span class="ph" role="button" tabindex="0" data-k="ltd">Let Time Dream<sup>07</sup></span></span></p>
     <p hidden><span class="sg" data-seg="s7"></span></p>
     <p class="closing" hidden></p>
   </div>
@@ -2629,7 +2629,7 @@ function startPop(){const el=document.getElementById('popin');el.dataset.st=CONF
       requestAnimationFrame(loop)};
     requestAnimationFrame(loop)}}
 // later nudges: if they're still on my loop, point at the mic twice, quietly
-function scheduleNudges(){[28000,110000].forEach(t=>setTimeout(()=>{if(mode==='mic'||document.body.classList.contains('cs-open'))return;if(document.body.classList.contains('open'))return;showCoach();setTimeout(hideCoach,7000)},t))}
+function scheduleNudges(){/* No microphone reminders during the Christmas performance. */}
 function introDone(){intro.classList.add('gone');try{sessionStorage.setItem('ying-intro','1')}catch(e){}}
 if(CONFIG.intro===false)intro.classList.add('gone');
 function setIntro(v,show){intro.dataset.iv=v;try{localStorage.setItem('ying-intro-v',v)}catch(e){}document.querySelectorAll('#intropick [data-iv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.iv===v));if(show)intro.classList.remove('gone')}
@@ -2994,7 +2994,7 @@ burst.addEventListener('mouseout',e=>{const n=e.target.closest('.node');if(n&&!(
   const marks=[
     [0,tokens[0],'bells'],[2,'create','star'],[4,'child','sled'],[6,'scientist.','snow'],
     [8,'mimo','letter'],[12,'steeped','tea'],[16,'trail','lights'],
-    [20,'Below','tree'],[22,'play,','gift'],[24,'miscast','masks'],
+    [20,'Pieces','tree'],[22,'play,','gift'],[24,'miscast','masks'],
     [26,'ot','clock'],[28,'fifty','flower'],[30,'ltd','moon']
   ].map(([time,id,icon])=>{
     const link=st.querySelector('.ph[data-k="'+id+'"]');
@@ -3030,13 +3030,15 @@ burst.addEventListener('mouseout',e=>{const n=e.target.closest('.node');if(n&&!(
     face.setAttribute('aria-label',m?'Stop the music':'Play Jingle Bells');
     if(m?.key){
       const item=P[m.key];
+      still.dataset.k=m.key;
+      still.querySelector("b").textContent={mimo:"Your 2 PM. Her 2 PM.",steeped:"A moment for Mom.",trail:"You did. Right here.",miscast:"Cue the agents.",ot:"Ask the plant.",fifty:"One at a time.",ltd:"Let the clock sleep."}[m.key];
       const image=still.querySelector('img');
       image.src=item.img; image.alt=item.alt;
       still.querySelector('span').textContent=item.name+' ↗';
       still.setAttribute('aria-label','See '+item.name);
     }
     still.hidden=true;
-    if(!RM)caption.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:210});
+    if(!RM)caption.animate([{opacity:.75,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:210});
   }
   face.addEventListener('click',e=>{
     e.stopPropagation();
@@ -3512,6 +3514,37 @@ body.open #carol, body.cs-open #carol{pointer-events:none}
 body.open #carol{opacity:.15}
 #carol .still:not([hidden])+.mono{color:var(--red)}
 @media(max-width:720px){body.reading.open #burst{opacity:1!important;pointer-events:auto!important}}
+/* The project is the reply on the reverse of the holiday card. */
+#carol .still{background:var(--stock,#f6e3d4);color:var(--print,#421b13)}
+#carol .still img{position:absolute;top:50%;transform:translateY(-50%);width:100%;height:58%;object-fit:contain}
+#carol .still b{position:absolute;top:10.5%;transform:translateY(-50%);left:4%;width:92%;font:650 7.3cqw/1.05 Inter,Arial,sans-serif;letter-spacing:-.045em}
+#carol .still span{bottom:10.5%;transform:translate(-50%,50%);background:none;color:inherit;padding:0;font:500 4.4cqw/1.2 Inter,Arial,sans-serif;letter-spacing:-.025em;text-decoration:underline;text-underline-offset:.22em}
+#carol .still[data-k=mimo]{--stock:#85222e;--print:#fff1d7}
+#carol .still[data-k=steeped]{--stock:#c9ddea;--print:#60211c}
+#carol .still[data-k=trail]{--stock:#ffe49c;--print:#762820}
+#carol .still[data-k=miscast]{--stock:#f0b3b1;--print:#571b17}
+#carol .still[data-k=ot]{--stock:#204c8a;--print:#fff1d7}
+#carol .still[data-k=fifty]{--stock:#fce598;--print:#242516}
+#carol .still[data-k=ltd]{--stock:#173934;--print:#ffe6da}
+#carol .still:is([data-k=fifty],[data-k=ltd]) img{height:78%}
+#carol .still:is([data-k=fifty],[data-k=ltd]) b{font-size:5cqw;top:5.5%}
+#carol .still:is([data-k=fifty],[data-k=ltd]) span{bottom:5.5%}
+#carol[data-scene="1"] .quip{top:62%;font-size:20cqw}
+#carol .frame:focus-visible,#carol .still:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+body #statement p.pg .pgl{text-wrap:balance}
+@media(max-width:720px){
+ body[data-type=plain] #statement .pg{max-width:100%;text-wrap:balance}
+ body[data-type=plain] #statement .pg .pgl{max-width:90%;line-height:1.42;margin-bottom:.55em}
+ body[data-type=plain] #statement .pg .pgl+.wrap{display:none}
+ body[data-type=plain] #statement .pg .ph{line-height:1.55}
+ body[data-type=plain] #statement .pg .pair{white-space:nowrap;display:inline-block}
+ body[data-type=plain] #statement .pg .between{display:block;overflow:hidden;height:0}
+}
+@media(min-width:721px) and (max-height:750px){
+ body[data-type=plain] main{padding-top:55px;padding-bottom:142px}
+ #carol{width:min(32vw,44svh)}
+ body[data-type=plain] #statement p:first-child{font-size:clamp(23px,2.15vw,32px)}
+}
 </style>
 <script>if(location.hash==='#phone'&&window===window.top) addEventListener('load',openPhone)</script>
 </body>
