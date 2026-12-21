@@ -86,6 +86,7 @@ footer{padding:14px 0;color:var(--low);font-size:12px}
 @media(max-width:1100px){main{padding-inline:20px}#cast{gap:6px}#cast a{gap:8px}#cast .portrait{width:42px}#layout{gap:16px;grid-template-columns:minmax(0,1fr) 286px}aside{padding-left:15px}#beats button{padding:7px 3px;text-align:center;font-size:12px}.hint{font-size:10px}}
 @media(max-width:880px){#layout{display:block;padding:12px 0}aside{padding:16px 0 0;border:0;border-top:1px solid var(--line);margin-top:14px}#stage{height:clamp(330px,49svh,510px)}#cast .portrait{width:39px}#cast a{flex-direction:column;gap:2px}#cast b{font-size:12px}#cast small,.brand+.sep,header .kicker,#help{display:none}#cast{padding:10px 0}.brand{font-size:17px}.mark{font-size:26px}.row,.left,.right,.tools{gap:9px}header{height:57px}.bar{padding:10px 0 2px}#tabs{margin:10px 0}#fields .slider{grid-template-columns:125px 1fr 60px;min-height:42px}}
 @media(max-width:580px){main{padding-inline:12px}#copy{padding:8px 10px}#cast a{padding:4px 2px}#cast b{font-size:10px}#cast .portrait{width:36px}.brand{font-size:15px}#cast{gap:3px}.topline,.lowline{left:10px;right:10px}.topline{top:10px}.lowline{bottom:7px}.topline .segment button{padding:6px 7px;font-size:11px}#stageTitle .kicker{font-size:9px}#stage{height:min(390px,43svh);min-height:280px}#beats button{font-size:10px;padding:7px 0}#beats button small{font-size:9px}.tools,.bar .left{gap:6px}#loop{font-size:11px;gap:3px}.time{font-size:10px}#rate{font-size:11px;padding:4px 0}#play{width:33px;height:33px}.lowline .hint,#undo span,#redo span,.optional{display:none}#photo{padding:3px}#photo b{font-size:8px}#beats{gap:2px}footer{align-items:start!important}#state{max-width:60%}}
+#photo{display:flex;flex-direction:column;gap:6px;padding:5px;justify-content:flex-start}#photo img{min-height:0;flex:1;object-fit:cover;aspect-ratio:auto}#photo b{font-size:clamp(8px,1.2cqw,11px)}#stage:has([data-cam="mini"][aria-pressed=true]) #photo b{display:none}#stage:has([data-cam="mini"][aria-pressed=true]) #photo{padding:2px}#stage:has([data-cam="mini"][aria-pressed=true]) .hint{display:none}#stage:has([data-cam="close"][aria-pressed=true]) #stageTitle{opacity:.72}#note{margin-top:8px}#stage:has([data-cam="mini"][aria-pressed=true]) #clipLabel{font-size:9px}@media(max-width:540px){.topline{top:7px}.lowline{bottom:4px}#stageTitle .kicker{font-size:8px}#stageTitle h1{font-size:20px}}
 </style></head>
 <body><main>
 <header><div class="left"><span class="mark" aria-hidden="true">✳</span><strong class="brand">Christmas cast</strong><span class="sep">/</span><span class="kicker">Motion studies</span></div>
@@ -309,11 +310,11 @@ function softRenderer(canvas){
   }
 }
 const cast=[
- ['reindeer','Reindeer','MiMo','mimo.jpg','Airmail','Checks the address twice, then offers the letter.','#cf4633'],
- ['snowman','Snowman','Steeped','st-hero.jpg','Tea break','Blows on the tea and takes a very careful sip.','#31749e'],
+ ['reindeer','Reindeer','MiMo','mimo-arrive.jpg','Airmail','Checks the address twice, then offers the letter.','#cf4633'],
+ ['snowman','Snowman','Steeped','st-checkin.jpg','Tea break','Blows on the tea and takes a very careful sip.','#31749e'],
  ['santa','Santa','Decision Trail','dt2-cover.jpg','Tangled','Tries to shake a strand of lights off his sleeve.','#aa3022'],
- ['elf','Elf','MisCast','miscast.jpg','Double take','Looks away, then snaps back for a second look.','#c03a40'],
- ['tree','Tree','Object Timer','ot-fp.jpg','Too wide','Squeezes in sideways. The star settles last.','#277754'],
+ ['elf','Elf','MisCast','miscast-2.jpg','Double take','Looks away, then snaps back for a second look.','#c03a40'],
+ ['tree','Tree','Object Timer','ot-fp-show.jpg','Too wide','Squeezes in sideways. The star settles last.','#277754'],
  ['bear','Polar bear','Let Time Dream','ltd-calendar.jpg','Lights out','Fights sleep, nods off, then wakes with a start.','#aa4936']
 ];
 const ink=0x221816,cream=0xfff1dc,snow=0xfffaf0,red=0xd32b21,scarlet=0xf03820,hat=0x224c93,gold=0xf8b329,coffee=0x754329,pine=0x285734,pink=0xf09482;
@@ -337,7 +338,7 @@ function defaults(id){
    lines:['Waits behind the picture, then peeks out.','Crouches and springs toward the ledge.','Takes the weight through the knees.','Sits down and lets both feet swing.','Turns to the next guest and waves.',cast[id][5],'Waves once more and jumps back into the picture.']};
 }
 function phase(d,t){
-  let i=0;while(i<d.length-1&&t>=d[i]){t-=d[i];i++}
+  let i=0;while(i<d.length-1&&t+1e-9>=d[i]){t-=d[i];i++}
   return [i,clamp(t/d[i])];
 }
 const bump=(x,a,b,c)=>ease(a,b,x)*(1-ease(b,c,x));
@@ -361,28 +362,33 @@ function motion(id,c,t,solo='all'){
   const sway=id===4?sin(dance*tau*1.65)*trick:0;
   const lift=id===1?trick:0;
   const breathe=sin(t*2.68+id*.89)*c.breath;
-  const x=dir*mix(-2.94+1.34*peek*(1-ease(6.83,7,q)), .37*c.reach, f*(1-back));
+  // Eyes lead the shoulders out. Uncoil before the centre of mass takes off.
+  const emerge=peek*(1-ease(6.81,7,q));
+  const baseX=-3.09+emerge*(1.07+.34*ease(.63,1.23,q)+.14*(1-ease(6.57,6.84,q))*back);
+  const drift=v=>v*(.68+.32*sm(v))+.32*v*(1-v)*sm(v);
+  const x=dir*mix(baseX,.37*c.reach,drift(f)*(1-drift(back)));
   const y=.71+ .44*(1-f+back)+1.13*c.lift*fly-.55*sit-.17*load*c.anticipate-.32*spring+.021*breathe;
   let close=0;
   for(const b of [.57,1.15,2.09,3.6,4.9,5.29,5.8,6.42]){
     const w=.051*c.blink;
     if(w>0)close=max(close,bump(q,b-w,b,b+w*1.6));
   }
-  return {i,u,q,t,dir,peek,sit:sit*body,air:fly*body,land:spring*body,
-    x:body?x:.12*dir,y:body?y:.48,
-    cut:body&&(q<1.56||q>6.53),maskX:-1.87*dir,
+  return {i,u,q,t,dir,peek,sit:sit*max(body,feet),flight:fly,air:fly*body,land:spring*body,
+    x:body?x:.12*dir,y:body?y:.46,
+    cut:body&&(q<1.69||q>6.44),maskX:-1.87*dir,
     vanish:ease(6.84,6.997,q),load:load*body,
     stretch:(fly*.065-load*.12*c.anticipate-spring*.23+.012*breathe)*body,
-    lean:body*dir*(-.26*peek*(1-f)+.12*leave-.17*air+.025*breathe-.11*hello+.22*sway+.13*tired),
+    lean:body*dir*(-.31*emerge*(1-f)-.14*emerge*back+.12*leave-.17*air+.025*breathe-.092*hello+.22*sway+.13*tired),
     yaw:head*dir*(.24*peek*(1-f)+.38*glance+.16*hello+.6*double+.42*sway-.24*leave)*c.tilt,
     nod:head*(.075*glance+.16*load-.25*fly+.24*spring+.035*breathe+.57*tired-.23*surprise*(id===5)+.12*lift+.17*(id===0?trick:0))*c.tilt,
     roll:head*dir*(.09*glance-.18*hello-.09*fly+.13*spring+.09*double+.23*tired+.04*breathe)*c.tilt,
     blink:face*clamp(max(close,tired,.6*lift)),gaze:face*dir*clamp((glance+.3+double)*c.look,-1,1),
     leg:feet*c.kick*(.43*sin((q-3.27)*8)*sit* Math.exp(-.45*max(0,q-3.25))+.14*sin(t*4)*sit+.55*fly),
     wave:hands*(hello+bye)*c.wave,
-    wag:sin((q-4.17)*tau*2.85*c.speed)*hands,
-    gesture:trick*hands,detail:trick*prop,shake:id===2?sin(dance*tau*4)*trick:0,
-    follow:prop*dir*c.drag*(.13*breathe+.54*(air-leave)+.49*spring-.38*sway+.35*tired+.18*hello*sin(t*5)),
+    wag:sin((q-4.17)*tau*2.85*c.speed+.17*sin(q*5))*hands,
+    wrist:sin((q-4.17)*tau*2.85*c.speed-.82+.17*sin(q*5))*hands,
+    gesture:trick*hands,detail:trick*prop,shake:id===2?sin(dance*tau*4)*trick*max(hands,prop):0,
+    follow:prop*dir*c.drag*(.13*breathe+.19*trick*sin(8*dance)+.54*(air-leave)+.49*spring-.38*sway+.35*tired+.18*hello*sin(t*5)),
     hands,feet,head,body,prop,tired,breathe,bye};
 }
 function eyes(m,id,p,r,h,d){
@@ -409,7 +415,7 @@ function eyes(m,id,p,r,h,d){
 }
 function cap(m,id,p){
   const color=id===5?0xe03526:id===3?0x237049:red;
-  const h=joint(m,0,id===5?.515:.397,0,-.115+p.follow*.045);
+  const h=joint(m,0,id===5?.515:.397,0,-.115+p.follow*.08);
   wool(h,0,.135,0,.54,.33,.49,color,.024,.4);
   wool(h,0,0,0,.628,.105,.577,cream,.038,0,.3);
   const tip=joint(h,.27,.29,0,.32*p.follow);
@@ -489,7 +495,7 @@ function parcel(hand,p){
   for(const s of sides){rod(m,[s*.017,-.058,.053],[s*.057,.02,.052],.044,red,.004,-.38)}
 }
 function cup(hand,p){
-  const m=joint(hand,0,.081,.113,p.detail*.23);
+  const m=joint(hand,0,.081,.113,p.detail*.30);
   wool(m,0,.046,0,.196,.159,.164,0xc7281d,.008,-.07,.34,.125);
   wool(m,0,.194,0,.198,.035,.163,cream,.004);
   wool(m,0,.203,0,.171,.03,.14,0x612b18,0);
@@ -497,18 +503,18 @@ function cup(hand,p){
   for(let j=1;j<=8;j++){let b=[-.157-.129*sin(j*PI/8),.047+.097*cos(j*PI/8),.008];rod(m,a,b,.026,0xcc271f,.008);a=b}
   for(let i=0;i<3;i++)wool(joint(m,0,.04,.167,i*PI/3),0,0,0,.012,.076,.012,cream,.002);
   for(let i=0;i<2;i++)for(let j=0;j<7;j++){
-    let t=(j/7+p.t*.61+i*.33)%1;
+    let t=(j/7+p.t*.61*p.prop+i*.33)%1;
     wool(m,(i-.5)*.12+.036*sin(t*7+i),.237+t*.24,-.013,.014*(1-t),.035,.009,snow,.006);
   }
 }
 function stringLights(m,p){
   let last=null;
   for(let i=0;i<=26;i++){
-    let x=(i/26-.5)*1.129,y=.12+.11*sin(i*.426-.8+p.follow)-x*.31+.03*p.shake;
+    let x=(i/26-.5)*1.129,y=.12+.11*sin(i*.426-.8+p.follow)-x*.31+.03*p.shake*p.prop;
     let a=[x,y,.53-.75*x*x];
     if(last)rod(m,last,a,.016,0x1f3723,.003);
     if(i%4===1){
-      const b=joint(m,...a,.23*sin(i+p.t*2)+.46*p.shake);
+      const b=joint(m,...a,.23*sin(i+p.t*2*p.prop)+.46*p.shake*p.prop);
       wool(b,0,-.035,0,.038,.051,.033,0x213427,.002);
       wool(b,0,-.116,0,.063,.081,.056,[0xfb8921,0x3eb498,0xffbd17,0xfc5543,0xfb7924,0x449def,0xfecc46][(i-1)/4],-.3);
     }
@@ -518,7 +524,7 @@ function stringLights(m,p){
 function puppet(id,p,root=I){
   const c=coats[id],arms=id===1?0x6f4129:c;
   const hips=joint(root,p.x,p.y,0);
-  const torso=scale(joint(hips,0,0,0,p.lean,p.yaw*.31),1-.48*p.stretch,1+p.stretch,1-.4*p.stretch);
+  const torso=scale(joint(hips,0,0,0,p.lean,p.yaw*.31*p.body),1-.48*p.stretch,1+p.stretch,1-.4*p.stretch);
   const m=joint(torso,0,.41,0);
   const tree=id===4;
   const radius=tree?.66:id===2||id===1?.578:id===3?.407:.478;
@@ -556,26 +562,28 @@ function puppet(id,p,root=I){
   faceModel(joint(h,0,.07,.024),id,p);
   for(const s of sides){
     const lead=s===((id===0||id===1)?1:p.dir),grip=s===-1&&(id===0||id===1);
-    const swing=p.leg*s, sit=p.sit*p.feet;
+    const sit=p.sit*p.feet;
+    const swing=p.leg*s+.29*sin(6.2*p.t+s*.7)*sit*p.feet;
+    const pendulum=.36*swing;
     const hip=joint(hips,s*.221,0,0,s*.07*(1+sit),s*.15);
     const knee=[s*.052,-.292+.276*sit+p.load*.059,.132+.276*sit+.047*p.air];
-    const ankle=[s*(.073+p.air*.094),-.545+.314*sit+.144*p.load+.24*p.land+.072*abs(swing),.024+.559*sit+.43*swing];
+    const ankle=[s*(.073+p.air*.094),-.545+.214*sit+.144*p.load+.24*p.land+.14*swing*swing,.024+.51*sit+pendulum];
     const leg=id===0?0x874328:id===2?red:id===5?0xce2c22:id===3?0x16422f:id===1?cream:0x51432e;
     rod(hip,[0,0,0],knee,.138,leg,.018);
     rod(hip,knee,ankle,.111,leg,.022);
-    const boot=joint(hip,...ankle,s*.043,s*.123,-.22*sit-.43*swing);
+    const boot=joint(hip,...ankle,s*.043,s*.123,-.17*sit-.64*swing);
     const shoe=id===0?0x493126:id===1?red:id===5?cream:0x412925;
     wool(boot,0,.084,0,.137,.063,.128,id===0?coffee:cream,.019);
     wool(boot,0,-.031,.08,.149,.123,.219,shoe,.018,0,.28,.104);
     wool(boot,0,-.122,.084,.148,.035,.208,id===5?0xb36346:0x291f1a,.007,0,.37);
     // Elbow and wrist are separate. The wrist trails the forearm during a greeting.
-    const hi=p.wave*(lead?1:.12),a=p.gesture,up=p.air*p.hands;
+    const hi=p.wave*(lead?1:.12),a=p.gesture,up=p.flight*p.hands;
     const shoulder=[s*radius*.79,.247,.005];
-    let elbow=[s*(radius+.087+hi*.21+up*.169),-.074+.298*hi+.18*up,.218];
-    let wrist=[s*(radius+.082+.25*hi+.219*up+hi*.151*p.wag),-.304+.842*hi+.452*up,.335];
+    let elbow=[s*(radius+.087+hi*.21+up*.169),-.074+.298*hi+.18*up-.032*hi*p.wag,.218];
+    let wrist=[s*(radius+.082+.25*hi+.219*up+hi*.164*p.wag),-.304+.842*hi+.452*up-.051*hi*p.wag*p.wag,.335];
     if(grip){
       const sip=id===1?a:0;
-      wrist=[-.29+.172*a,-.107+.146*a+.432*sip+.133*up,.592+.18*a];
+      wrist=[-.29+.172*a,-.107+.146*a+.432*sip+.133*up,.592+.18*a+(id===0?.24*a:0)];
       elbow=[-.57,-.173+.271*a,.247];
     }else if(id===2&&lead){wrist[1]+=(.445*a+.137*p.shake*p.hands);wrist[0]+=s*p.shake*.12*p.hands}
     else if(id===5){wrist[0]-=s*.257*a;wrist[1]+=.532*a;wrist[2]+=.307*a}
@@ -584,7 +592,7 @@ function puppet(id,p,root=I){
     const rad=id===1?.043:tree?.121:.131;
     rod(m,shoulder,elbow,rad*1.16,arms,.022);
     rod(m,elbow,wrist,rad,arms,.017);
-    const palm=joint(m,...wrist,-s*.1+hi*p.wag*.46+p.follow*.22);
+    const palm=joint(m,...wrist,-s*.1+hi*p.wrist*.59+p.follow*.22);
     const glove=[0x45291c,0x8d271c,0x195234,0xe63c25,0x305832,0xffedd0][id];
     wool(palm,0,-.036+.085*hi,0,.138,.167,.141,glove,.023);
     wool(palm,-s*.122,-.007+.093*hi,.053,.065,.084,.072,glove,.019);
@@ -678,8 +686,8 @@ function render(){
   }
   const p=pose(id,c,time,solo);
   const close=cam==='close',small=cam==='mini';
-  const unit=small?68/3.14:min((h-70)/(close?3.63:4.74),w/(close?3.15:5.95));
-  const floor=small?h-33:h-max(46,unit*.79);
+  const unit=small?68/[3.16,2.56,2.91,2.96,3.01,2.98][id]:min((h-70)/(close?3.42:4.74),w/(close?3.15:6.85));
+  const floor=small?h-36:h-max(44,unit*.70);
   const nextTo=c.side;
   let ox=w*.5+.46*unit*nextTo;
   if(small)ox=w*.5+nextTo*.76*unit;
@@ -687,10 +695,12 @@ function render(){
   if(close){ox=w*.5-p.x*unit;cy=p.y+.93}
   const edge=ox+p.maskX*unit;
   const seated=floor+p.sit*.085*unit;
-  img.style.width=(small?94:unit*1.55)+'px';
+  const ph=unit*3.94;
+  img.style.height=ph+'px';
+  img.style.width=(small?unit*1.93:unit*1.96)+'px';
   img.style.left=nextTo>0?'auto':edge+'px'; img.style.right=nextTo>0?w-edge+'px':'auto';
-  img.style.top=(floor-unit*(small?2.84:2.06))+'px';
-  img.style.opacity=close||solo!=='all'&&solo!=='body'?'0':String(1-.81*ease(1.32,1.96,p.q)*(1-ease(6.14,6.64,p.q)));
+  img.style.top=(floor-unit*1.998)+'px';
+  img.style.opacity=close||solo!=='all'&&solo!=='body'?'0':String(1-.68*ease(1.52,2.06,p.q)*(1-ease(6.01,6.49,p.q)));
   deck.style.top=seated+'px';deck.hidden=close;
   shadow.hidden=close;shadow.style.left=ox+p.x*unit+'px';
   shadow.style.top=seated+'px';shadow.style.width=unit*(1.83-.63*p.air)+'px';shadow.style.height=unit*.248+'px';
@@ -730,14 +740,14 @@ function seek(t){
   playing(false);time=clamp(t,0,sum(c.duration));
   let i=phase(c.duration,time)[0];
   if(i!==loop&&loop>=0)setLoop(-1,false);
-  if(selected!==i){selected=i;if(tab==='tune')panel()}
+  if(selected!==i){selected=i;if(tab!=='pose')panel()}
   if(tab==='pose')updatePosePanel();
 }
 function setLoop(i,move=true){
   loop=i;
   if(i>=0){
     selected=i;
-    if(move){time=start(c.duration,i);playing(true)}
+    if(move){time=start(c.duration,i);playing(tab!=='pose')}
     else time=clamp(time,start(c.duration,i),start(c.duration,i+1)-.0001)
   }
   $('#loop').textContent=i<0?'Loop all':'Loop '+beats[i].toLowerCase();
@@ -752,7 +762,7 @@ function timeline(){
     let b=document.createElement('button');
     b.title=clipName(i)+' · '+c.lines[i];b.textContent=name;b.innerHTML+='<small>'+fmt(c.duration[i])+'s</small>';
     b.style.flex=1+clamp((c.duration[i]-1)*.31,-.1,.54);
-    b.onclick=()=>{const same=loop===i;setLoop(same?-1:i);if(tab==='tune')panel();if(same)playing(true)};
+    b.onclick=()=>{const same=loop===i;setLoop(same?-1:i);if(tab!=='pose')panel();if(same)playing(true)};
     b.setAttribute('aria-pressed',loop===i);wrap.append(b)
   });ticks()
 }
@@ -769,8 +779,8 @@ function load(){
   }catch{toast('Could not load the shared settings.')}
   if(!latest)historyBack=[];
   historyNext=[];histories();
-  time=fromQ(c.duration,4.23);selected=4;
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){time=fromQ(c.duration,.83);playing(true)}else playing(false);
+  time=fromQ(c.duration,4.23);selected=0;
+  if(tab!=='pose'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){time=fromQ(c.duration,.45);playing(true)}else playing(false);
   loop=-1;turn=0;solo='all';$('#soloSelect').value=solo;
   img.querySelector('img').src='/img/'+cast[id][3];img.querySelector('b').textContent=cast[id][2];
   $('#stageTitle h1').textContent=cast[id][1];$('#stageTitle .kicker').textContent='Study '+index(id)+' / 06';
@@ -795,7 +805,7 @@ function range(name,spec,value,onChange){
  const set=v=>{s.value=v;if(document.activeElement!==n)n.value=fmt(v);s.style.setProperty('--pct',100*(v-a)/(b-a)+'%')};
  for(const f of [s,n]){
     f.min=a;f.max=b;f.step=.01;row.append(f);
-    f.onpointerdown=remember;f.onfocus=remember;
+    f.onpointerdown=remember;f.onfocus=remember;f.onkeydown=e=>{if(e.key.startsWith('Arrow')&&!e.repeat)remember()};
     f.oninput=()=>{if(f.value===''||!Number.isFinite(+f.value))return;const v=clamp(+f.value,a,b);set(v);onChange(v);dirty=true;store()};
     f.onblur=()=>{n.value=fmt(+s.value)}
  }
@@ -806,6 +816,7 @@ const nearest=()=>c.keys.find(k=>abs(fromQ(c.duration,k.at)-time)<.0084);
 function putKey(name,v){
   let k=nearest();
   if(!k){
+    if(c.keys.length>=250){toast('This character already has 250 keys.');return}
     k={at:point(),...offsets(c,point())};
     c.keys.push(k);c.keys.sort((a,b)=>a.at-b.at);
   }
@@ -886,8 +897,10 @@ function camera(v){cam=v;$$('[data-cam]').forEach(b=>b.setAttribute('aria-presse
 $$('[data-cam]').forEach(b=>b.onclick=()=>camera(b.dataset.cam));
 $$('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==='pose')playing(false);panel()});
 $('#soloSelect').onchange=e=>{solo=e.target.value;dirty=true;if(solo!=='all'){
- const target={eyes:0,head:5,hands:4,feet:3,body:1,props:5}[solo];setLoop(target,tab!=='pose');if(solo!=='body')camera('close')
- }else{setLoop(-1);camera('stage')}panel()};
+ const target={eyes:0,head:5,hands:4,feet:3,body:1,props:5}[solo];
+ if(loop<0&&tab!=='pose')setLoop(target);
+ if(cam!=='mini')camera(solo==='body'?'stage':'close')
+ }else{if(cam!=='mini')camera('stage')}panel()};
 $('#loop').onclick=()=>{setLoop(loop<0?phase(c.duration,time)[0]:-1,false);if(tab==='tune')panel()};
 slider.oninput=()=>seek(+slider.value);
 $('#play').onclick=()=>playing(!run);
