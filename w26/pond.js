@@ -9,29 +9,39 @@ uniform vec2 aspect;
 void main(){
  vec2 p=uv;
  float t=state.x;
- vec3 n=texture2D(noise,p).rgb-.5;
- vec2 v=p+n.gb*.019+n.r*.044;
- float edge=min(min(v.x,1.-v.x),min(v.y,1.-v.y));
+ vec2 tex=(aspect.x<aspect.y?p.yx:p);
+ vec2 ratio=vec2(max(aspect.x,aspect.y)/min(aspect.x,aspect.y)*.686,1.);
+ tex=.5+(tex-.5)*ratio/max(ratio.x,1.);
+ vec3 n=texture2D(noise,tex).rgb-.5;
+ vec2 v=p+(n.gb*.029+n.r*.081)/aspect;
+ float edge=.52-length((v-.5)*vec2(.8,.89))+.059*sin(17.*p.x+8.*p.y);
  float d=min(length((v-vec2(.27,.75))*aspect),length((v-vec2(.82,.19))*aspect));
  d=min(d,length((v-vec2(.06,.13))*aspect));
- float field=min(edge+.061,d)+n.r*.118+n.g*.036+n.b*.018;
+ float field=min(edge+.13,d)+n.r*.163+n.g*.046+n.b*.019;
  vec2 local=(p-impact.xy)*aspect;
  float radius=length(local);
- float r=radius*(1.+.12*sin(5.*atan(local.y,local.x))+.23*n.b)+.016*n.g;
+ float theta=atan(local.y,local.x+.00001)+n.g*.063;
+ // Distinct angular plates drift apart on impact and settle as pressure falls.
+ float sector=floor(theta*1.27323954);
+ vec2 axis=vec2(cos((sector+.5)*.785398),sin((sector+.5)*.785398));
+ float r=dot(axis,local)*(1.+.25*sin(sector*2.19))+.007*n.g;
  float breach=impact.z-impact.w;
  float gap=min(.47*state.y-field,r-breach);
  float sheet=smoothstep(-.014,.018,gap);
- vec2 slope=texture2D(noise,p*.73+.09*vec2(cos(t*.23),sin(t*.37))+.12).gb-.5;
+ vec2 slope=texture2D(noise,tex*.73+.09*vec2(cos(t*.23),sin(t*.37))+.12).gb-.5;
  float wake=sin(radius*122.-t*6.)*exp(-radius*7.)*impact.z*7.;
  vec2 bend=n.gb*.006+slope*.049*(1.-sheet*.91)+vec2(wake*.017);
- vec3 ice=texture2D(lake,p+bend*.18).rgb;
- float shimmer=texture2D(noise,p+bend).r;
+ float drift=max(0.,breach)*(1.-smoothstep(.07,.28,radius));
+ vec3 ice=texture2D(lake,tex+bend*.18-axis*drift*.17).rgb;
+ float seam=abs(fract(theta*1.27323954+.5)-.5)*radius;
+ ice+=drift*(.65+sin(sector)*.86)-.29*(1.-smoothstep(0.,.056*drift+.00001,seam))*step(.002,drift);
+ float shimmer=texture2D(noise,tex+bend).r;
  vec3 water=vec3(.014,.114,.159)+vec3(.06,.27,.27)*shimmer+vec3(.12,.16,.2)*slope.r;
  water+=.13*pow(max(0.,.8-slope.g+state.z*.065),6.)+.12*wake;
  vec3 col=mix(water,ice,sheet*.79);
  col+=vec3(.59,.91,1.)*(.13*exp(-abs(gap)*82.)+.32*exp(-abs(gap)*610.));
  float margins=smoothstep(.26,.63,length((p-.5)*vec2(1.05,.84)));
- col*=.68+.3*margins;
+ col*=(.56+.4*margins)*(.43+.57*smoothstep(.0,.13,p.y));
  col+=state.w*.19*max(0.,n.g)*sheet;
  gl_FragColor=vec4(col,.88+.09*sheet);
 }`;
@@ -108,23 +118,24 @@ export default function init({canvas}){
  style.textContent=`
  html body[data-theme=lab]{background:#0a313e!important}
  body #ripple{opacity:.18!important;filter:grayscale(.75) contrast(2)!important}
- body .fx.lab{display:none!important}`;
+ body .fx.lab{display:none!important}
+ body[data-winter=pond] #statement{filter:none!important}`;
  document.head.append(style);
  const crystals=[],seams=[];
- let ice=.09,last=-4,lastCut=-2,lastP=-5,prev=false,impact={x:0,y:0,size:0,age:20};
+ let ice=.145,last=-4,lastCut=-2,lastP=-5,prev=false,impact={x:0,y:0,size:0,age:20};
  return ({w,h,dpr,t,dt,energy,bass,high,playing,beat,drop,build,reduced,pointer:p})=>{
    c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
-   ice=playing?min(.98,ice+dt*(.04+energy*.15)):max(.09,ice-dt*.046);
+   ice=playing?min(.98,ice+dt*(.04+energy*.15)):max(.145,ice-dt*.046);
    const scale=min(w,h),quiet=reduced?.4:1;
    if(playing&&(beat||!prev||t-last>1.35)&&t-last>.28){
      let x=w*(.05+r()*.9),y=h*(.08+r()*.84);
      if(ice<.5){x=w*(r()<.5?.27:.82)+scale*(r()-.5)*.21;y=h*(x<w*.5?.75:.19)+scale*(r()-.5)*.2}
-     crystals.push(trace(x,y,scale*(.025+.082*high+.039*r()),true,.48+high));
+     crystals.push(trace(x,y,scale*(.019+.08*high+.073*r()**2),true,.48+high));
      if(ice>.33&&t-lastCut>1.5&&(bass>.47||energy>.57||drop>.35)){
        lastCut=t;
        seams.push(trace(x,y,scale*(.14+.32*bass),false,.62+bass*.6));
-       if(impact.age>4.5&&(drop>.5||bass>.68||build>.74||energy>.71)){
-          impact={x,y,size:.15,age:0};
+       if(impact.age>4.5&&(drop>.5||bass>.58||build>.74||energy>.71)){
+          impact={x,y,size:.12,age:0};
        }
      }
      last=t;

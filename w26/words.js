@@ -78,8 +78,13 @@ export default function init({canvas}){
        }
        a.amount=0;a.wait=brush?1.5:3
      }
-     if(beat&&bass>.58&&!reduced&&a.amount>.5&&Math.random()<.08)
+     if(beat&&bass>.58&&!reduced&&a.amount>.5&&Math.random()<.14){
        a.tile.animate([{transform:'translateY(-1.4px)'},{transform:'none'}],220)
+       for(let k=0;k<5&&a.peaks.length&&dust.length<360;k++){
+         const [x,y]=a.peaks[Math.floor(Math.random()*a.peaks.length)]
+         dust.push({x:r.left+x,y:r.top+y,vx:Math.random()*56-28,vy:-60*Math.random(),r:.45+Math.random(),life:.65})
+       }
+     }
      a.wait-=dt
      if(a.wait<0&&!brush)a.amount=Math.min(1,a.amount+dt*(energy<.34?.26:.018))
      const value=open?'0':a.amount.toFixed(2)

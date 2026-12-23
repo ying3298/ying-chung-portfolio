@@ -27,3 +27,7 @@ body[data-winter=snow]{--lit:#0a1c34;--unlit:#485f75}
 body[data-winter]:not([data-winter=snow]) :is(#lvCount,.top,.top .me-logo){color:#fff9ee!important;text-shadow:0 1px 4px #0006;opacity:1}
 html body[data-winter]:not([data-winter=snow]) header.top :is(.hire,.hire a,#resume,#sayhi,#roleline){color:#fff9ee!important;opacity:1!important}
 body[data-winter=snow] #lvCount.in{color:#24394a;opacity:1}
+body[data-winter=words] #statement p:not(:first-child){--unlit:#ffe4dd}
+@media(prefers-reduced-motion:reduce){
+ body[data-winter] #statement .w,body[data-winter] .top>span,body[data-winter] #bar{animation:none!important}
+}

@@ -70,7 +70,7 @@ export default function init({canvas,scene}){
       g.globalAlpha=.06+.32*p.z**3
       g.beginPath();g.arc(x,y,.35+p.z**4*1.42,0,6.29);g.fill()
     }
-    render(f,(p,i,n,held)=>{
+    render(f,(p,i,n,held,rect)=>{
       const a=p.audio
       if(p.live&&a.stage<3){
         a.time+=dt
@@ -84,17 +84,25 @@ export default function init({canvas,scene}){
           p.image=crystal(p.seed,a)
         }
       }
-      if(!p.image&&i<Math.max(24,clock*110))p.image=crystal(p.seed)
+      if(!p.image&&i<Math.max(24,f.t*110))p.image=crystal(p.seed)
       const size=(w<650?36:57)*(.53+1.24*p.z*p.z)*Math.min(1,Math.sqrt(24/n))
       if(!held||p.x==null){
         const speed=(6+p.z*11+energy*3)*p.speed
         p.altitude=(p.altitude+step*speed/(h+80))%1
         const lane=p.lane<.5?p.lane*2:2*(1-p.lane)
-        const width=w<650?w*.17:Math.max(115,(w-740)*.5)
+        const width=w<650?w*.45:Math.max(115,(w-740)*.5)
         const margin=25+lane*(width-30)
         let x=p.lane<.5?margin:w-margin
         let y=70+p.altitude*(h-165)
-        if(p.birth>0){x=w*.74;y=110+95*(1-p.birth)}
+        if(p.birth>0){
+          const ease=clamp(p.birth*3)
+          x+=(w*.74-x)*ease
+          y+=(110+95*(1-p.birth)-y)*ease
+        }
+        const cover=clamp(Math.min(y-rect.top+45,rect.bottom-y+45)/65)
+        if(w<650)x+=((p.lane<.5?23:w-23)-x)*cover
+        p.opacity=1-.8*cover*clamp((Math.min(x,w-x)-rect.left+66)/56)
+        
         x+=wind*p.speed+Math.sin(clock*.37*p.speed+p.phase)*Math.min(24,width*.18)
         if(pointer.age<1.6&&!reduced){
           const dx=x-pointer.x,dy=y-pointer.y
@@ -104,14 +112,14 @@ export default function init({canvas,scene}){
         p.x=clamp(x,23,w-23)
         p.y=y
       }
-      if(!p.image){p.image=crystal(p.seed)}
+      if(!p.image)return
       const target=1+p.focus*1.24+p.birth*.48+Number(p.live)*.6+impulse*.12
       p.scale+=(target-p.scale)*(1-Math.exp(-dt*7))
       const d=size*p.scale
       g.save()
       g.translate(p.x,p.y)
       g.rotate(p.phase+clock*.31*p.turn)
-      const alpha=clamp(.44+p.z*.48+.14*high+p.focus+p.birth+Number(p.live))*(p.birth||held?1:clamp(Math.min(p.altitude,1-p.altitude)*16))
+      const alpha=clamp(p.opacity+p.focus+p.birth)*clamp(.44+p.z*.48+.14*high+p.focus+p.birth+Number(p.live))*(p.birth||held?1:clamp(Math.min(p.altitude,1-p.altitude)*16))
       if(p.last){
         p.fade=Math.max(0,p.fade-dt)
         g.globalAlpha=alpha*p.fade

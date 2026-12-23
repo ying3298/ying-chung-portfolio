@@ -9,7 +9,7 @@ export function traces(scene,make) {
   const tree=scene==='tree'
   const style=document.createElement('style')
   style.textContent=`
-  html body[data-theme] {background:${tree?'radial-gradient(ellipse at 76% 63%,#133c3d,#091d2b 40%,#040d1b 85%)':'radial-gradient(ellipse at 86% 95%,#729ab3,#2c567d 36%,#112947 78%,#0a1a32)'} fixed!important}
+  html body[data-theme] {background:${tree?'radial-gradient(ellipse at 76% 63%,#133c3d,#091d2b 40%,#040d1b 85%)':'radial-gradient(ellipse at 86% 95%,#537895,#224869 36%,#112947 78%,#0a1a32)'} fixed!important}
   html body #ripple{filter:invert(1) saturate(.45)!important;opacity:.32!important;mix-blend-mode:screen!important}
   html body #lvCount,html body .top #roleline{color:#e7f1ff!important}
   html body .fx.lab{display:none!important}
@@ -49,17 +49,19 @@ export function traces(scene,make) {
     play.hidden=!s.preview
     play.onclick=()=>{window.playTrace(s);hide()}
     info.hidden=false
+    info.setAttribute('role','group')
+    info.setAttribute('aria-label',s.title)
     info.style.left=clamp(p.x-info.offsetWidth/2,10,innerWidth-info.offsetWidth-10)+'px'
     info.style.top=(p.y>info.offsetHeight+43?p.y-info.offsetHeight-20:p.y+20)+'px'
   }
   const leave=()=>{if(!pinned)delay=setTimeout(hide,320)}
   info.onfocusin=()=>clearTimeout(delay)
-  info.onfocusout=e=>{if(!info.contains(e.relatedTarget))hide()}
+  info.onfocusout=e=>{if(!info.contains(e.relatedTarget)&&e.relatedTarget!==active?.button)hide()}
   info.onpointerenter=()=>clearTimeout(delay)
   info.onpointerleave=leave
   const dismiss=()=>{if(pinned&&info.contains(document.activeElement))active?.button.focus({preventScroll:true});hide()}
   close.onclick=dismiss
-  addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.stopPropagation();dismiss()}},true)
   addEventListener('pointerdown',e=>{if(!e.target.closest('#trace-info,.trace-hit'))hide()})
   addEventListener('resize',hide)
   return (f,draw)=>{
@@ -77,7 +79,7 @@ export function traces(scene,make) {
         button.onpointerleave=leave
         button.onclick=e=>{e.stopPropagation();show(p,true);if(!e.detail)(play.hidden?close:play).focus()}
         button.onfocus=()=>{if(button.matches(':focus-visible'))show(p,false)}
-        button.onblur=leave
+        button.onblur=e=>{if(!info.contains(e.relatedTarget))leave()}
         document.body.insertBefore(button,info)
         return p
       })
@@ -94,7 +96,7 @@ export function traces(scene,make) {
       draw(p,i,items.length,active===p,rect)
       const left=p.x-22,top=p.y-22
       p.button.style.transform='translate3d('+left+'px,'+top+'px,0)'
-      p.button.style.visibility=left<-36||top<26||left>w-8||top>h-92?'hidden':'visible'
+      p.button.style.visibility=left<-36||top<17||left>w-8||top>h-92?'hidden':'visible'
     }
   }
 }
