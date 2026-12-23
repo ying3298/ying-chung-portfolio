@@ -41,3 +41,4 @@ function tick(now){
  render(state)
 }
 requestAnimationFrame(tick)
+document.body.classList.add('winter-ready')

@@ -33,3 +33,11 @@ body[data-winter=words] #statement p:not(:first-child){--unlit:#ffe4dd}
 }
 /* Keep each project name attached to its underline and hit area as the surrounding copy moves. */
 body[data-winter] #statement .ph .w{transform:none!important}
+/* Keep the first paint in the same palette while the scene modules load. */
+html:has(body[data-winter=tree]),html body[data-winter=tree]:not(.winter-ready){background:#091d2b!important}
+html:has(body[data-winter=flakes]),html body[data-winter=flakes]:not(.winter-ready){background:#173651!important}
+html:has(body[data-winter=pond]),html body[data-winter=pond]:not(.winter-ready){background:#0a313e!important}
+html:has(body[data-winter=snow]),html body[data-winter=snow]:not(.winter-ready){background:#e4f2fc!important}
+html:has(body[data-winter=words]){background:#89142e}
+body[data-winter]:not(.winter-ready) #ripple,body[data-winter]:not(.winter-ready) .fx.lab{visibility:hidden}
+body:is([data-winter=tree],[data-winter=flakes]):not(.winter-ready) #statement :is(span,p,sup){color:#f6f7ef!important;text-shadow:none!important}
