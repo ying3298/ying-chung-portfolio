@@ -1,0 +1,29 @@
+body[data-winter=words][data-theme]{
+ background:radial-gradient(ellipse at 41% 35%,#ad2341,#89142e 68%,#680f26) fixed!important
+}
+body[data-winter=words] #ripple{mix-blend-mode:screen!important;filter:invert(1) grayscale(1);opacity:.19!important}
+body[data-winter=words] .fx.lab{display:none}
+body[data-winter=words] #statement{--measure:min(870px,88vw);filter:none!important}
+body[data-winter=words] #statement p:first-child{
+ font:normal clamp(34px,min(4.25vw,6.7vh),76px)/1.14 Georgia,serif!important;
+ letter-spacing:-.037em;margin-bottom:.85em;text-wrap:balance
+}
+body[data-winter=words] #statement p:first-child .w:nth-last-child(-n+5){font-style:italic}
+@media(max-width:720px){
+ body[data-winter=words] #statement p:first-child{font-size:clamp(25px,min(8.4vw,4.3svh),40px)!important}
+}
+body:is([data-winter=pond],[data-winter=words]) #statement#statement :is(p,span,sup){
+ color:#ffefe0!important;text-shadow:0 1px 3px #21061a50!important
+}
+body[data-winter=pond] #statement#statement :is(p,span,sup){color:#f3ffff!important;text-shadow:0 1px 5px #043443!important}
+body[data-winter] #statement#statement .ph{box-shadow:inset 0 -.1em 0 currentColor}
+body[data-winter] #statement#statement .ph:is(:hover,:focus-visible,.on){box-shadow:inset 0 -.32em 0 #ffcf7766}
+body[data-winter]:is([data-winter=pond],[data-winter=words],[data-winter=snow]).reading #statement#statement .w{
+ background-image:linear-gradient(90deg,var(--lit,#fff) var(--fp,0%),var(--unlit,#f4b7bd) var(--fp,0%))!important;
+ color:transparent!important;filter:none!important;text-shadow:none!important;opacity:1!important
+}
+body[data-winter=pond]{--unlit:#c9e6ed}
+body[data-winter=snow]{--lit:#0a1c34;--unlit:#485f75}
+body[data-winter]:not([data-winter=snow]) :is(#lvCount,.top,.top .me-logo){color:#fff9ee!important;text-shadow:0 1px 4px #0006;opacity:1}
+html body[data-winter]:not([data-winter=snow]) header.top :is(.hire,.hire a,#resume,#sayhi,#roleline){color:#fff9ee!important;opacity:1!important}
+body[data-winter=snow] #lvCount.in{color:#24394a;opacity:1}
