@@ -31,3 +31,5 @@ body[data-winter=words] #statement p:not(:first-child){--unlit:#ffe4dd}
 @media(prefers-reduced-motion:reduce){
  body[data-winter] #statement .w,body[data-winter] .top>span,body[data-winter] #bar{animation:none!important}
 }
+/* Keep each project name attached to its underline and hit area as the surrounding copy moves. */
+body[data-winter] #statement .ph .w{transform:none!important}
