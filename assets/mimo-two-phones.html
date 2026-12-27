@@ -82,6 +82,7 @@ body{
    the right, everything centred on the Dynamic Island (125 x 37, 14 from the top) at y 32.5 */
 .status{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;pointer-events:none}
 .status .t{position:absolute;left:24px;width:100px;top:22px;text-align:center;font-family:var(--sf);font-weight:600;font-size:17px;line-height:22px}
+#s-lock .status .t{visibility:hidden}   /* iOS shows no small clock on the lock screen, the big one is there */
 .status .icons{position:absolute;right:35.3px;top:26px;height:13px;display:flex;align-items:center;gap:7px}
 .status.dark .t,.status.dark svg{color:#0a0a0a;fill:#0a0a0a}
 .status.light .t,.status.light svg{color:#fff;fill:#fff}
