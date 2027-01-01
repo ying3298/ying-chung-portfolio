@@ -1,0 +1,13 @@
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// rail
+const ol=document.querySelector('.rail ol'),secs=$$('section[data-n]');secs.forEach(s=>{const l=document.createElement('li');l.innerHTML=`<a href="#${s.id}">${s.dataset.n}</a>`;ol.append(l)});
+const links=$$('a',ol),mark=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};addEventListener('scroll',mark,{passive:true});mark();
+// live windows: a picture until you press it, then the real page
+$$('.win').forEach(w=>{const im=w.querySelector('img'),src=w.dataset.src;const bar=document.createElement('div');bar.className='bar';bar.innerHTML=`<i></i><i></i><i></i><span>${w.dataset.t}</span><a href="${src}" target="_blank" rel="noopener">Full screen ↗</a>`;const v=document.createElement('div');v.className='view';v.append(im);const b=document.createElement('button');b.className='go';b.type='button';b.innerHTML='<span>Try it here</span>';v.append(b);w.append(bar,v);
+ b.onclick=()=>{if(innerWidth<900){open(src,'_blank','noopener');return}const f=document.createElement('iframe');f.src=src;f.title=w.dataset.t;const fit=()=>f.style.transform=`scale(${v.clientWidth/1440})`;v.append(f);fit();new ResizeObserver(fit).observe(v);b.remove();f.focus()}});
+// before / after
+$$('.cmp').forEach(c=>c.querySelector('input').oninput=e=>c.style.setProperty('--x',e.target.value+'%'));
+// poses
+const P='bite-nails blow-nose jump bow call-me walk chefs-kiss chin-rest pockets eye-roll facepalm walk-side-round finger-heart fingers-crossed one-leg fist-bump gasp-hand dance heart-hands hello stretch hold-laugh hug fall idea laptop carry meditate no-cross point peace peek hips present push arms-crossed-2 run scream lean shrug shush look-back sneak startled crouch stop thank-you cross-legged think thumbs-down sit-floor thumbs-up tiptoe sit-chair wave-high whisper lie yawn'.split(' ');document.getElementById('pg').innerHTML=P.map(n=>`<a href="poses/${n}.webp" target="_blank" rel="noopener"><img src="poses/${n}.webp" alt="${n.replace(/-\d$|-round/,'').replace(/-/g,' ')}" loading="lazy"></a>`).join('');
+// cutout: same crop on lilac and on white
+const load=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});Promise.all(['a/lie-raw.webp','studio/img/lie.webp','studio/img/lie-s.webp'].map(load)).then(([raw,f,s])=>{const M=[312, 747, 1202, 936],k=1100/1752,y=640,g=id=>document.getElementById(id).getContext('2d'),a=g('cutr'),b=g('cutc');a.drawImage(raw,0,-y*k,1752*k,2336*k);b.fillStyle='#fff';b.fillRect(0,0,1100,820);b.drawImage(s,0,-y*k,1752*k,2336*k);b.drawImage(f,M[0]*k,(M[1]-y)*k,M[2]*k,M[3]*k)});

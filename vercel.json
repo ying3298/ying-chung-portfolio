@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/ripple",
-      "destination": "/index.html"
+      "destination": "/music.html"
     }
   ],
   "headers": [
