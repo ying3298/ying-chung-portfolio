@@ -93,7 +93,7 @@
 </template>
 <script>
 if(PHONE)document.body.insertAdjacentHTML("beforeend",'<div id="app"></div><dialog id="sheet" aria-labelledby="sh-t"><div class="sh-h"><button id="sh-x" type="button">Back</button><b id="sh-t"></b></div><div id="sh-tabs"></div><div id="sh-b"></div></dialog>');
-else{var b=document.body,d=document.getElementById("desk");b.className="booting";b.dataset.mode=b.dataset.group="work";b.append(d.content)}
+else{var b=document.body,d=document.getElementById("desk");b.className="booting";b.dataset.mode=b.dataset.group="work";b.append(d.content);/* videos inside a template are refused, so ask for them again */b.querySelectorAll("video[src]").forEach(function(v){v.load()})}
 var s=document.createElement("script");s.type="module";s.src="home/"+(PHONE?"phone":"main")+".js";document.body.append(s)
 </script>
 </body>
