@@ -215,4 +215,8 @@ body[data-look]:not([data-look="0"]) #look{display:block;position:fixed;z-index:
 /* little me has a place for everything you can touch */
 [data-touch] #look .ch{display:inline-block}[data-touch] #look .th:not(.lil) em{bottom:auto;top:calc(100% + clamp(2px,var(--top) - 25px,9px));translate:-50% -4px}[data-touch] #look .th:not(.lil).hov em{translate:-50% 0}.hushed #look .eq s{animation:none;transform:scaleY(.2)}
 [data-touch] #steps.side button{position:relative}[data-touch] #steps.side button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:0;transition:width .3s cubic-bezier(.2,.9,.25,1),opacity .15s}[data-touch] #steps.side button:is(:hover,:focus-visible)::after{width:calc(100% + 52px);opacity:1}
-
+/* one screen needs no list of screens */
+#steps:has(button:only-child){visibility:hidden}
+#look .tg{text-wrap:balance}
+/* six pieces in play have to fit on a short window too */
+@media (min-width:761px) and (max-height:720px){[data-touch][data-look="5"] #look .nm{line-height:1.32}[data-touch][data-look="5"] #look .wd{font-size:clamp(44px,min(5vw,8.4svh),60px)}}

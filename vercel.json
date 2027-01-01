@@ -59,6 +59,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/what-i-asked/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/what-i-asked",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

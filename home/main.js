@@ -12,7 +12,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), smooth = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v) };
 const KEYS = Object.keys(STEPS), MAIN = 4, LIME = [.80, .95, .28];
-const TINT = { mimo: [.95, .43, .24], steeped: [.96, .78, .30], trail: [.87, .50, .39], bmlm: [.78, .55, .62], today: [.88, .30, .15], miscast: [.20, .50, .27], ot: [.80, .24, .24], fifty: [.56, .46, .82], ltd: [.32, .38, .90] };
+const TINT = { mimo: [.95, .43, .24], steeped: [.96, .78, .30], trail: [.87, .50, .39], bmlm: [.78, .55, .62], asked: [.62, .66, .58], today: [.88, .30, .15], miscast: [.20, .50, .27], ot: [.80, .24, .24], fifty: [.56, .46, .82], ltd: [.32, .38, .90] };
 const water = new Water(), wd = new Worlds(water), cast = new Cast(water, wd), day = cast.day = new Day($('#stage'), water), hint = $('#hint'), home = $('#home'), layer = $('#layer'), bar = $('#bar'), back = $('#back'), stepsEl = $('#steps');
 let gl = null; try { gl = painter($('#water')) } catch (e) { console.error(e) } if (gl) body.classList.add('gl');
 let W, H, mode = 'work', active = 'mimo', now = 0, quality = 2, away = false;
@@ -65,8 +65,10 @@ function perform(on) { if (on && (mode !== 'work' || touched() && tt.st !== 'on'
 const crew = () => KEYS.indexOf(active) < MAIN ? KEYS.slice(0, MAIN) : KEYS.slice(MAIN), queue = { x: 0, end: 0, h: 0 };
 function seats5() {                                                    // where the small ones are, every frame, so they ride along when the column opens and closes
   if (five() === 'a') for (const k of KEYS) { const r = rect(look.anchor(k)); seat[k] = { cx: r.cx, cy: r.cy, w: r.w, h: r.h } }
-  if (!lined()) return; const L = crew(), i = L.indexOf(active), next = L.slice(i + 1).concat(L.slice(0, i)), top = parseFloat(getComputedStyle(body).getPropertyValue('--top')) || 40, base = H - top, h = queue.h = Math.min(124, H * .135), s = slot.phone, pw = Math.min(s.h * AR.phone, s.w), g = Math.min(28, W * .016);
-  const names = stepsEl.classList.contains('side') ? 0 : rect(stepsEl).x + stepsEl.offsetWidth + 40; const need = next.reduce((n, k) => { const f = lead(k).form, v = f === 'phone' ? h : f === 'slab' ? h * .82 : h * .68; return n + v * (f === 'slab' ? 1 : AR[f]) + g }, h * .44), x0 = Math.max(s.x + pw + 28, names), most = W - need - (parseFloat(getComputedStyle(body).getPropertyValue('--edge')) || 28); let x = queue.x = W <= 1000 ? Math.min(s.x, most) : lead(active).form === 'phone' ? x0 : Math.min(x0, most); for (const k of KEYS) seat[k].off = true;
+  if (!lined()) return; const L = crew(), i = L.indexOf(active), next = L.slice(i + 1).concat(L.slice(0, i)), top = parseFloat(getComputedStyle(body).getPropertyValue('--top')) || 40, base = H - top, s = slot.phone, pw = Math.min(s.h * AR.phone, s.w), edge = parseFloat(getComputedStyle(body).getPropertyValue('--edge')) || 28;
+  const names = stepsEl.classList.contains('side') ? 0 : rect(stepsEl).x + stepsEl.offsetWidth + 40, x0 = Math.max(s.x + pw + 28, names); let h = Math.min(124, H * .135), g = Math.min(28, W * .016);
+  const span = () => next.reduce((n, k) => { const f = lead(k).form, v = f === 'phone' ? h : f === 'slab' ? h * .82 : h * .68; return n + v * (f === 'slab' ? 1 : AR[f]) + g }, h * .44), fit = Math.min(1, (W - edge - (W <= 1000 ? s.x : lead(active).form === 'phone' ? x0 : 0)) / span()); h *= fit; g *= fit; queue.h = h; const most = W - span() - edge;   // the whole line gets smaller together before it would run off the page
+  let x = queue.x = W <= 1000 ? Math.min(s.x, most) : lead(active).form === 'phone' ? x0 : Math.min(x0, most); for (const k of KEYS) seat[k].off = true;
   for (const k of next) { const f = lead(k).form, hh = f === 'phone' ? h : f === 'slab' ? h * .82 : h * .68, w = hh * (f === 'slab' ? 1 : AR[f]); seat[k] = { cx: x + w / 2, cy: base - hh / 2, w, h: hh, off: false }; x += w + g } queue.end = x; queue.base = base;
   for (const k of KEYS) { const b = look.line[k], q = seat[k], on = next.includes(k) && !shut(lead(k)); b.hidden = !on; if (on) { b.style.cssText = `left:${q.cx - q.w / 2}px;top:${q.cy - q.h / 2}px;width:${q.w}px;height:${q.h}px` } }
   if (look.tap) { look.tap.hidden = !!acting || touched() && (tt.st !== 'on' || !!tt.fly || !!tt.busy); look.tap.style.cssText = `left:${x}px;top:${base - h * .88}px;width:${h * .44}px;height:${h * .88}px` }
@@ -82,7 +84,7 @@ function putSteps() {                                                // the scre
   stepsEl.style.transform = side ? `translate(${Math.round(p.x + p.w / 2 + 28)}px,${Math.round(p.y - p.h / 2 + (lead(active).phone ? 14 : 0))}px)` : `translate(${Math.round(W < 761 ? 20 : p.x - p.w / 2)}px,${Math.round(p.y + p.h / 2 + low + (W < 761 ? 8 : 18))}px)`;
 }
 function fillSteps() { stepsEl.replaceChildren(...STEPS[active].map((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => turn(active, i); return b })); mark(); fillHint() }
-const HINT = { mimo: 'Press to send the light', steeped: 'Hold the water to steep it', trail: 'Drag the sand to leave a trail', today: 'Hold the water to call the koi', miscast: 'Hold the water to step into the light', ot: '', fifty: 'Hold the water to grow flowers', ltd: 'Hold the water to spin the clock', bmlm: 'Grab the little one' };
+const HINT = { mimo: 'Press to send the light', steeped: 'Hold the water to steep it', trail: 'Drag the sand to leave a trail', today: 'Hold the water to call the koi', miscast: 'Hold the water to step into the light', ot: '', fifty: 'Hold the water to grow flowers', ltd: 'Hold the water to spin the clock', asked: '', bmlm: 'Grab the little one' };
 let restAt = 0, tipOn = false, tipT = 0; const fillHint = () => { hint.textContent = HINT[active]; restAt = now };
 function tip() {                                                     // one instruction, only when somebody is resting on the water and has not tried it yet
   const say = day.on ? { mimo: 'Drag to move the day' } : wd.clean ? { ...HINT, steeped: 'Hold the cup to make a splash', miscast: '', trail: 'Drag to leave a trail' } : HINT;
@@ -270,7 +272,7 @@ function room(pour) { if (phone()) return cards(pour);                          
   if (form === 'phone') { const x0 = r + (m ? 6 : 26), x1 = W - (m ? 8 : 34), w = x1 - x0, y1 = bot - (m ? 26 : 46), y0 = m ? t + 10 : Math.max(st.y + st.h, H * .24) + 8; z.A = { x0, x1, y0, y1 }; z.L = { x0, x1: x0 + w * .58, y0, y1 }; z.R = { x0: x0 + w * .60, x1, y0, y1: y1 + (m ? 4 : 10) }; if (active === 'today' || active === 'fifty') z.L = { ...z.A }; wd.cut = x0 + w * .62;
     if (active === 'ltd') { const R = Math.min(w / 2.06, (y1 - y0) / 2.26); z.C = { x: x0 + w / 2, y: y1, h: R * 1.16 } } }
   else if (form === 'slab') { z.T = { x0: d.x + d.w * .06, x1: r - (m ? 6 : 60), y0: m ? 128 : 46, y1: t + 5 }; const e = l + d.w * .34; wd.path = m ? [[W + 50, 150], [W * .8, 170], [W * .62, t - 70], [e, t - 14]] : [[W * .80, -60], [W * .74, H * .16], [W * .50, H * .02], [e, t - 20]] }
-  else if (form === 'lap') { const L = lead('bmlm'); z.dev = L.gone || bare() ? null : L; z.floor = m ? nm.top - 26 : H - (H < 800 ? 40 : 54) }
+  else if (form === 'lap') { const L = lead(active); z.dev = L.gone || bare() ? null : L; z.floor = m ? nm.top - 26 : H - (H < 800 ? 40 : 54) }
   else if (form === 'film') { z.dev = d; z.W = m ? { x0: 16, x1: W - 16, y0: st.y + st.h + 14, y1: nm.top - 14 } : { x0: l + d.w * .26, x1: r, y0: bot + 16, y1: H - (H < 800 ? 34 : 48) } }
   else z.W = m ? { x0: 20, x1: W - 20, y0: Math.max(bot, st.y + st.h) + 6, y1: nm.top - 16 } : { x0: l, x1: W - 40, y0: bot + 26, y1: H - 52 };
   z.page = pager.ot.to; { const s = rect($('#bar .sw')), g = rect(skin() ? look.trigger : $('#go')); cast.dj = m || mode !== 'work' ? null : skin() ? hot && !jam.on ? { x: g.x + g.w + 34, y: g.y + g.h + 6, h: 74, hot, bx: g.cx, by: g.cy } : null : { x: s.x + s.w + 34, y: s.y + s.h - 1, h: 74, hot, bx: g.cx, by: g.cy } }
@@ -291,7 +293,7 @@ function hands(dt) {                                                   // look 9
 }
 // where little me can turn up, one place for each thing you can touch, and a face to go with it
 const io9 = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u) };
-const MOOD = { mimo: 'wave-high', steeped: 'eat-tea', trail: 'think', bmlm: 'hug', today: 'yawn', miscast: 'facepalm', ot: 'chin-rest', fifty: 'blow-nose', ltd: 'sleep' };
+const MOOD = { mimo: 'wave-high', steeped: 'eat-tea', trail: 'think', asked: 'arms-crossed-2', bmlm: 'hug', today: 'yawn', miscast: 'facepalm', ot: 'chin-rest', fifty: 'blow-nose', ltd: 'sleep' };
 const SEEN = { laptop: 590, 'chin-rest': 395, 'wave-high': 950, 'eat-tea': 760 }, bust = (x, y, v, p) => { const m = META[p], n = SEEN[p] || 800; return { x, y, h: v * STAND / n, p, f: 1, cut: true, show: Math.min(1, n / (m[5] - m[6])) } };   // from behind a thing, only the top half: close enough to read the face
 function room9() {
   const q = s => look.root.querySelector(s), box = e => e.getBoundingClientRect(), base = (r, fs) => r.y + r.height / 2 + fs * .346, S = { id: active }, d = lead(active), size = e => parseFloat(getComputedStyle(e).fontSize);

@@ -1,5 +1,5 @@
 // What the water becomes for each piece. One rule everywhere: hold the water and time moves.
-export const ID = { paper: 0, mimo: 1, steeped: 2, trail: 3, today: 4, miscast: 5, ot: 6, fifty: 7, ltd: 8, bmlm: 9 };
+export const ID = { paper: 0, mimo: 1, steeped: 2, trail: 3, today: 4, miscast: 5, ot: 6, fifty: 7, ltd: 8, bmlm: 9, asked: 9 };
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, rnd = (a, b) => a + Math.random() * (b - a), sm = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v) };
 
 // ---- two skies, on two real clocks ----
