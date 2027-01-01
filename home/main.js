@@ -288,7 +288,7 @@ function room(pour) { if (phone()) return cards(pour);                          
 }
 function hands(dt) {                                                   // look 9: whoever you touch
   const on = touched() && mode === 'work' && !front.v; body.classList.toggle('bare', on && tt.busyIn); body.classList.toggle('touchy', touched()); if (!touched()) { if (tt.st !== 'none') tt.reset(); cast.extra = null; return } if (!on) { tt.line.setAttribute('d', ''); cast.extra = null; return }
-  tt.listen(look.root, stepsEl); const d = lead(active); tt.drive(d, place(d), dt, bare(), W, H); const a = look.root.querySelector('.ls .nm.on, .act'), g = look.root.querySelector('.de .tg'), rg = document.createRange(); rg.selectNodeContents(g); const tr = rg.getBoundingClientRect(), ar = a.getBoundingClientRect();
+  tt.listen(look.root, stepsEl); const d = lead(active); tt.drive(d, place(d), dt, bare(), W, H); const a = look.root.querySelector('.act'), g = look.root.querySelector('.de .tg'), rg = document.createRange(); rg.selectNodeContents(g); const tr = rg.getBoundingClientRect(), ar = a.getBoundingClientRect();
   const w = tt.walk({ x: ar.x, y: ar.y, w: ar.width, h: ar.height }, tr.right, d, dt, tt.st === 'on' && !acting && !covered()), f = tt.face(dt, W, H, !acting && !covered()); cast.extra = [w, f, ...tt.crew(dt, W, H)].filter(Boolean); tt.busy = tt.at.key !== null;
 }
 // where little me can turn up, one place for each thing you can touch, and a face to go with it
