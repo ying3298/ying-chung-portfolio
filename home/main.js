@@ -94,7 +94,7 @@ function tip() {                                                     // one inst
   else { on = free && active === 'mimo' && !tipT && 0 && quiet > 2600; if (quiet > 8000) tipT = 1; if (on && !tipOn) hint.style.transform = `translate(${(W - hint.offsetWidth) / 2}px,${place(lead(active)).y + place(lead(active)).h / 2 - 62}px)` }
   if (on !== tipOn) { tipOn = on; hint.classList.toggle('show', on) }
 }
-const mark = () => { if (active === 'ot') $('.read[data-k=ot]').href = FILM[pager.ot.to][3]; marks() }, marks = () => [...stepsEl.children].forEach((b, i) => b.setAttribute('aria-current', i === pager[active].to));
+const mark = () => [...stepsEl.children].forEach((b, i) => b.setAttribute('aria-current', i === pager[active].to));
 const menu = on => { body.classList.toggle('menu', on); if (!phone()) $('#all').textContent = on ? 'Close' : 'All pieces'; $('#all').setAttribute('aria-expanded', on) };
 function dress() { body.dataset.active = active; menu(false); $('#here').textContent = $(KEYS.indexOf(active) < MAIN ? '#g1' : '#g2').textContent; body.dataset.group = KEYS.indexOf(active) < MAIN ? 'work' : 'play'; $$('.piece').forEach(e => { const on = e.dataset.k === active; e.classList.toggle('on', on); e.inert = !on }); $$('.mini').forEach(e => e.setAttribute('aria-current', e.dataset.k === active)); for (const d of leads) d.el.classList.toggle('up', d.k === active) }
 function bring(k, page) {
@@ -230,15 +230,15 @@ function fit() { const f = sb.querySelector('iframe[data-wide]'); if (!f) return
 function frame(src, title, wide) { const f = document.createElement('iframe'); f.title = title; f.src = src; if (wide) f.dataset.wide = 1; f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) sheet.close() }) } catch { } }); sb.replaceChildren(f); fit() }
 function openSheet(k) {
   if (jam.on) run('duck(true)');
-  if (k === 'ot') { window.open(FILM[pager.ot.to][3], '_blank', 'noopener'); return }
   const a = $(`.read[data-k=${k}]`), name = $(`.piece[data-k=${k}] h2`).textContent;  $('#sheet-t').textContent = name; $('#tabs').replaceChildren(); const M = 'home/clips/';
   if (k === 'miscast') sb.innerHTML = '<div class="wip"><video src="img/miscast-cover.mp4" poster="img/miscast.jpg" muted loop autoplay playsinline controls></video><p>AI characters act out scenes together. An experiment in AI-to-AI interaction.</p><p>The full write-up for this one is still in the works.</p></div>';
   else if (k === 'today') sb.innerHTML = '<div class="wip flow"><p class="why">I made Today to see my day before I open my laptop, and to leave before the water gets too high. Pouring it out is the part I come back for.</p><p>Each task opens to its smallest first step. Every tap adds water, and even when it covers my list, the koi are still in there talking about my day. When the pool is full, I turn the phone over and start fresh.</p><div>' + STEPS.today.map((t, i) => `<figure><video${i === 2 ? ' data-flip' : ''} src="${M}d${i}.mp4" poster="${M}d${i}.jpg" muted loop autoplay playsinline></video><figcaption>${t}</figcaption></figure>`).join('') + '</div><p class="fine">Shown with sample tasks.</p></div>';
+  else if (k === 'ot') { const play = i => { frame(vimeo(FILM[i][0], 'autoplay=1&title=0&byline=0&portrait=0'), FILM[i][1]); const f = sb.firstChild; f.className = 'film'; f.allow = 'autoplay; fullscreen' }, at = pager.ot.to; FILM.forEach(([, n], i) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', i === at); b.onclick = () => { play(i); [...$('#tabs').children].forEach(o => o.setAttribute('aria-pressed', o === b)) }; $('#tabs').append(b) }); play(at) }
   else if (k === 'fifty') { const at = pager.fifty.to; FIFTY.forEach(([n, u], i) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', i === at); b.onclick = () => { frame(u, n); [...$('#tabs').children].forEach(o => o.setAttribute('aria-pressed', o === b)) }; $('#tabs').append(b) }); frame(FIFTY[at][1], FIFTY[at][0]) }
   else frame(a.getAttribute('href'), name, k !== 'ltd');
   plop(lead(k).x, lead(k).y, 1.6, null, 40); sheet.showModal(); openedAt = performance.now(); fit(); still = now + 900;
 }
-$$('.read').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.k === 'ot') return; e.preventDefault(); openSheet(a.dataset.k) }));
+$$('.read').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openSheet(a.dataset.k) }));
 $('#sheet-x').addEventListener('click', () => sheet.close()); sheet.addEventListener('click', e => { if (e.target === sheet && performance.now() - openedAt > 600) sheet.close() });   // a tap that opened it must not close it again
 sheet.addEventListener('close', () => { still = 0; setTimeout(() => { if (!sheet.open) sb.replaceChildren() }, 450); if (!nudged) { nudged = true; setTimeout(() => $('#go').classList.add('nudge'), 800) } });
 
@@ -344,7 +344,7 @@ function paint() {
   const q = $('#shell').style; q.width = shell.w.toFixed(1) + 'px'; q.height = shell.h.toFixed(1) + 'px'; q.transform = `translate(${shell.x.toFixed(1)}px,${shell.y.toFixed(1)}px)`;
 }
 // Ying's own films, from Vimeo. The cover picture stays until the film really plays, so a blocked player never shows.
-const FILM = [['880746940', 'Flower pot', 89, 'https://yingchung0321.myportfolio.com/talking-flower-pot'], ['880798096', 'Reading light', 45, 'https://yingchung0321.myportfolio.com/reading-light-horizon']], filmEl = $('#film'), vimeo = (id, q) => `https://player.vimeo.com/video/${id}?dnt=1&${q}`; let filmAt = -1;
+const FILM = [['880746940', 'Flower pot', 89], ['880798096', 'Reading light', 45]], filmEl = $('#film'), vimeo = (id, q) => `https://player.vimeo.com/video/${id}?dnt=1&${q}`; let filmAt = -1;
 addEventListener('message', e => { if (e.origin !== 'https://player.vimeo.com') return; const f = filmEl.firstElementChild; if (!f || e.source !== f.contentWindow) return; let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d) } catch { return } if (d.event === 'ready') for (const v of ['play', 'playing', 'timeupdate', 'ended']) f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: v }), 'https://player.vimeo.com'); if (d.event === 'playing' || d.event === 'timeupdate' && d.data?.seconds > .1) f.live = true; if (d.event === 'ended') other() });
 let filmFrom = 0; const other = () => { if (phone()) { if (card().k === 'ot') go3(1); return } if (active === 'ot' && mode === 'work' && !covered()) turn('ot', 1 - pager.ot.to) };      // one ends, the other begins
 function film() {
