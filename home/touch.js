@@ -35,9 +35,9 @@ export class Touch {
     }
   }
   // big me pushes, one little me helps, two run to catch up, one rides on the phone and one on big me's head. then they all leave the way they came
-  crew(dt, W, H) {
+  crew(dt, W, H, oy = 0) {
     const C = this.cr; if (!C) return []; C.t += dt; if (C.edge == null) return []; if (C.t > OFF + .2) { this.cr = null; return [] }
-    const t = C.t, gone = Math.max(0, t - SET), L = [], k = H * 1.84 / 2133, big = { x: C.edge + 768 * k - H * .011 + 1.5 * H * in2(gone / .85), y: H * .125 + 2062 * k }, B = { dry: true, front: true, hard: true, steady: true, now: true, rim: [0, 0, 0] }, beat = Math.floor(t * 9), add = (key, o) => L.push({ k: key, rise: 1, o: { ...B, ...o } });
+    const t = C.t, gone = Math.max(0, t - SET), L = [], k = H * 1.84 / 2133, big = { x: C.edge + 768 * k - H * .011 + 1.5 * H * in2(gone / .85), y: oy + H * .125 + 2062 * k }, B = { dry: true, front: true, hard: true, steady: true, now: true, rim: [0, 0, 0] }, beat = Math.floor(t * 9), add = (key, o) => L.push({ k: key, rise: 1, o: { ...B, ...o } });
     add('big', { ...big, h: H * 1.84, p: 'push-big', f: -1, aloft: true, z: 1 }); const bob = gone ? 0 : Math.sin(t * 7) * .01;
     add('hat', { x: big.x - 268 * k, y: big.y - 2040 * k, h: H * .155, p: 'cross-legged', f: 1, r: bob, aloft: true, z: 2 });
     if (!gone) { C.at = { x: C.left + H * .085, y: C.top + 2, h: H * .285 }; add('top', { ...C.at, p: 'sit-edge', f: 1, r: bob, pv: 0, aloft: true, z: 5 }) }

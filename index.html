@@ -19,9 +19,11 @@
 <link rel="apple-touch-icon" href="assets/icon/smile-apple-touch.png?v=7">
 <link rel="canonical" href="https://www.ychungworks.com/">
 <script>if(/[?&](song|home)\b/.test(location.search)||/^#(intro|w|font)=/.test(location.hash))location.replace("music.html"+location.search+location.hash)</script>
-<link rel="stylesheet" href="home/style.css">
+<script>/* a phone gets its own page, built for a thumb. same address */
+(function(){var is=function(){return innerWidth<761||matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<500},ph=window.PHONE=is(),t=0;document.write('<link rel="stylesheet" href="home/'+(ph?"phone":"style")+'.css">');addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){if(is()!==ph)location.reload()},350)})})()</script>
 </head>
-<body data-mode="work" data-group="work" class="booting">
+<body class="wait">
+<template id="desk">
 <!-- With music on, this is the live home page itself, loaded as it is. -->
 <iframe id="home" src="music.html" title="Ying Chung, home page that moves with music" allow="microphone; autoplay; clipboard-write"></iframe>
 <div id="layer">
@@ -86,6 +88,11 @@
 <div id="back" role="group" aria-label="Explore this site by" hidden><span class="by">Explore this site by</span><span class="sw"><button type="button" id="scroll" aria-pressed="false">Scroll</button><button type="button" aria-pressed="true" tabindex="-1"><i class="eq" aria-hidden="true"><s></s><s></s><s></s><s></s></i>Music</button></span></div>
 <dialog id="sheet" aria-labelledby="sheet-t"><div class="sheet-h"><b id="sheet-t"></b><div id="tabs"></div><button id="sheet-x" type="button">Close</button></div><div id="sheet-b"></div></dialog>
 <script>window.STEPS={"mimo": ["Send", "Arrive", "Receive", "Keep"], "steeped": ["Check-in", "Rhythm", "Tea circle", "Community"], "trail": ["Mark", "Drift", "Where am I?"], "bmlm": ["Studio", "Foggy window", "Face rig", "Pose gallery"], "today": ["Koi", "Focus", "Pour"], "miscast": ["Live scene", "Create", "Cast"], "ot": ["Flower pot", "Reading light"], "fifty": ["Flowers", "Cars", "Herbs"], "ltd": ["Grid", "Orb", "Calendar"]}</script>
-<script type="module" src="home/main.js"></script>
+</template>
+<script>
+if(PHONE)document.body.insertAdjacentHTML("beforeend",'<div id="app"></div><dialog id="sheet" aria-labelledby="sh-t"><div class="sh-h"><button id="sh-x" type="button">Back</button><b id="sh-t"></b></div><div id="sh-tabs"></div><div id="sh-b"></div></dialog>');
+else{var b=document.body,d=document.getElementById("desk");b.className="booting";b.dataset.mode=b.dataset.group="work";b.append(d.content)}
+var s=document.createElement("script");s.type="module";s.src="home/"+(PHONE?"phone":"main")+".js";document.body.append(s)
+</script>
 </body>
 </html>
